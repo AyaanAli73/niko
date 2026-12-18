@@ -5,12 +5,12 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation.wakeword_evaluator import evaluate_wakeword_sequences
-from jarvis_lite.voice.wakeword.activation_controller import WakeActivationController
-from jarvis_lite.voice.wakeword.models import WakewordLifecycleState
-from jarvis_lite.voice.wakeword.provider import WAKE_FRAME_BYTES, FakeWakeWordProvider
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation.wakeword_evaluator import evaluate_wakeword_sequences
+from niko.voice.wakeword.activation_controller import WakeActivationController
+from niko.voice.wakeword.models import WakewordLifecycleState
+from niko.voice.wakeword.provider import WAKE_FRAME_BYTES, FakeWakeWordProvider
 
 
 class TestFalseWakeProtection(unittest.TestCase):
@@ -47,7 +47,7 @@ class TestFalseWakeProtection(unittest.TestCase):
         self.assertFalse(metrics["representative_hours_threshold_met"])
 
     def test_emergency_stop_and_session_lock_refuse_auto_reenable(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

@@ -12,11 +12,11 @@ import wave
 from pathlib import Path
 from typing import Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
-from jarvis_lite.voice.stt import (
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
+from niko.voice.stt import (
     FakeSpeechRecognitionProvider,
     SpeechRecognitionService,
 )

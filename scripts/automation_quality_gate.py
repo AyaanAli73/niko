@@ -17,24 +17,24 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.core.resource_budget import take_resource_snapshot
-from jarvis_lite.project_info import APP_NAME, VERSION
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.core.resource_budget import take_resource_snapshot
+from niko.project_info import APP_NAME, VERSION
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResultStatus,
     ToolRequest,
     TrustedInputSource,
     parse_tool_request_json,
 )
-from jarvis_lite.tools.errors import ToolRequestParseError
-from jarvis_lite.tools.schema_export import export_catalog
+from niko.tools.errors import ToolRequestParseError
+from niko.tools.schema_export import export_catalog
 
 REQUIRED_PHASE02_DOCS = (
     "docs/tool_registry_reference.md",
@@ -78,7 +78,7 @@ def _parse_pytest_summary(output: str) -> dict[str, int]:
 
 def _source_revision_hash(root: Path) -> str:
     h = hashlib.sha256()
-    for p in sorted((root / "jarvis_lite" / "tools").rglob("*.py")):
+    for p in sorted((root / "niko" / "tools").rglob("*.py")):
         h.update(str(p.relative_to(root)).encode("utf-8"))
         h.update(str(p.stat().st_size).encode("utf-8"))
     return h.hexdigest()[:16]
@@ -103,7 +103,7 @@ def run_automation_quality_gate(
     cfg_mgr = ConfigurationManager(project_root=root)
     snap = cfg_mgr.load()
 
-    app = JarvisApplication(project_root=root, config_manager=cfg_mgr)
+    app = NikoApplication(project_root=root, config_manager=cfg_mgr)
     app.initialize()
 
     try:
@@ -295,9 +295,9 @@ def run_automation_quality_gate(
         # Gate 11 — Performance, Storage & Regression Suite (full mode)
         t0 = time.perf_counter()
         res_snap = take_resource_snapshot(root)
-        if mode == "full" and os.environ.get("JARVIS_QUALITY_GATE_ACTIVE") != "1":
+        if mode == "full" and os.environ.get("Niko_QUALITY_GATE_ACTIVE") != "1":
             env_vars = os.environ.copy()
-            env_vars["JARVIS_QUALITY_GATE_ACTIVE"] = "1"
+            env_vars["Niko_QUALITY_GATE_ACTIVE"] = "1"
             pt = subprocess.run(
                 [sys.executable, "-m", "pytest", "--color=no", "-v", "--tb=short"],
                 cwd=root,
@@ -420,7 +420,7 @@ def run_automation_quality_gate(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run JARVIS Lite Phase 02 Automation Quality Gate.")
+    parser = argparse.ArgumentParser(description="Run Niko Phase 02 Automation Quality Gate.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--quick", action="store_true", help="Run essential non-disruptive gates (default).")
     group.add_argument("--full", action="store_true", help="Run full quality gates + full pytest suite.")

@@ -11,12 +11,12 @@ import time
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.models import RecognitionRequest, TranscriptStatus
-from jarvis_lite.voice.recognition.process_manager import WhisperSubprocessRunner
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.recognition.whisper_cli import WhisperCliInvocation
+from niko.config.manager import ConfigurationManager
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.models import RecognitionRequest, TranscriptStatus
+from niko.voice.recognition.process_manager import WhisperSubprocessRunner
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.recognition.whisper_cli import WhisperCliInvocation
 
 
 class TestSttCancellationAndTimeout(unittest.TestCase):

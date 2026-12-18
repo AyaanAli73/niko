@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.targeting.multilingual_aliases import (
+from niko.vision.targeting.multilingual_aliases import (
     are_reviewed_aliases,
     parse_target_request,
 )

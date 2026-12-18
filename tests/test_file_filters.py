@@ -8,14 +8,14 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import build_config_from_dict, deep_merge
-from jarvis_lite.tools.file_control.errors import FileControlError
-from jarvis_lite.tools.file_control.search_filters import (
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import build_config_from_dict, deep_merge
+from niko.tools.file_control.errors import FileControlError
+from niko.tools.file_control.search_filters import (
     parse_human_size_bytes,
     resolve_modified_window,
 )
-from jarvis_lite.tools.files import FileToolService
+from niko.tools.files import FileToolService
 from tests.fixtures.files.fixture_builder import build_synthetic_file_workspace
 
 

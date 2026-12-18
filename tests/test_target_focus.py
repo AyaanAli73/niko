@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.vision.targeting.errors import ScreenTargetingError
-from jarvis_lite.vision.targeting.models import SelectedTargetRecord
-from jarvis_lite.vision.targeting.validators import validate_foreground_and_focus
-from jarvis_lite.vision.windows.foreground_resolver import ResolvedForegroundTarget
+from niko.vision.targeting.errors import ScreenTargetingError
+from niko.vision.targeting.models import SelectedTargetRecord
+from niko.vision.targeting.validators import validate_foreground_and_focus
+from niko.vision.windows.foreground_resolver import ResolvedForegroundTarget
 
 
 def test_foreground_mismatch_and_protected_target_rejected() -> None:

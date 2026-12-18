@@ -1,4 +1,4 @@
-# Phase 03, Part 3.5 — Network Awareness, Failure Classification & Recovery (`JARVIS-P03-005`)
+# Phase 03, Part 3.5 — Network Awareness, Failure Classification & Recovery (`Niko-P03-005`)
 
 ## Summary
 Completes Phase 03 browser resilience by adding:

@@ -4,22 +4,22 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.input_control.emergency_stop import EmergencyStopController
-from jarvis_lite.tools.input_control.executor import InputExecutor
-from jarvis_lite.tools.input_control.input_state import InputStateTracker
-from jarvis_lite.tools.input_control.keyboard import KeyboardController
-from jarvis_lite.tools.input_control.models import (
+from niko.config.manager import ConfigurationManager
+from niko.core.health import run_health_check
+from niko.tools.input_control.emergency_stop import EmergencyStopController
+from niko.tools.input_control.executor import InputExecutor
+from niko.tools.input_control.input_state import InputStateTracker
+from niko.tools.input_control.keyboard import KeyboardController
+from niko.tools.input_control.models import (
     CleanupStatus,
     InputActionRequest,
     InputActionStatus,
     InputOperation,
 )
-from jarvis_lite.tools.input_control.mouse import MouseController
-from jarvis_lite.tools.keyboard_tools import KeyboardToolService
-from jarvis_lite.tools.mouse_tools import MouseToolService
-from jarvis_lite.tools.window_management.models import MonitorInfo, WindowBounds
+from niko.tools.input_control.mouse import MouseController
+from niko.tools.keyboard_tools import KeyboardToolService
+from niko.tools.mouse_tools import MouseToolService
+from niko.tools.window_management.models import MonitorInfo, WindowBounds
 
 
 class _MonitorsStub:

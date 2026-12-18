@@ -1,4 +1,4 @@
-"""Read-only CLI inspector for JARVIS Lite Part 6.4 voice routing & execution posture."""
+"""Read-only CLI inspector for Niko Part 6.4 voice routing & execution posture."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ import argparse
 import json
 from typing import Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.stt import collect_stt_diagnostics
-from jarvis_lite.voice.voice_router import collect_voice_routing_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.voice.stt import collect_stt_diagnostics
+from niko.voice.voice_router import collect_voice_routing_diagnostics
 
 
 def main(argv: Sequence[str] | None = None) -> int:

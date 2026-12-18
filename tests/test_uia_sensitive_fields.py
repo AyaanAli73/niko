@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from jarvis_lite.vision.models import PrivacyClassification
-from jarvis_lite.vision.windows.tree_walker import (
+from niko.vision.models import PrivacyClassification
+from niko.vision.windows.tree_walker import (
     TraversalBudgets,
     UIAElementAdapter,
     traverse_uia_tree,

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.verification import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.verification import (
     ComparisonOperator,
     ExpectationKind,
     ExpectedState,

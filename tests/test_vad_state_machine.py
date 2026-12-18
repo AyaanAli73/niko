@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.voice.activity.state_machine import transition_detector_state
-from jarvis_lite.voice.vad import DetectorState, EndpointDetector, FrameSplitter, VadError
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.voice.activity.state_machine import transition_detector_state
+from niko.voice.vad import DetectorState, EndpointDetector, FrameSplitter, VadError
 from tests.fixtures.audio.fixture_builder import build_vad_scenario
 
 

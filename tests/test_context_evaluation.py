@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.evaluation.corpus_loader import load_dialogue_corpus
-from jarvis_lite.brain.evaluation.dialogue_evaluator import (
+from niko.brain.evaluation.corpus_loader import load_dialogue_corpus
+from niko.brain.evaluation.dialogue_evaluator import (
     detect_part_5_4_context_engine,
     evaluate_dialogue_corpus,
 )
-from jarvis_lite.brain.evaluation.errors import EVAL_PART_5_4_MISSING
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.evaluation.errors import EVAL_PART_5_4_MISSING
+from niko.brain.router import BrainRouter
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.registry import CommandRegistry
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_dialogue_evaluation_executes_clarification_and_flags_missing_part_5_4() -> None:

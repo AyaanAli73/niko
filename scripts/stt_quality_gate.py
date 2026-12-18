@@ -9,10 +9,10 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from jarvis_lite.config.errors import ConfigurationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.stt import collect_stt_diagnostics
+from niko.config.errors import ConfigurationError
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.stt import collect_stt_diagnostics
 
 
 def _run_pytest_subset(root: Path, test_files: list[str]) -> tuple[bool, str]:

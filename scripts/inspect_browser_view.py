@@ -6,9 +6,9 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.vision.diagnostics import collect_vision_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.vision.diagnostics import collect_vision_diagnostics
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(b_diag, indent=2))
         return 0
 
-    print("JARVIS Lite — Browser DOM Observation Diagnostics (Part 8.2)")
+    print("Niko — Browser DOM Observation Diagnostics (Part 8.2)")
     print(f"Enabled        : {b_diag['enabled']} | Managed Only: {b_diag['managed_session_only']} | Main Frame Only: {b_diag['main_frame_only']}")
     if args.limits:
         print(f"Limits         : {b_diag['limits']}")

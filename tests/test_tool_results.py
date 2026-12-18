@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from jarvis_lite.tools.contracts import (
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResult,
     ActionResultStatus,

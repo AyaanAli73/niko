@@ -7,17 +7,17 @@ import platform
 
 import pytest
 
-from jarvis_lite.core.application import JarvisApplication
+from niko.core.application import NikoApplication
 
 
 @pytest.mark.windows_automation
 def test_real_windows_notepad_window_smoke() -> None:
     if platform.system() != "Windows":
         pytest.skip("Windows-only smoke test.")
-    if os.environ.get("JARVIS_RUN_WINDOW_SMOKE") != "1":
-        pytest.skip("Opt-in only: set JARVIS_RUN_WINDOW_SMOKE=1 to manipulate a disposable Notepad window.")
+    if os.environ.get("Niko_RUN_WINDOW_SMOKE") != "1":
+        pytest.skip("Opt-in only: set Niko_RUN_WINDOW_SMOKE=1 to manipulate a disposable Notepad window.")
 
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         res_open = app.command_service.process_text("open notepad")

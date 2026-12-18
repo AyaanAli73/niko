@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.evaluation.pronunciation_evaluator import evaluate_pronunciation_case
-from jarvis_lite.voice.evaluation.semantic_evaluator import evaluate_semantic_case
-from jarvis_lite.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
-from jarvis_lite.voice.normalizer import SpeechNormalizer
+from niko.config.manager import ConfigurationManager
+from niko.voice.evaluation.pronunciation_evaluator import evaluate_pronunciation_case
+from niko.voice.evaluation.semantic_evaluator import evaluate_semantic_case
+from niko.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
+from niko.voice.normalizer import SpeechNormalizer
 
 
 def test_listening_corpus_has_60_cases_and_preserves_semantics() -> None:

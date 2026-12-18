@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.synthesis.voice_registry import VoicePresetRegistry
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.voice_registry import VoicePresetRegistry
 
 
 class TestVoicePresets(unittest.TestCase):

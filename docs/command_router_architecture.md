@@ -1,8 +1,8 @@
-# JARVIS Lite — Hybrid Intelligence & Fast Command Router Architecture
+# Niko — Hybrid Intelligence & Fast Command Router Architecture
 
 ## Overview
 
-Phase 05 Part 5.1 introduces `jarvis_lite/brain/` as the deterministic fast path of JARVIS Lite's hybrid intelligence architecture. All clear English, Hindi Devanagari, and Romanized Hinglish instructions are resolved locally in sub-millisecond time without loading any local LLM or external API.
+Phase 05 Part 5.1 introduces `niko/brain/` as the deterministic fast path of Niko's hybrid intelligence architecture. All clear English, Hindi Devanagari, and Romanized Hinglish instructions are resolved locally in sub-millisecond time without loading any local LLM or external API.
 
 ## Processing Pipeline
 
@@ -13,7 +13,7 @@ Phase 05 Part 5.1 introduces `jarvis_lite/brain/` as the deterministic fast path
 2. **Literal-Aware Tokenization (`brain/tokenizer.py`)**:
    - Records `TokenSpan(raw_value, normalized_value, start_offset, end_offset, token_kind)` across `COMMAND_WORD`, `ALIAS`, `NUMBER`, `QUOTED_LITERAL`, `URL`, `PATH`, `PUNCTUATION`, and `UNCLASSIFIED`.
 3. **Grammar Normalization (`brain/normalizer.py`)**:
-   - Strips optional leading assistant prefixes (`jarvis`, `hey jarvis`, `hello jarvis`, `जार्विस`) and positional boundary politeness markers (`please`, `kindly`, `zara`, `bhai`, `भाई`) strictly outside quoted literals.
+   - Strips optional leading assistant prefixes (`niko`, `hey niko`, `hello niko`, `जार्विस`) and positional boundary politeness markers (`please`, `kindly`, `zara`, `bhai`, `भाई`) strictly outside quoted literals.
 4. **Safety Classification (`brain/negation.py`)**:
    - Inspects unquoted command grammar only for negation (`don't`, `do not`, `never`, `mat`, `nahi`, `मत`, `नहीं`), conflicting corrections, and unsupported multi-action chains (`and`/`aur` linking distinct verbs).
 5. **Ambiguity & Slot Checks (`brain/ambiguity.py`, `brain/clarification.py`)**:

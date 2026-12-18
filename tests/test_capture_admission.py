@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import PhysicalBounds
-from jarvis_lite.vision.visual.capture_admission import admit_capture_request
-from jarvis_lite.vision.visual.errors import VisualObservationError
-from jarvis_lite.vision.windows.foreground_resolver import ResolvedForegroundTarget
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import PhysicalBounds
+from niko.vision.visual.capture_admission import admit_capture_request
+from niko.vision.visual.errors import VisualObservationError
+from niko.vision.windows.foreground_resolver import ResolvedForegroundTarget
 
 
 class _StubResolver:

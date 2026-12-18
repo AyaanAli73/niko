@@ -5,9 +5,9 @@ from __future__ import annotations
 import os
 from types import SimpleNamespace
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import build_config_from_dict, deep_merge
-from jarvis_lite.tools.file_control.reparse_guard import (
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import build_config_from_dict, deep_merge
+from niko.tools.file_control.reparse_guard import (
     FILE_ATTRIBUTE_OFFLINE,
     FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS,
     FILE_ATTRIBUTE_RECALL_ON_OPEN,
@@ -15,7 +15,7 @@ from jarvis_lite.tools.file_control.reparse_guard import (
     has_reparse_ancestor,
     inspect_stat_safety,
 )
-from jarvis_lite.tools.files import FileToolService
+from niko.tools.files import FileToolService
 
 
 def test_inspect_stat_safety_detects_reparse_and_cloud_attributes() -> None:
@@ -56,7 +56,7 @@ def test_scanner_skips_reparse_points_and_cloud_placeholders(tmp_path, monkeypat
         (downloads / "junction_sim").mkdir()
 
     orig_inspect = __import__(
-        "jarvis_lite.tools.file_control.directory_scanner", fromlist=["inspect_scandir_entry"]
+        "niko.tools.file_control.directory_scanner", fromlist=["inspect_scandir_entry"]
     ).inspect_scandir_entry
 
     def _mock_inspect(entry):
@@ -71,7 +71,7 @@ def test_scanner_skips_reparse_points_and_cloud_placeholders(tmp_path, monkeypat
             rep = replace(rep, is_reparse_point=True)
         return rep, st
 
-    monkeypatch.setattr("jarvis_lite.tools.file_control.directory_scanner.inspect_scandir_entry", _mock_inspect)
+    monkeypatch.setattr("niko.tools.file_control.directory_scanner.inspect_scandir_entry", _mock_inspect)
 
     merged = deep_merge(
         DEFAULT_CONFIG_DICT,

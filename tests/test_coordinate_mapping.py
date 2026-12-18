@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.visual.coordinate_mapper import (
+from niko.vision.visual.coordinate_mapper import (
     transform_processed_box_to_original,
     transform_processed_box_to_screen,
 )
-from jarvis_lite.vision.visual.models import ImageTransform
+from niko.vision.visual.models import ImageTransform
 
 
 def test_coordinate_mapping_with_crop_scale_and_padding() -> None:

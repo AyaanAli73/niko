@@ -8,11 +8,11 @@ import sys
 import threading
 import time
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
+from niko.voice.tts import SpeechSynthesisService
 
 
 def _fake_waveform(duration_ms: int = 200, sample_rate: int = 24000) -> SpeechWaveform:
@@ -115,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(payload, indent=2))
     else:
-        print("JARVIS Lite — Speech Interruption Test (Part 7.4)")
+        print("Niko — Speech Interruption Test (Part 7.4)")
         for key, data in payload.items():
             print(f"  {key}: {data}")
     return 0

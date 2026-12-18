@@ -6,8 +6,8 @@ import logging
 import threading
 import unittest
 
-from jarvis_lite.commands.executor import CommandExecutor
-from jarvis_lite.commands.models import (
+from niko.commands.executor import CommandExecutor
+from niko.commands.models import (
     CommandAvailability,
     CommandCategory,
     CommandContext,
@@ -18,8 +18,8 @@ from jarvis_lite.commands.models import (
     ParsedCommand,
     RiskLevel,
 )
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.session.manager import SessionManager
+from niko.config.manager import ConfigurationManager
+from niko.session.manager import SessionManager
 
 
 class TestCommandExecutor(unittest.TestCase):
@@ -32,7 +32,7 @@ class TestCommandExecutor(unittest.TestCase):
             config_manager=ConfigurationManager(),
             session_manager=SessionManager(),
             registry=None,
-            logger=logging.getLogger("jarvis_lite.test"),
+            logger=logging.getLogger("niko.test"),
             cancellation_token=token,
         )
 

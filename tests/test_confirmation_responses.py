@@ -5,13 +5,13 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.responses import ResponseContext, ResponseKind, ResponseService
+from niko.core.application import NikoApplication
+from niko.responses import ResponseContext, ResponseKind, ResponseService
 
 
 class TestConfirmationResponses(unittest.TestCase):
     def test_pending_and_expired_confirmations(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             svc = ResponseService(config=snap.config, project_root=Path("."))

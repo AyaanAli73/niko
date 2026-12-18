@@ -1,7 +1,7 @@
 # Screen Verification Architecture (Phase 08, Part 8.5)
 
 ## Overview
-`jarvis_lite/vision/verification/` provides deterministic pre-action baseline checks and bounded post-action state verification without repeating mutations (`maximum_mutation_retries = 0`).
+`niko/vision/verification/` provides deterministic pre-action baseline checks and bounded post-action state verification without repeating mutations (`maximum_mutation_retries = 0`).
 
 ## Typed Contracts
 - `ExpectedState` (`ExpectationKind`, `ComparisonOperator`, `UrlComparisonMode`)

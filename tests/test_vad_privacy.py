@@ -6,15 +6,15 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.tools.contracts import TrustedInputSource
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.errors import VoiceCaptureError
-from jarvis_lite.voice.vad import VoiceActivityService, collect_vad_diagnostics
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.loader import build_config_from_dict
+from niko.config.validator import validate_config_dict
+from niko.tools.contracts import TrustedInputSource
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.errors import VoiceCaptureError
+from niko.voice.vad import VoiceActivityService, collect_vad_diagnostics
 from tests.fixtures.audio.fixture_builder import build_vad_scenario
 
 

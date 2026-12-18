@@ -1,4 +1,4 @@
-"""End-to-end CLI subprocess tests for `python -m jarvis_lite`."""
+"""End-to-end CLI subprocess tests for `python -m niko`."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pytest
 def test_cli_help_and_version_subprocess() -> None:
     for flag in ("--help", "--version"):
         proc = subprocess.run(
-            [sys.executable, "-m", "jarvis_lite", flag],
+            [sys.executable, "-m", "niko", flag],
             capture_output=True,
             text=True,
             timeout=15,
@@ -27,7 +27,7 @@ def test_cli_help_and_version_subprocess() -> None:
 @pytest.mark.parametrize("cmd", ["status", "ram", "profile", "doctor"])
 def test_cli_oneshot_commands_subprocess(cmd: str) -> None:
     proc = subprocess.run(
-        [sys.executable, "-m", "jarvis_lite", "--command", cmd, "--json"],
+        [sys.executable, "-m", "niko", "--command", cmd, "--json"],
         capture_output=True,
         text=True,
         timeout=30,
@@ -42,7 +42,7 @@ def test_cli_oneshot_commands_subprocess(cmd: str) -> None:
 @pytest.mark.e2e
 def test_cli_list_commands_and_error_codes() -> None:
     list_proc = subprocess.run(
-        [sys.executable, "-m", "jarvis_lite", "--list-commands"],
+        [sys.executable, "-m", "niko", "--list-commands"],
         capture_output=True,
         text=True,
         timeout=20,
@@ -52,7 +52,7 @@ def test_cli_list_commands_and_error_codes() -> None:
     assert "system.memory" in list_proc.stdout
 
     unk_proc = subprocess.run(
-        [sys.executable, "-m", "jarvis_lite", "--command", "unknown command xyz", "--no-color"],
+        [sys.executable, "-m", "niko", "--command", "unknown command xyz", "--no-color"],
         capture_output=True,
         text=True,
         timeout=20,
@@ -61,7 +61,7 @@ def test_cli_list_commands_and_error_codes() -> None:
     assert unk_proc.returncode == 1
 
     bad_proc = subprocess.run(
-        [sys.executable, "-m", "jarvis_lite", "--json"],
+        [sys.executable, "-m", "niko", "--json"],
         capture_output=True,
         text=True,
         timeout=15,

@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.browser.dom_reader import build_elements_from_raw, compute_document_identity
-from jarvis_lite.vision.models import PrivacyClassification
+from niko.config.manager import ConfigurationManager
+from niko.vision.browser.dom_reader import build_elements_from_raw, compute_document_identity
+from niko.vision.models import PrivacyClassification
 
 
 def test_password_hidden_otp_and_contenteditable_excluded() -> None:

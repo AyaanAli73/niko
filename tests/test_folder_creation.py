@@ -7,9 +7,9 @@ import threading
 
 import pytest
 
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.mutations.models import MutationOutcome
-from jarvis_lite.tools.files import FileToolService
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.mutations.models import MutationOutcome
+from niko.tools.files import FileToolService
 from tests.fixtures.files.mutation_fixture_builder import (
     build_mutation_fixture,
     build_test_files_config,
@@ -81,7 +81,7 @@ def test_folder_creation_dry_run_cancellation_and_post_preflight_race(tmp_path, 
     assert not (ws.desktop_dir / "CancelFolder").exists()
 
     # Simulate another process creating destination right after preflight before os.mkdir!
-    from jarvis_lite.tools.file_control.mutations import windows_backend
+    from niko.tools.file_control.mutations import windows_backend
 
     real_mkdir = windows_backend.safe_mkdir_exclusive
 
@@ -89,7 +89,7 @@ def test_folder_creation_dry_run_cancellation_and_post_preflight_race(tmp_path, 
         os.mkdir(dest)  # External racer wins!
         real_mkdir(dest)  # Must raise DESTINATION_ALREADY_EXISTS
 
-    monkeypatch.setattr("jarvis_lite.tools.file_control.mutations.folder_creator.safe_mkdir_exclusive", _race_mkdir)
+    monkeypatch.setattr("niko.tools.file_control.mutations.folder_creator.safe_mkdir_exclusive", _race_mkdir)
     with pytest.raises(FileMutationError) as ei_race:
         svc.create_folder(root="desktop", name="RaceDir")
     assert ei_race.value.error_code == "DESTINATION_ALREADY_EXISTS"

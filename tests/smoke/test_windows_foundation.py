@@ -10,7 +10,7 @@ import pytest
 from diagnostics.audit import run_hardware_audit
 from diagnostics.hardware import collect_memory_info, collect_storage_info
 from diagnostics.system_info import collect_system_info
-from jarvis_lite.config.paths import resolve_project_root
+from niko.config.paths import resolve_project_root
 
 
 @pytest.mark.windows

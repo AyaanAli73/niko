@@ -17,6 +17,6 @@
 All mutating operations support `--dry-run`.
 
 ## Limitations
-- Windows restricts `SetForegroundWindow` under certain focus-stealing conditions; when denied, JARVIS reports `ACTION_REQUESTED_UNVERIFIED` honestly.
+- Windows restricts `SetForegroundWindow` under certain focus-stealing conditions; when denied, Niko reports `ACTION_REQUESTED_UNVERIFIED` honestly.
 - Mixed-DPI coordinate scaling uses Win32 virtual screen coordinates (`tolerance_px = 24`).
 - Forceful process termination and protected system/UAC surfaces are prohibited.

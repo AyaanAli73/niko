@@ -1,4 +1,4 @@
-"""Export machine-readable JARVIS tool schemas for tooling and future offline AI planning."""
+"""Export machine-readable Niko tool schemas for tooling and future offline AI planning."""
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ import argparse
 import json
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.schema_export import export_catalog, save_exported_schemas
+from niko.config.manager import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
+from niko.tools.schema_export import export_catalog, save_exported_schemas
 
 
 def _build_parser() -> argparse.ArgumentParser:

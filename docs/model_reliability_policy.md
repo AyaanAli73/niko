@@ -1,4 +1,4 @@
-# JARVIS Lite — AI Reliability & Capability Restriction Policy (`Part 5.5`)
+# Niko — AI Reliability & Capability Restriction Policy (`Part 5.5`)
 
 ## 1. Policy States (`ReliabilityPolicyState`)
 Every domain and language scope (`domain:locale`) is governed by measured evaluation evidence rather than guesswork:

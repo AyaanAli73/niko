@@ -2,20 +2,20 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.evaluation.models import (
+from niko.brain.evaluation.models import (
     CaseEvaluationOutcome,
     ExpectedOutcomeClass,
     ReliabilityPolicyState,
 )
-from jarvis_lite.brain.evaluation.reliability_policy import (
+from niko.brain.evaluation.reliability_policy import (
     evaluate_reliability_policies,
     is_model_route_restricted,
 )
-from jarvis_lite.brain.planning import StructuredPlannerOrchestrator
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.planning import StructuredPlannerOrchestrator
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_unreliable_domain_locale_is_disabled_without_disabling_rules() -> None:

@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from jarvis_lite.vision.browser.models import (
+from niko.vision.browser.models import (
     BrowserControlRole,
     BrowserElementIdentity,
     BrowserElementObservation,
     BrowserObservation,
     SemanticLocatorDescriptor,
 )
-from jarvis_lite.vision.browser.reference_store import BrowserReferenceStore
-from jarvis_lite.vision.models import ObservationStatus
+from niko.vision.browser.reference_store import BrowserReferenceStore
+from niko.vision.models import ObservationStatus
 
 
 def _b_obs(session_id: str, expires_at: str, nav_gen: int = 1) -> BrowserObservation:

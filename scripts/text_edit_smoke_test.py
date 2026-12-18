@@ -13,10 +13,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.defaults import get_default_config_dict  # noqa: E402
-from jarvis_lite.config.loader import build_config_from_dict  # noqa: E402
-from jarvis_lite.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS  # noqa: E402
-from jarvis_lite.tools.text import TextToolService  # noqa: E402
+from niko.config.defaults import get_default_config_dict  # noqa: E402
+from niko.config.loader import build_config_from_dict  # noqa: E402
+from niko.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS  # noqa: E402
+from niko.tools.text import TextToolService  # noqa: E402
 
 
 def run_text_edit_smoke() -> dict[str, Any]:

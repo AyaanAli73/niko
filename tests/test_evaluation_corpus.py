@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.evaluation.corpus_loader import (
+from niko.brain.evaluation.corpus_loader import (
     load_dialogue_corpus,
     load_invalid_proposals_corpus,
     load_split_corpus,
 )
-from jarvis_lite.brain.evaluation.corpus_validator import (
+from niko.brain.evaluation.corpus_validator import (
     validate_dialogue_corpus,
     validate_invalid_proposals,
     validate_single_turn_corpus,
 )
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_single_turn_split_corpora_schema_and_coverage() -> None:

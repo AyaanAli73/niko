@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.normalization.models import NormalizationStatus
-from jarvis_lite.voice.transcript_normalizer import VoiceTranscriptNormalizer
+from niko.voice.normalization.models import NormalizationStatus
+from niko.voice.transcript_normalizer import VoiceTranscriptNormalizer
 
 
 class TestVoiceLiteralPreservation(unittest.TestCase):
@@ -21,9 +21,9 @@ class TestVoiceLiteralPreservation(unittest.TestCase):
         self.assertEqual(r_q.extracted_slots.get("query"), "how to close Chrome")
         self.assertFalse(any(t.intent_token == "CLOSE_CANDIDATE" for t in r_q.normalized_tokens))
 
-        r_j = self._norm.normalize("YouTube par Jarvis AI tutorial search karo.")
+        r_j = self._norm.normalize("YouTube par Niko AI tutorial search karo.")
         self.assertFalse(r_j.is_assistant_addressed)
-        self.assertEqual(r_j.extracted_slots.get("query"), "Jarvis AI tutorial")
+        self.assertEqual(r_j.extracted_slots.get("query"), "Niko AI tutorial")
 
         r_nm = self._norm.normalize("Google par Ayan Sharma portfolio search karo.")
         self.assertEqual(r_nm.extracted_slots.get("query"), "Ayan Sharma portfolio")

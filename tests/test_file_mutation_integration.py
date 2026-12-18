@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
 from tests.fixtures.files.mutation_fixture_builder import (
     build_mutation_fixture,
     build_test_files_config,
@@ -17,12 +17,12 @@ def test_end_to_end_multilingual_commands_confirmation_and_guards(tmp_path) -> N
     ws = build_mutation_fixture(tmp_path)
     cfg_files = build_test_files_config(desktop_write=True, documents_write=True, downloads_write=False)
 
-    app = JarvisApplication()
+    app = NikoApplication()
     try:
         app.initialize()
         # Inject synthetic writable fixture config & resolver solely in memory for isolated test
         app._snapshot = replace(app._snapshot, config=replace(app._snapshot.config, files=cfg_files))  # type: ignore[arg-type]
-        from jarvis_lite.tools.files import FileToolService
+        from niko.tools.files import FileToolService
 
         svc = FileToolService(
             files_config=cfg_files,

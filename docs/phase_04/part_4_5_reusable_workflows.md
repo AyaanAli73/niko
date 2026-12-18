@@ -4,7 +4,7 @@
 Implement a declarative, schema-validated sequential workflow engine combining existing `ToolRegistry` tools into named practical desktop workflows (`coding_workspace`, `python_project_setup`, `web_project_setup`, `study_workspace`, `open_selected_pdf`) with preflight checks, bound confirmations, partial completion receipts, emergency cancellation, and safe undo eligibility.
 
 ## 2. Implemented Deliverables
-- **Core Engine (`jarvis_lite/tools/workflow_control/` & `jarvis_lite/tools/workflows.py`)**:
+- **Core Engine (`niko/tools/workflow_control/` & `niko/tools/workflows.py`)**:
   - `models.py`, `errors.py`, `templates.py`, `parameters.py`, `references.py`, `schema.py`, `loader.py`, `registry.py`, `compiler.py`, `preflight.py`, `undo.py`, `executor.py`, `tool_handlers.py`, `workflow_command_parser.py`
 - **Trusted Configuration, Templates, & Definitions**:
   - `assets/templates/python/main.py.txt`, `assets/templates/web/{index.html,style.css,script.js}.txt`

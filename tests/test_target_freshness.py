@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.vision.models import PhysicalBounds
-from jarvis_lite.vision.targeting.errors import ScreenTargetingError
-from jarvis_lite.vision.targeting.models import TargetCandidate, TargetRiskTier
-from jarvis_lite.vision.targeting.target_registry import TargetReferenceRegistry
+from niko.vision.models import PhysicalBounds
+from niko.vision.targeting.errors import ScreenTargetingError
+from niko.vision.targeting.models import TargetCandidate, TargetRiskTier
+from niko.vision.targeting.target_registry import TargetReferenceRegistry
 
 
 def test_target_reference_ttl_and_cross_session_rejection() -> None:

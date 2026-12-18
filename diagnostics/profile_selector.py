@@ -92,7 +92,7 @@ def select_profile(
     baseline: BaselineMetrics | None = None,
     thresholds: ProfileThresholds = DEFAULT_THRESHOLDS,
 ) -> ProfileRecommendation:
-    """Select a conservative JARVIS Lite performance profile deterministically."""
+    """Select a conservative Niko performance profile deterministically."""
     warnings: list[str] = list(storage.warnings)
 
     if not system.supports_x64_runtime:

@@ -6,12 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.errors import (
+from niko.config.errors import (
     ConfigurationNotFoundError,
     ConfigurationParseError,
     UnsupportedSchemaError,
 )
-from jarvis_lite.config.manager import ConfigurationManager
+from niko.config.manager import ConfigurationManager
 
 
 def _fixed_resolver(profile: str, _root: Path) -> tuple[str, str, list[str], list[str]]:
@@ -24,7 +24,7 @@ class TestConfigLoader(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             mgr = ConfigurationManager(Path(tmp), profile_resolver=_fixed_resolver)
             snap = mgr.load(require_main_config=False)
-            self.assertEqual(snap.config.application.name, "JARVIS Lite")
+            self.assertEqual(snap.config.application.name, "Niko")
             self.assertEqual(snap.effective_profile, "balanced")
             self.assertIn("builtin_defaults", snap.sources)
 

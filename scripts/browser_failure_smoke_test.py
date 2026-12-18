@@ -6,10 +6,10 @@ import argparse
 import json
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.models import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.models import (
     BrowserNavigationStatus,
     BrowserSessionStatus,
 )
@@ -116,7 +116,7 @@ def run_browser_failure_smoke(*, headless: bool = True) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run JARVIS Lite offline real-browser failure & checkpoint smoke test.")
+    parser = argparse.ArgumentParser(description="Run Niko offline real-browser failure & checkpoint smoke test.")
     parser.add_argument("--headed", action="store_true", help="Use visible browser window.")
     parser.add_argument("--json", action="store_true", help="Emit JSON output.")
     parser.add_argument("--save-evidence", action="store_true", help="Save source-bound smoke evidence under data/test_reports/.")

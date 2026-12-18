@@ -8,16 +8,16 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.search.models import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.search.models import (
     SearchOutcome,
     SearchProvider,
     SearchRequest,
 )
-from jarvis_lite.tools.browser_control.search.providers import SearchProviderRegistry
-from jarvis_lite.tools.browser_control.search.search_service import SearchToolService
+from niko.tools.browser_control.search.providers import SearchProviderRegistry
+from niko.tools.browser_control.search.search_service import SearchToolService
 from tests.fixtures.browser.search_fixture_server import SearchTestFixtureServer
 
 

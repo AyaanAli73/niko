@@ -8,9 +8,9 @@ from unittest.mock import patch
 
 import pytest
 
-from jarvis_lite.tools.document_control.errors import DocumentControlError
-from jarvis_lite.tools.document_control.pdf.reader import read_immutable_pdf_snapshot
-from jarvis_lite.tools.document_control.pdf.worker import process_worker_payload
+from niko.tools.document_control.errors import DocumentControlError
+from niko.tools.document_control.pdf.reader import read_immutable_pdf_snapshot
+from niko.tools.document_control.pdf.worker import process_worker_payload
 from tests.fixtures.documents.fixture_builder import build_document_sandbox
 
 
@@ -57,7 +57,7 @@ def test_mocked_pypdf_worker_extracts_metadata_and_blocks_encrypted_pdf(tmp_path
             }
 
     fake_pypdf = types.SimpleNamespace(PdfReader=_FakeReader)
-    with patch("jarvis_lite.tools.document_control.pdf.worker.load_pypdf_module", return_value=fake_pypdf):
+    with patch("niko.tools.document_control.pdf.worker.load_pypdf_module", return_value=fake_pypdf):
         res_meta = process_worker_payload(
             header={"operation": "metadata", "document_id": "d1", "limits": {"max_input_bytes": 1048576}},
             pdf_bytes=text_bytes,

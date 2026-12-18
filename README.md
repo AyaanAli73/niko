@@ -36,15 +36,15 @@ Tracked against **Blueprint v1.0** (12 Phases × 5 Parts = 60 Build Parts):
 
 | Phase | Focus | Parts Done | Status | Key Modules |
 | :---: | :--- | :---: | :---: | :--- |
-| **01** | **Foundation & Environment** | `5 / 5` | ✅ Complete | `diagnostics/`, `jarvis_lite/{config,core,commands,session,interface}/` |
-| **02** | **Windows Automation Core** | `5 / 5` | ✅ Complete | `jarvis_lite/tools/{apps,windows,mouse_tools,keyboard_tools,audio,display,media,power,registry,executor}.py` |
-| **03** | **Browser & Web Actions** | `5 / 5` | ✅ Complete | `jarvis_lite/tools/browser.py`, `browser_control/` (Playwright, Search, DOM, Media, Tabs, Recovery) |
-| **04** | **Files, Typing & Workflows** | `5 / 5` | ✅ Complete | `jarvis_lite/tools/{files,text,documents,workflows}.py`, `file_control/`, `document_control/`, `workflow_control/` |
-| **05** | **Local Intelligence & Routing** | `5 / 5` | ✅ Complete | `jarvis_lite/brain/` (Rules-first router, `llama.cpp` Qwen2.5-0.5B, structured JSON planner, corpus eval) |
-| **06** | **Offline Speech Recognition** | `5 / 5` | ✅ Complete | `jarvis_lite/voice/` (Mic capture, VAD, `whisper.cpp` tiny, Hinglish normalization, Vosk, openWakeWord) |
-| **07** | **Natural Voice & Personality** | `5 / 5` | ✅ Complete | `jarvis_lite/voice/` (Kokoro 82M ONNX, SAPI/Piper fallback, TTS normalizer, personality, async queue & cache) |
-| **08** | **Screen Understanding** | `5 / 5` | ✅ Complete | `jarvis_lite/vision/` (Windows UIA tree, Playwright DOM, Tesseract OCR, target ranking & post-action verification) |
-| **09** | **Multi-Step Agent & Memory** | `2 / 5` | 🚧 In Progress | `jarvis_lite/agent/` (**9.1** State Machine & Ownership ✅, **9.2** Multi-Step Planner & `WorkflowExecutor` ✅; **9.3–9.5** Pending) |
+| **01** | **Foundation & Environment** | `5 / 5` | ✅ Complete | `diagnostics/`, `niko/{config,core,commands,session,interface}/` |
+| **02** | **Windows Automation Core** | `5 / 5` | ✅ Complete | `niko/tools/{apps,windows,mouse_tools,keyboard_tools,audio,display,media,power,registry,executor}.py` |
+| **03** | **Browser & Web Actions** | `5 / 5` | ✅ Complete | `niko/tools/browser.py`, `browser_control/` (Playwright, Search, DOM, Media, Tabs, Recovery) |
+| **04** | **Files, Typing & Workflows** | `5 / 5` | ✅ Complete | `niko/tools/{files,text,documents,workflows}.py`, `file_control/`, `document_control/`, `workflow_control/` |
+| **05** | **Local Intelligence & Routing** | `5 / 5` | ✅ Complete | `niko/brain/` (Rules-first router, `llama.cpp` Qwen2.5-0.5B, structured JSON planner, corpus eval) |
+| **06** | **Offline Speech Recognition** | `5 / 5` | ✅ Complete | `niko/voice/` (Mic capture, VAD, `whisper.cpp` tiny, Hinglish normalization, Vosk, openWakeWord) |
+| **07** | **Natural Voice & Personality** | `5 / 5` | ✅ Complete | `niko/voice/` (Kokoro 82M ONNX, SAPI/Piper fallback, TTS normalizer, personality, async queue & cache) |
+| **08** | **Screen Understanding** | `5 / 5` | ✅ Complete | `niko/vision/` (Windows UIA tree, Playwright DOM, Tesseract OCR, target ranking & post-action verification) |
+| **09** | **Multi-Step Agent & Memory** | `2 / 5` | 🚧 In Progress | `niko/agent/` (**9.1** State Machine & Ownership ✅, **9.2** Multi-Step Planner & `WorkflowExecutor` ✅; **9.3–9.5** Pending) |
 | **10** | **Security, Privacy & Permissions** | `0 / 5` | ⏳ Planned | Unified risk policy, confirmation binding, global stop hotkey, adversarial tests |
 | **11** | **Desktop UI & Optimization** | `0 / 5` | ⏳ Planned | Tkinter dashboard, settings UI, worker lifecycle, performance instrumentation |
 | **12** | **Testing, Packaging & Release** | `0 / 5` | ⏳ Planned | End-to-end regression, PyInstaller `onedir` build, offline installer & model packs |
@@ -137,7 +137,7 @@ niko/
 ├── JARVIS_Lite_Blueprint_English.pdf    # 12-phase / 60-part technical blueprint
 ├── config/                              # TOML configs, pronunciation lexicons, workflows
 ├── diagnostics/                         # Hardware & system diagnostics
-├── jarvis_lite/
+├── niko/
 │   ├── agent/                           # Part 9.1–9.2 state machine, planner, WorkflowExecutor
 │   ├── brain/                           # Rules-first router, llama.cpp client, structured planner
 │   ├── commands/                        # Command registry & handlers

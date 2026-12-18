@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.core.resource_budget import AdmissionDecision
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.core.resource_budget import AdmissionDecision
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     DEFAULT_ACTION_RESULT_SCHEMA,
     ActionOutcome,
     ActionResult,
@@ -22,8 +22,8 @@ from jarvis_lite.tools.contracts import (
     TrustedInputSource,
     VerificationPolicy,
 )
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 
 
 def _make_exec_with_tool(tool_id: str, handler, *, dry_run: bool = True, risk=ToolRiskLevel.REVERSIBLE, start_proc: bool = False):

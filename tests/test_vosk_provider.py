@@ -7,13 +7,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT
-from jarvis_lite.voice.recognition.models import RecognitionRequest, TranscriptStatus
-from jarvis_lite.voice.recognition.vosk_asset_manager import import_offline_vosk_model
-from jarvis_lite.voice.recognition.vosk_provider import VoskSpeechProvider
-from jarvis_lite.voice.recognition.vosk_worker import run_vosk_stream_transcribe
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.models import TARGET_CAPTURE_FORMAT
+from niko.voice.recognition.models import RecognitionRequest, TranscriptStatus
+from niko.voice.recognition.vosk_asset_manager import import_offline_vosk_model
+from niko.voice.recognition.vosk_provider import VoskSpeechProvider
+from niko.voice.recognition.vosk_worker import run_vosk_stream_transcribe
 
 
 class _FakeKaldiRecognizer:
@@ -57,7 +57,7 @@ class TestVoskProvider(unittest.TestCase):
             (src_model / "conf" / "mfcc.conf").write_text("# test", encoding="utf-8")
             (src_model / "LICENSE").write_text("Apache-2.0", encoding="utf-8")
 
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             snap = app.initialize(
                 runtime_overrides={
                     "voice": {

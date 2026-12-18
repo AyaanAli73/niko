@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from jarvis_lite.tools.contracts import parse_tool_request_json
-from jarvis_lite.tools.errors import ToolRequestParseError
+from niko.tools.contracts import parse_tool_request_json
+from niko.tools.errors import ToolRequestParseError
 
 
 def test_valid_json_request_preserves_unicode_payload() -> None:

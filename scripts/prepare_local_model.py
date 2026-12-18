@@ -11,12 +11,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.local_model.asset_manager import build_asset_plan, prepare_and_install_assets  # noqa: E402
-from jarvis_lite.brain.local_model.errors import LocalModelError  # noqa: E402
-from jarvis_lite.brain.local_model.integrity import verify_all_assets  # noqa: E402
-from jarvis_lite.brain.local_model.manifest import load_manifest  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
+from niko.brain.local_model.asset_manager import build_asset_plan, prepare_and_install_assets  # noqa: E402
+from niko.brain.local_model.errors import LocalModelError  # noqa: E402
+from niko.brain.local_model.integrity import verify_all_assets  # noqa: E402
+from niko.brain.local_model.manifest import load_manifest  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

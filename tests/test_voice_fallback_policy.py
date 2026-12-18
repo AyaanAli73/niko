@@ -6,25 +6,25 @@ import time
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT
-from jarvis_lite.voice.recognition.fallback_policy import (
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.models import TARGET_CAPTURE_FORMAT
+from niko.voice.recognition.fallback_policy import (
     detect_critical_provider_conflict,
     evaluate_provider_fallback,
 )
-from jarvis_lite.voice.recognition.models import (
+from niko.voice.recognition.models import (
     RecognitionRequest,
     TranscriptResult,
     TranscriptStatus,
 )
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.recognition.recognition_service import SpeechRecognitionService
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.recognition.recognition_service import SpeechRecognitionService
 
 
 class TestVoiceFallbackPolicy(unittest.TestCase):
     def test_manual_policy_blocks_auto_fallback_and_verified_fallback_caps_retries(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap_manual = app.initialize()
         try:
             req = RecognitionRequest(pcm_bytes=b"\x01\x00" * 3200, audio_format=TARGET_CAPTURE_FORMAT)
@@ -54,7 +54,7 @@ class TestVoiceFallbackPolicy(unittest.TestCase):
         finally:
             app.shutdown()
 
-        app2 = JarvisApplication(project_root=Path("."))
+        app2 = NikoApplication(project_root=Path("."))
         snap_fb = app2.initialize(
             runtime_overrides={
                 "voice": {

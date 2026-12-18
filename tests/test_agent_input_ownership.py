@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.agent.errors import AgentError
-from jarvis_lite.agent.input_ownership import DesktopInputOwnershipService, InputOwnershipLease
+from niko.agent.errors import AgentError
+from niko.agent.input_ownership import DesktopInputOwnershipService, InputOwnershipLease
 
 
 def test_exclusive_ownership_blocks_conflict_and_forgery() -> None:

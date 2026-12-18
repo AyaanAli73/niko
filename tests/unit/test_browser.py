@@ -7,10 +7,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.backend import BackendLaunchOutput
-from jarvis_lite.tools.browser_control.models import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.backend import BackendLaunchOutput
+from niko.tools.browser_control.models import (
     BrowserBackendInfo,
     BrowserBackendType,
     BrowserMode,
@@ -18,13 +18,13 @@ from jarvis_lite.tools.browser_control.models import (
     BrowserSessionStatus,
     BrowserVerificationLevel,
 )
-from jarvis_lite.tools.browser_control.webbrowser_backend import WebBrowserFallbackBackend
+from niko.tools.browser_control.webbrowser_backend import WebBrowserFallbackBackend
 
 
 @pytest.mark.unit
 def test_launch_reuse_and_dry_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     binfo = BrowserBackendInfo("google_chrome", "Google Chrome", "chrome", "C:/Chrome/chrome.exe", True, True, "mock")
-    monkeypatch.setattr("jarvis_lite.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
+    monkeypatch.setattr("niko.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
 
     fake_backend = MagicMock()
     fake_backend.is_connected.return_value = True

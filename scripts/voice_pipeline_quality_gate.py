@@ -9,10 +9,10 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from jarvis_lite.config.errors import ConfigurationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.stt import collect_stt_diagnostics
-from jarvis_lite.voice.voice_router import (
+from niko.config.errors import ConfigurationError
+from niko.config.manager import ConfigurationManager
+from niko.voice.stt import collect_stt_diagnostics
+from niko.voice.voice_router import (
     collect_voice_normalization_diagnostics,
     collect_voice_routing_diagnostics,
 )

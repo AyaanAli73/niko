@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Run JARVIS Lite Phase 01 Foundation Quality Gate using .venv.
+    Run Niko Phase 01 Foundation Quality Gate using .venv.
 #>
 [CmdletBinding()]
 param(

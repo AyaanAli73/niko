@@ -9,21 +9,21 @@ from unittest.mock import patch
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.search.models import SearchRequest
-from jarvis_lite.tools.browser_control.search.search_service import SearchToolService
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import ActionResultStatus, parse_tool_request_json
-from jarvis_lite.tools.errors import ToolRequestParseError
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.commands.models import CommandResultStatus
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.manager import ConfigurationManager
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.search.models import SearchRequest
+from niko.tools.browser_control.search.search_service import SearchToolService
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import ActionResultStatus, parse_tool_request_json
+from niko.tools.errors import ToolRequestParseError
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 
 
 @pytest.mark.security
@@ -122,7 +122,7 @@ def test_search_queries_redacted_from_logs_and_safe_from_execution(tmp_path: Pat
 
 @pytest.mark.security
 def test_command_literal_queries_and_negations_never_execute_apps_or_power(tmp_path: Path) -> None:
-    app = JarvisApplication(project_root=tmp_path)
+    app = NikoApplication(project_root=tmp_path)
     app.initialize(
         runtime_overrides={
             "performance": {"profile": "balanced"},

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.models import RoutingDecisionStatus
-from jarvis_lite.brain.number_parser import NumericArgumentParser
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.models import RoutingDecisionStatus
+from niko.brain.number_parser import NumericArgumentParser
+from niko.brain.router import BrainRouter
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_numeric_parser_formats_and_ranges() -> None:

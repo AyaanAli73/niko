@@ -1,4 +1,4 @@
-"""Shared isolated pytest fixtures for JARVIS Lite Phase 01 tests."""
+"""Shared isolated pytest fixtures for Niko Phase 01 tests."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from typing import Iterator
 import pytest
 
 from diagnostics.hardware import MemoryInfo
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
 
 
 def synthetic_balanced_resolver(
@@ -49,13 +49,13 @@ def synthetic_memory_ok() -> MemoryInfo:
 
 
 @pytest.fixture
-def jarvis_app(tmp_project_dir: Path) -> Iterator[JarvisApplication]:
-    """Initialized JarvisApplication bound to an isolated temporary directory."""
+def jarvis_app(tmp_project_dir: Path) -> Iterator[NikoApplication]:
+    """Initialized NikoApplication bound to an isolated temporary directory."""
     mgr = ConfigurationManager(
         project_root=tmp_project_dir,
         profile_resolver=synthetic_balanced_resolver,
     )
-    app = JarvisApplication(project_root=tmp_project_dir, config_manager=mgr)
+    app = NikoApplication(project_root=tmp_project_dir, config_manager=mgr)
     app.initialize()
     yield app
     app.shutdown()

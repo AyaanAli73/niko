@@ -8,13 +8,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.core.resource_budget import ResourceBudgetManager, ResourceSnapshot
-from jarvis_lite.tools.application_registry.discovery import ApplicationDiscoverer
-from jarvis_lite.tools.application_registry.errors import ApplicationLaunchError
-from jarvis_lite.tools.application_registry.launcher import ApplicationLauncher
-from jarvis_lite.tools.application_registry.models import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.core.resource_budget import ResourceBudgetManager, ResourceSnapshot
+from niko.tools.application_registry.discovery import ApplicationDiscoverer
+from niko.tools.application_registry.errors import ApplicationLaunchError
+from niko.tools.application_registry.launcher import ApplicationLauncher
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
     ApplicationLaunchRequest,
@@ -22,9 +22,9 @@ from jarvis_lite.tools.application_registry.models import (
     ProcessRecord,
     WindowObservation,
 )
-from jarvis_lite.tools.application_registry.registry import ApplicationRegistry
-from jarvis_lite.tools.application_registry.resolver import ApplicationResolver
-from jarvis_lite.tools.application_registry.verification import LaunchVerifier
+from niko.tools.application_registry.registry import ApplicationRegistry
+from niko.tools.application_registry.resolver import ApplicationResolver
+from niko.tools.application_registry.verification import LaunchVerifier
 
 
 def _setup_launcher(exe_path: Path, launch_fn=None, verifier=None):
@@ -59,8 +59,8 @@ class TestApplicationLauncher(unittest.TestCase):
             mock_launch = MagicMock(return_value=111)
             launcher = _setup_launcher(exe, launch_fn=mock_launch)
 
-            with patch("jarvis_lite.tools.application_registry.launcher.platform.system", return_value="Windows"), patch(
-                "jarvis_lite.tools.application_registry.discovery.platform.system", return_value="Windows"
+            with patch("niko.tools.application_registry.launcher.platform.system", return_value="Windows"), patch(
+                "niko.tools.application_registry.discovery.platform.system", return_value="Windows"
             ):
                 dry = launcher.open_application(ApplicationLaunchRequest("notepad", dry_run=True))
                 self.assertEqual(dry.status, ApplicationLaunchStatus.DRY_RUN_VALID)
@@ -97,8 +97,8 @@ class TestApplicationLauncher(unittest.TestCase):
             mock_launch = MagicMock(return_value=111)
             launcher = _setup_launcher(exe, launch_fn=mock_launch, verifier=verifier)
 
-            with patch("jarvis_lite.tools.application_registry.launcher.platform.system", return_value="Windows"), patch(
-                "jarvis_lite.tools.application_registry.discovery.platform.system", return_value="Windows"
+            with patch("niko.tools.application_registry.launcher.platform.system", return_value="Windows"), patch(
+                "niko.tools.application_registry.discovery.platform.system", return_value="Windows"
             ):
                 res = launcher.open_application(ApplicationLaunchRequest("notepad"))
                 self.assertEqual(res.status, ApplicationLaunchStatus.ALREADY_RUNNING_VERIFIED)
@@ -123,9 +123,9 @@ class TestApplicationLauncher(unittest.TestCase):
             budget_mgr = ResourceBudgetManager(cfg.performance)
 
             low_snap = ResourceSnapshot(4096.0, 200.0, 30.0, 20.0, 50.0, 4)
-            with patch("jarvis_lite.tools.application_registry.launcher.platform.system", return_value="Windows"), patch(
-                "jarvis_lite.tools.application_registry.discovery.platform.system", return_value="Windows"
-            ), patch("jarvis_lite.tools.application_registry.launcher.take_resource_snapshot", return_value=low_snap):
+            with patch("niko.tools.application_registry.launcher.platform.system", return_value="Windows"), patch(
+                "niko.tools.application_registry.discovery.platform.system", return_value="Windows"
+            ), patch("niko.tools.application_registry.launcher.take_resource_snapshot", return_value=low_snap):
                 res = launcher.open_application(
                     ApplicationLaunchRequest("notepad"),
                     resource_budget_manager=budget_mgr,

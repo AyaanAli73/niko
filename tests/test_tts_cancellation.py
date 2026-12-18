@@ -6,17 +6,17 @@ import threading
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.speaker import SpeakerController
-from jarvis_lite.voice.synthesis.models import SpeechRequest, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.sapi_provider import WindowsSapiProvider
-from jarvis_lite.voice.synthesis.waveform_validation import validate_and_pack_waveform
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.speaker import SpeakerController
+from niko.voice.synthesis.models import SpeechRequest, TtsSynthesisStatus
+from niko.voice.synthesis.sapi_provider import WindowsSapiProvider
+from niko.voice.synthesis.waveform_validation import validate_and_pack_waveform
 
 
 class TestTtsCancellation(unittest.TestCase):
     def test_cancel_token_aborts_sapi_synthesis_and_playback_cleanly(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "provider": "windows_sapi"}}})
         try:
             sapi = WindowsSapiProvider(config=snap.config)

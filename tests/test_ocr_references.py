@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.vision.models import PhysicalBounds
-from jarvis_lite.vision.visual.errors import VisualObservationError
-from jarvis_lite.vision.visual.models import OCRConfidenceCategory, OCRObservation, OCRWord
-from jarvis_lite.vision.visual.visual_references import OcrReferenceStore
+from niko.vision.models import PhysicalBounds
+from niko.vision.visual.errors import VisualObservationError
+from niko.vision.visual.models import OCRConfidenceCategory, OCRObservation, OCRWord
+from niko.vision.visual.visual_references import OcrReferenceStore
 
 
 def _make_obs(session_id: str = "s1") -> OCRObservation:

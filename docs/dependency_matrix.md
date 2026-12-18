@@ -1,4 +1,4 @@
-# JARVIS Lite Dependency Matrix
+# Niko Dependency Matrix
 
 | Dependency | Purpose | Required/Optional | Phase | Offline | CPU-Only | Native Binary | Status |
 |---|---|---|---|---|---|---|---|

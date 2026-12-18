@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.commands.parser import parse_command
-from jarvis_lite.tools.file_control.file_search_parser import parse_file_search_command
+from niko.commands.parser import parse_command
+from niko.tools.file_control.file_search_parser import parse_file_search_command
 
 
 @pytest.mark.parametrize(

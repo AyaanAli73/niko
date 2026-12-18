@@ -1,4 +1,4 @@
-# JARVIS Lite — Multi-Step Planning Architecture (Phase 09 Part 9.2)
+# Niko — Multi-Step Planning Architecture (Phase 09 Part 9.2)
 
 ```
 User Request

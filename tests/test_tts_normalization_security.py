@@ -6,17 +6,17 @@ import threading
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.normalizer import SpeechNormalizer, SpeechPrivacyStatus
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.synthesis.models import TtsSynthesisStatus
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.normalizer import SpeechNormalizer, SpeechPrivacyStatus
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.models import TtsSynthesisStatus
+from niko.voice.tts import SpeechSynthesisService
 
 
 class TestTtsNormalizationSecurity(unittest.TestCase):
     def test_sensitive_secrets_redacted_in_speech_while_display_remains_intact(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))
@@ -31,7 +31,7 @@ class TestTtsNormalizationSecurity(unittest.TestCase):
             app.shutdown()
 
     def test_ssml_injection_rejected_and_cancellation_invalidates_plan(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True}}})
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

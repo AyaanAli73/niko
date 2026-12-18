@@ -2,8 +2,8 @@
 
 ## Summary
 - **Package Additions**:
-  - `jarvis_lite/voice/normalization/` (`11` modules) + facade `jarvis_lite/voice/transcript_normalizer.py`
-  - `jarvis_lite/voice/interaction/` (`10` modules) + facade `jarvis_lite/voice/voice_router.py`
+  - `niko/voice/normalization/` (`11` modules) + facade `niko/voice/transcript_normalizer.py`
+  - `niko/voice/interaction/` (`10` modules) + facade `niko/voice/voice_router.py`
 - **Config & Locks**: `[voice.normalization]` and `[voice.routing]` added to schema, defaults, loader, validator, `config.toml`, and `config.example.toml` (`execution_mode = "preview_only"` default, `"approved_low_risk"` blocked until Part 6.5).
 - **UI, Commands, & Doctor**: Extended `VoiceCapturePanel` with display-mode switch, critical-token badges, action preview, `Re-Normalize` edit invalidation, and `Proceed / Confirm` trusted UI button; registered `voice.normalizer_status` and `voice.routing_status`; added `voice_normalization` and `voice_routing` checks to `doctor`.
 - **CLIs & Corpora**: `scripts/{inspect_voice_normalizer.py,inspect_voice_routing.py,normalize_transcript.py,voice_command_smoke_test.py,evaluate_voice_commands.py,benchmark_voice_pipeline.py,voice_pipeline_quality_gate.py}` and `tests/fixtures/transcripts/{normalization_cases.jsonl (157),clarification_cases.jsonl (34)}`.

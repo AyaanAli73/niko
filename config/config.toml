@@ -1214,9 +1214,50 @@ speak_step_progress = false
 speak_final_summary = true
 speak_partial_failures_honestly = true
 
+[agent.context]
+enabled = true
+ttl_seconds = 120
+max_lifetime_seconds = 300
+max_context_records = 20
+max_result_sets = 5
+max_results_per_set = 20
+max_label_chars = 160
+max_context_bytes = 32768
+ephemeral_only = true
+deterministic_first = true
+allow_model_resolution = true
+
+[agent.context.freshness]
+require_verified_results = true
+require_fresh_target_resolution = true
+invalidate_on_page_close = true
+invalidate_on_application_close = true
+clarify_on_application_change = true
+clarify_on_selection_change = true
+allow_stale_coordinates = false
+
+[agent.context.resolution]
+max_candidates = 8
+max_model_attempts = 1
+model_timeout_seconds = 15
+allow_ordinal_resolution = true
+allow_relative_selection = true
+allow_safe_query_reuse = true
+allow_automatic_wraparound = false
+
+[agent.context.clarification]
+enabled = true
+timeout_seconds = 30
+
+[agent.context.privacy]
+store_raw_audio = false
+store_screenshots = false
+store_full_dom = false
+store_sensitive_fields = false
+
 [memory]
 enabled = false
-database_path = "data/memory/jarvis.db"
+database_path = "data/memory/niko.db"
 store_conversations = false
 max_database_mb = 50
 
@@ -1233,7 +1274,7 @@ allow_elevated_execution = false
 enabled = true
 level = "INFO"
 directory = "logs"
-filename = "jarvis.log"
+filename = "niko.log"
 max_file_size_mb = 2
 backup_count = 2
 console_enabled = true

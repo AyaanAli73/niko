@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Run JARVIS Lite automated tests using the project virtual environment.
+    Run Niko automated tests using the project virtual environment.
 #>
 [CmdletBinding()]
 param(

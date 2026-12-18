@@ -6,9 +6,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.application_registry.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.application_registry.models import (
     ApplicationLaunchResult,
     ApplicationLaunchStatus,
 )
@@ -16,7 +16,7 @@ from jarvis_lite.tools.application_registry.models import (
 
 class TestApplicationCommands(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = JarvisApplication()
+        self.app = NikoApplication()
         self.app.initialize()
 
     def tearDown(self) -> None:
@@ -39,7 +39,7 @@ class TestApplicationCommands(unittest.TestCase):
             "browser kholo --dry-run",
         ):
             with patch(
-                "jarvis_lite.tools.apps.ApplicationToolService.open",
+                "niko.tools.apps.ApplicationToolService.open",
                 return_value=fake_res,
             ) as mock_open:
                 res = self.app.command_service.process_text(phrase)

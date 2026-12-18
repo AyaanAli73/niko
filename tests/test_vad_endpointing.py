@@ -7,10 +7,10 @@ import time
 import unittest
 from dataclasses import replace
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
-from jarvis_lite.voice.vad import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
+from niko.voice.vad import (
     DetectorState,
     LiveVadMonitor,
     StopReason,

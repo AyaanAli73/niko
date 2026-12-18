@@ -6,9 +6,9 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.synthesis import collect_tts_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.synthesis import collect_tts_diagnostics
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(diag, indent=2))
         return 0
 
-    print("JARVIS Lite — Offline Text-to-Speech Diagnostics (Part 7.1)")
+    print("Niko — Offline Text-to-Speech Diagnostics (Part 7.1)")
     print(f"Overall Status : {diag['overall_status']} | Enabled: {diag['enabled']} | Mode: {diag['configured_provider_mode']}")
     print(f"Adapter Note   : {diag['kokoro_adapter_decision']}")
     print(f"SAPI Voices    : {diag['sapi']['voice_count']} (Hindi SAPI installed: {diag['sapi']['hindi_voice_installed']})")

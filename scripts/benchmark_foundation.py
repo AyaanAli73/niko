@@ -17,9 +17,9 @@ from typing import Any
 
 import psutil
 
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.logging_setup import LOGGER_NAMESPACE
+from niko.config.paths import resolve_project_root
+from niko.core.application import NikoApplication
+from niko.core.logging_setup import LOGGER_NAMESPACE
 
 MIB = 1024 * 1024
 
@@ -74,7 +74,7 @@ def measure_directory_bytes(path: Path) -> int | None:
 def collect_storage_audit(project_root: Path) -> dict[str, Any]:
     """Measure bounded storage sizes across project directories in MiB."""
     targets = {
-        "jarvis_lite_mib": project_root / "jarvis_lite",
+        "niko_mib": project_root / "niko",
         "diagnostics_code_mib": project_root / "diagnostics",
         "tests_mib": project_root / "tests",
         "docs_mib": project_root / "docs",
@@ -104,7 +104,7 @@ def run_benchmark(
 
     # 1. Startup & shutdown timing
     t0 = time.perf_counter()
-    app = JarvisApplication(project_root=root)
+    app = NikoApplication(project_root=root)
     snapshot = app.initialize()
     startup_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
@@ -152,7 +152,7 @@ def run_benchmark(
     if mode == "standard":
         sub0 = time.perf_counter()
         sub = subprocess.run(
-            [sys.executable, "-m", "jarvis_lite", "--command", "version", "--json"],
+            [sys.executable, "-m", "niko", "--command", "version", "--json"],
             cwd=root,
             capture_output=True,
             text=True,
@@ -173,7 +173,7 @@ def run_benchmark(
 
     return {
         "schema_version": 1,
-        "project": "JARVIS Lite",
+        "project": "Niko",
         "phase": "01",
         "part": "1.5",
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -222,7 +222,7 @@ def save_benchmark_report(report: dict[str, Any], output_dir: Path) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.benchmark_foundation",
-        description="JARVIS Lite Phase 01 foundation benchmark utility.",
+        description="Niko Phase 01 foundation benchmark utility.",
     )
     parser.add_argument("--quick", action="store_true", help="Run quick benchmark (default).")
     parser.add_argument("--standard", action="store_true", help="Run standard benchmark + subprocess timing.")
@@ -247,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=2, ensure_ascii=False))
         else:
             print("==============================================")
-            print("    JARVIS LITE - FOUNDATION BENCHMARK")
+            print("    Niko LITE - FOUNDATION BENCHMARK")
             print("==============================================")
             print(f"Mode / Scenario : {mode} / {report['scenario']}")
             print(f"Profile         : {report['hardware_profile']}")

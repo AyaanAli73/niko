@@ -1,7 +1,7 @@
 # Speech Text Normalization Reference (Phase 07, Part 7.2)
 
 ## 1. Distinct Text Representations
-JARVIS Lite keeps speech preparation strictly separate from terminal/GUI display and tool execution:
+Niko keeps speech preparation strictly separate from terminal/GUI display and tool execution:
 1. **Original text**: Exact verified assistant response (preserved untouched in `SpeechNormalizationResult.original_text` and `SpeechPlan.original_text`).
 2. **Display text**: Exact text rendered to the user (`display_text == original_text`).
 3. **Speech-ready text**: Normalized Hindi/English/Hinglish wording prepared for pronunciation (`speech_ready_text`), with every transformation recorded cleanly via `TransformationEdit(rule_id, stage, source_span, source_text, replacement_text)`.

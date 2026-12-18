@@ -5,13 +5,13 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.normalizer import ResponseStatusMetadata, SpeechNormalizer
+from niko.core.application import NikoApplication
+from niko.voice.normalizer import ResponseStatusMetadata, SpeechNormalizer
 
 
 class TestDateTimeAndCurrencyExpansion(unittest.TestCase):
     def test_dates_times_and_ambiguous_slash_protection(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))
@@ -40,7 +40,7 @@ class TestDateTimeAndCurrencyExpansion(unittest.TestCase):
             app.shutdown()
 
     def test_currency_preserves_exact_values_without_fx_conversion(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

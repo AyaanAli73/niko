@@ -7,18 +7,18 @@ import platform
 import tkinter as tk
 from dataclasses import dataclass
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.input_control.coordinates import validate_desktop_point
-from jarvis_lite.tools.input_control.factory import create_default_input_executor
-from jarvis_lite.tools.input_control.input_state import InputStateTracker
-from jarvis_lite.tools.input_control.models import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.input_control.coordinates import validate_desktop_point
+from niko.tools.input_control.factory import create_default_input_executor
+from niko.tools.input_control.input_state import InputStateTracker
+from niko.tools.input_control.models import (
     InputActionRequest,
     InputActionStatus,
     InputOperation,
 )
-from jarvis_lite.tools.input_control.unicode_input import validate_and_encode_text
-from jarvis_lite.tools.window_management.monitors import MonitorDiscoveryService
-from jarvis_lite.tools.windows_native.input_api import win32_input_api
+from niko.tools.input_control.unicode_input import validate_and_encode_text
+from niko.tools.window_management.monitors import MonitorDiscoveryService
+from niko.tools.windows_native.input_api import win32_input_api
 
 
 @dataclass
@@ -41,7 +41,7 @@ def run_controlled_smoke(*, dry_run: bool = False) -> SmokeOutcome:
         return SmokeOutcome(passed=False, message="No active monitors detected.")
 
     root = tk.Tk()
-    root.title("JARVIS Lite Input Smoke Window")
+    root.title("Niko Input Smoke Window")
     root.geometry("460x180+260+220")
     text_box = tk.Text(root, width=50, height=5, font=("Segoe UI", 12))
     text_box.pack(padx=12, pady=12)
@@ -53,7 +53,7 @@ def run_controlled_smoke(*, dry_run: bool = False) -> SmokeOutcome:
     root.update()
 
     try:
-        sample = "Hello JARVIS नमस्ते"
+        sample = "Hello Niko नमस्ते"
         payload = validate_and_encode_text(sample, max_length=cfg.input_control.max_text_length)
         dest_x = min(mon_list[0].work_area.right - 80, max(mon_list[0].work_area.left + 80, 420))
         dest_y = min(mon_list[0].work_area.bottom - 80, max(mon_list[0].work_area.top + 80, 310))

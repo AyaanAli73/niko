@@ -7,14 +7,14 @@ from dataclasses import replace
 
 import pytest
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import deep_merge
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import ToolRequest, TrustedInputSource
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import deep_merge
+from niko.config.validator import validate_config_dict
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import ToolRequest, TrustedInputSource
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 from tests.fixtures.files.mutation_fixture_builder import (
     build_mutation_fixture,
     build_test_files_config,
@@ -51,7 +51,7 @@ def test_local_ai_caller_cannot_bypass_write_guard_or_overwrite_or_forge_confirm
     reg = register_builtin_tools(ToolRegistry(), finalize=True)
     exe = ToolExecutor(reg)
 
-    from jarvis_lite.config.manager import ConfigurationManager
+    from niko.config.manager import ConfigurationManager
 
     snap = ConfigurationManager().load()
     snap = replace(snap, config=replace(snap.config, files=cfg_files))
@@ -104,7 +104,7 @@ def test_local_ai_caller_cannot_bypass_write_guard_or_overwrite_or_forge_confirm
 def test_mutation_logs_omit_private_filenames_and_paths(tmp_path) -> None:
     ws = build_mutation_fixture(tmp_path)
     cfg_files = build_test_files_config(desktop_write=True)
-    from jarvis_lite.tools.files import FileToolService
+    from niko.tools.files import FileToolService
 
     svc = FileToolService(
         files_config=cfg_files,
@@ -120,7 +120,7 @@ def test_mutation_logs_omit_private_filenames_and_paths(tmp_path) -> None:
         def emit(self, record: logging.LogRecord) -> None:
             captured_msgs.append(record.getMessage())
 
-    mut_logger = logging.getLogger("jarvis_lite.files.mutations")
+    mut_logger = logging.getLogger("niko.files.mutations")
     handler = _ListHandler(level=logging.INFO)
     prev_level = mut_logger.level
     mut_logger.setLevel(logging.INFO)

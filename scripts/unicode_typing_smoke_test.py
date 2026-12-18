@@ -15,22 +15,22 @@ if str(PROJECT_ROOT) not in sys.path:
 
 
 def run_unicode_typing_smoke(*, run_live: bool = False) -> dict[str, Any]:
-    env_flag = os.environ.get("JARVIS_RUN_UNICODE_TYPING_SMOKE", "").strip() == "1"
+    env_flag = os.environ.get("Niko_RUN_UNICODE_TYPING_SMOKE", "").strip() == "1"
     if not (run_live or env_flag):
         return {
             "status": "SKIPPED_OPT_IN_REQUIRED",
-            "message": "Pass --run-live or set JARVIS_RUN_UNICODE_TYPING_SMOKE=1 to run interactive SendInput smoke test inside a disposable Tkinter Text box.",
+            "message": "Pass --run-live or set Niko_RUN_UNICODE_TYPING_SMOKE=1 to run interactive SendInput smoke test inside a disposable Tkinter Text box.",
         }
 
     import tkinter as tk
 
-    from jarvis_lite.tools.text_control.unicode_insertion import (
+    from niko.tools.text_control.unicode_insertion import (
         prepare_unicode_lines,
         submit_unicode_batches,
     )
 
     root = tk.Tk()
-    root.title("JARVIS Lite Unicode Typing Smoke Window")
+    root.title("Niko Unicode Typing Smoke Window")
     root.geometry("420x200+120+120")
     box = tk.Text(root, width=48, height=8)
     box.pack(padx=12, pady=12)

@@ -10,11 +10,11 @@ import time
 
 import psutil
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.normalizer import SpeechNormalizer
-from jarvis_lite.voice.synthesis.asset_manager import extract_kokoro_vocab
-from jarvis_lite.voice.text_normalization.phoneme_processor import phonemize_and_validate_segment
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.normalizer import SpeechNormalizer
+from niko.voice.synthesis.asset_manager import extract_kokoro_vocab
+from niko.voice.text_normalization.phoneme_processor import phonemize_and_validate_segment
 
 
 def _pct95(vals: list[float]) -> float:

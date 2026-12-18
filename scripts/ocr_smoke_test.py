@@ -6,11 +6,11 @@ import argparse
 import json
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import ObservationStatus
-from jarvis_lite.vision.ocr import OcrObservationService
-from jarvis_lite.vision.visual.models import ImageTransform
-from jarvis_lite.vision.visual.tesseract_assets import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import ObservationStatus
+from niko.vision.ocr import OcrObservationService
+from niko.vision.visual.models import ImageTransform
+from niko.vision.visual.tesseract_assets import (
     probe_tesseract_runtime,
     verify_tessdata_assets,
 )

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.commands.normalizer import normalize_input
-from jarvis_lite.tools.browser_control.search.search_parser import parse_search_command
+from niko.commands.normalizer import normalize_input
+from niko.tools.browser_control.search.search_parser import parse_search_command
 
 
 @pytest.mark.unit
@@ -27,15 +27,15 @@ from jarvis_lite.tools.browser_control.search.search_parser import parse_search_
         ("Google par C++ tutorial search karo", "google", "C++ tutorial", "managed", False),
         ("YouTube pe Blender tutorial dhundo", "youtube", "Blender tutorial", "managed", False),
         ("YouTube mein C++ tutorial search kar do", "youtube", "C++ tutorial", "managed", False),
-        ("Jarvis, search Google for Python", "google", "Python", "managed", False),
-        ("Jarvis YouTube par Blender search karo", "youtube", "Blender", "managed", False),
+        ("Niko, search Google for Python", "google", "Python", "managed", False),
+        ("Niko YouTube par Blender search karo", "youtube", "Blender", "managed", False),
         ("गूगल पर राजस्थान का इतिहास खोजो", "google", "राजस्थान का इतिहास", "managed", False),
         ("यूट्यूब पर ब्लेंडर ट्यूटोरियल खोजो", "youtube", "ब्लेंडर ट्यूटोरियल", "managed", False),
         ("जार्विस, गूगल पर पाइथन ट्यूटोरियल सर्च करो", "google", "पाइथन ट्यूटोरियल", "managed", False),
         ('search Google for "Google Chrome"', "google", "Google Chrome", "managed", False),
         ('search "what is Google" on YouTube', "youtube", "what is Google", "managed", False),
         ('Google par "coding kaise kare" search karo', "google", "coding kaise kare", "managed", False),
-        ('Google par "JARVIS AI assistant" search karo', "google", "JARVIS AI assistant", "managed", False),
+        ('Google par "Niko AI assistant" search karo', "google", "Niko AI assistant", "managed", False),
         ('search Google for "why not use Python"', "google", "why not use Python", "managed", False),
         ("Google par React and Node.js tutorial search karo", "google", "React and Node.js tutorial", "managed", False),
         ("search Google for Python in default browser", "google", "Python", "default", False),

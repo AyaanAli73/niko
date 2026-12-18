@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.tools.contracts import ToolRequest
-from jarvis_lite.tools.workflow_control.errors import WorkflowControlError
+from niko.tools.contracts import ToolRequest
+from niko.tools.workflow_control.errors import WorkflowControlError
 from tests.fixtures.workflows.fixture_builder import build_workflow_sandbox
 
 
@@ -58,7 +58,7 @@ def test_workflow_logs_exclude_private_project_paths_and_file_text(
 ) -> None:
     sb = build_workflow_sandbox(tmp_path)
     secret_proj = "SecretClientPortfolio99"
-    with caplog.at_level(logging.INFO, logger="jarvis_lite.workflows"):
+    with caplog.at_level(logging.INFO, logger="niko.workflows"):
         prev = sb.workflow_service.preview(
             workflow_id="python_project_setup",
             parameters={"root": "projects", "project_name": secret_proj},
@@ -75,5 +75,5 @@ def test_workflow_logs_exclude_private_project_paths_and_file_text(
     for rec in caplog.records:
         msg = rec.getMessage()
         assert secret_proj not in msg
-        assert "Hello from JARVIS Lite!" not in msg
+        assert "Hello from Niko!" not in msg
         assert str(sb.approved_projects_dir) not in msg

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.text_control.clipboard_transaction import execute_clipboard_paste_transaction
-from jarvis_lite.tools.text_control.models import ClipboardSnapshot
-from jarvis_lite.tools.windows_native.input_api import SendInputOutcome
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.text_control.clipboard_transaction import execute_clipboard_paste_transaction
+from niko.tools.text_control.models import ClipboardSnapshot
+from niko.tools.windows_native.input_api import SendInputOutcome
 
 
 class _FakeClipboardAdapter:

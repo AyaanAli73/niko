@@ -7,7 +7,7 @@ import unittest
 from io import StringIO
 from unittest.mock import patch
 
-from jarvis_lite.core.application import JarvisApplication
+from niko.core.application import NikoApplication
 from scripts.inspect_applications import main as inspect_main
 
 
@@ -20,7 +20,7 @@ class TestApplicationIntegration(unittest.TestCase):
             self.assertTrue(any(item["app_id"] == "notepad" for item in parsed))
 
     def test_command_service_dry_run_end_to_end_without_spawn(self) -> None:
-        app = JarvisApplication()
+        app = NikoApplication()
         app.initialize()
         try:
             with patch("subprocess.Popen") as mock_popen:

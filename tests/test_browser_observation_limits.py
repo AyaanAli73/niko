@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.browser.dom_reader import build_elements_from_raw, compute_document_identity
+from niko.config.manager import ConfigurationManager
+from niko.vision.browser.dom_reader import build_elements_from_raw, compute_document_identity
 
 
 def test_text_and_response_byte_budgets_enforce_partial_truncation() -> None:

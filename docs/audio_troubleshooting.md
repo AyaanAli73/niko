@@ -1,4 +1,4 @@
-# JARVIS Lite — Audio & System Controls Troubleshooting
+# Niko — Audio & System Controls Troubleshooting
 
 ## 1. Pycaw Import or Dependency Errors
 - Verify dependencies inside the project virtual environment:
@@ -17,10 +17,10 @@
 - Use `.\.venv\Scripts\python.exe -m scripts.inspect_system_controls --audio-devices` to inspect `ACTIVE`, `DISABLED`, `DISCONNECTED`, and `NOT_PRESENT` playback devices.
 
 ## 4. Bluetooth or HDMI Device Switches Mid-Operation (`ENDPOINT_CHANGED`)
-- `AudioController` binds each operation to the resolved `endpoint_reference` ID. If the Windows default playback device changes before write or read-back, JARVIS halts safely instead of writing to an unintended device. Retry the command once the preferred output is active.
+- `AudioController` binds each operation to the resolved `endpoint_reference` ID. If the Windows default playback device changes before write or read-back, Niko halts safely instead of writing to an unintended device. Retry the command once the preferred output is active.
 
 ## 5. Volume Read-Back Mismatch (`ADJUSTED_VALUE_VERIFIED` vs `ACTION_REQUESTED_UNVERIFIED`)
 - Some hardware audio drivers quantize discrete volume steps (commonly +/-1%). Differences within `[audio].verification_tolerance_percent` (default `1%`) are reported honestly as `ADJUSTED_VALUE_VERIFIED`; larger mismatches are flagged `UNVERIFIED`.
 
 ## 6. Unsupported External Monitor Brightness (`UNSUPPORTED_BRIGHTNESS`)
-- Desktop monitors connected via DisplayPort/HDMI often disable DDC/CI or lack WMI brightness drivers. JARVIS honestly reports unsupported displays without using fake black overlays or unverified gamma hacks.
+- Desktop monitors connected via DisplayPort/HDMI often disable DDC/CI or lack WMI brightness drivers. Niko honestly reports unsupported displays without using fake black overlays or unverified gamma hacks.

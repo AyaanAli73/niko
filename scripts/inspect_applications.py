@@ -7,14 +7,14 @@ import json
 import sys
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.apps import ApplicationToolService
+from niko.config.manager import ConfigurationManager
+from niko.tools.apps import ApplicationToolService
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.inspect_applications",
-        description="Inspect JARVIS Lite supported and locally discovered Windows applications (read-only).",
+        description="Inspect Niko supported and locally discovered Windows applications (read-only).",
     )
     parser.add_argument("--list-supported", action="store_true", help="List all registered applications.")
     parser.add_argument("--list-available", action="store_true", help="List locally installed applications.")

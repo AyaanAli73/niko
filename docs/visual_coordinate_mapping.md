@@ -6,6 +6,6 @@
 3. `processed_image_pixels`: Coordinates emitted by Tesseract TSV after optional crop, upscale (`scale_x`, `scale_y`), and padding (`padding_left`, `padding_top`).
 
 ## Inverse Mapping
-`jarvis_lite/vision/visual/coordinate_mapper.py` maps every `OCRWord` box back cleanly:
+`niko/vision/visual/coordinate_mapper.py` maps every `OCRWord` box back cleanly:
 - `transform_processed_box_to_original(left, top, width, height, transform)`
 - `transform_processed_box_to_screen(left, top, width, height, transform)` (returns `None` when `mapping_verified=False`).

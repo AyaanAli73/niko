@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.voice.evaluation.listening_session import ListeningSessionManager
-from jarvis_lite.voice.evaluation.tts_models import ListeningRating
+from niko.voice.evaluation.listening_session import ListeningSessionManager
+from niko.voice.evaluation.tts_models import ListeningRating
 
 
 def test_listening_session_reports_pending_without_human_ratings() -> None:
@@ -23,7 +23,7 @@ def test_listening_session_validates_rating_bounds_and_averages() -> None:
             ListeningRating("en_01", "kokoro_onnx", "bm_george", 1.0, "english_dominant", 6, 4, 4, 4, 4)
         )
     sess.add_rating(
-        ListeningRating("en_01", "kokoro_onnx", "bm_george", 1.0, "english_dominant", 5, 4, 5, 4, 5, heard_summary="Jarvis ready")
+        ListeningRating("en_01", "kokoro_onnx", "bm_george", 1.0, "english_dominant", 5, 4, 5, 4, 5, heard_summary="Niko ready")
     )
     summary = sess.summarize()
     assert summary["status"] == "HUMAN_VERIFIED"

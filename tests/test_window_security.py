@@ -7,25 +7,25 @@ import unittest
 from io import StringIO
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
 
 
 class TestWindowSecurity(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = JarvisApplication()
+        self.app = NikoApplication()
         self.app.initialize()
 
     def tearDown(self) -> None:
         self.app.shutdown()
 
     def test_negated_compound_and_unrelated_confirmations_do_not_mutate(self) -> None:
-        with patch("jarvis_lite.tools.windows_native.window_api.win32_window_api.show_window") as m_show, patch(
-            "jarvis_lite.tools.windows_native.window_api.win32_window_api.set_foreground"
+        with patch("niko.tools.windows_native.window_api.win32_window_api.show_window") as m_show, patch(
+            "niko.tools.windows_native.window_api.win32_window_api.set_foreground"
         ) as m_fg, patch(
-            "jarvis_lite.tools.windows_native.window_api.win32_window_api.set_window_pos"
+            "niko.tools.windows_native.window_api.win32_window_api.set_window_pos"
         ) as m_pos, patch(
-            "jarvis_lite.tools.windows_native.window_api.win32_window_api.post_close"
+            "niko.tools.windows_native.window_api.win32_window_api.post_close"
         ) as m_close, patch("psutil.Process.kill") as m_kill, patch("psutil.Process.terminate") as m_term:
             for payload in (
                 "Don't close Chrome",

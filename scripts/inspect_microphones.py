@@ -12,8 +12,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.voice.devices import enumerate_input_devices  # noqa: E402
-from jarvis_lite.voice.sounddevice_backend import SoundDeviceAudioBackend  # noqa: E402
+from niko.voice.devices import enumerate_input_devices  # noqa: E402
+from niko.voice.sounddevice_backend import SoundDeviceAudioBackend  # noqa: E402
 
 
 def inspect_microphones_data(
@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if payload.get("available") else 1
 
     print("=" * 68)
-    print("  JARVIS LITE - MICROPHONE DISCOVERY (READ-ONLY)")
+    print("  Niko LITE - MICROPHONE DISCOVERY (READ-ONLY)")
     print("=" * 68)
     print(f"Backend          : {payload.get('backend')} (available={payload.get('available')})")
     if not payload.get("available"):

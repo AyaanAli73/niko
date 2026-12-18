@@ -6,14 +6,14 @@ import math
 
 import pytest
 
-from jarvis_lite.tools.contracts import (
+from niko.tools.contracts import (
     FieldSchema,
     FieldSchemaProperty,
     ObjectSchema,
     ToolRequest,
 )
-from jarvis_lite.tools.errors import ToolValidationError
-from jarvis_lite.tools.schemas import (
+from niko.tools.errors import ToolValidationError
+from niko.tools.schemas import (
     redact_sensitive_arguments,
     validate_arguments_against_schema,
     validate_tool_request,

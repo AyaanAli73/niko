@@ -8,14 +8,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation.pronunciation_evaluator import evaluate_pronunciation_case
-from jarvis_lite.voice.evaluation.semantic_evaluator import evaluate_semantic_case
-from jarvis_lite.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
-from jarvis_lite.voice.normalizer import SpeechNormalizer
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation.pronunciation_evaluator import evaluate_pronunciation_case
+from niko.voice.evaluation.semantic_evaluator import evaluate_semantic_case
+from niko.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
+from niko.voice.normalizer import SpeechNormalizer
+from niko.voice.tts import SpeechSynthesisService
 
 
 def main(argv: list[str] | None = None) -> int:

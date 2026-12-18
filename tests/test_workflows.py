@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.tools.contracts import ToolRequest
-from jarvis_lite.tools.workflow_control.models import WorkflowStatus
+from niko.tools.contracts import ToolRequest
+from niko.tools.workflow_control.models import WorkflowStatus
 from tests.fixtures.workflows.fixture_builder import build_workflow_sandbox
 
 

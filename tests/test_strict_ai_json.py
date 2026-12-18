@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.brain.planning.errors import AI_JSON_DUPLICATE_KEY, AI_JSON_INVALID, AIPlannerError
-from jarvis_lite.brain.planning.strict_json import parse_strict_json
+from niko.brain.planning.errors import AI_JSON_DUPLICATE_KEY, AI_JSON_INVALID, AIPlannerError
+from niko.brain.planning.strict_json import parse_strict_json
 
 
 @pytest.mark.parametrize(

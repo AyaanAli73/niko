@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.text_control.models import GuiTargetClassification
-from jarvis_lite.tools.text_control.target_guard import FocusedControlDetails, GuiTextTargetGuard
-from jarvis_lite.tools.window_management.models import WindowBounds, WindowInfo, WindowState
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.text_control.models import GuiTargetClassification
+from niko.tools.text_control.target_guard import FocusedControlDetails, GuiTextTargetGuard
+from niko.tools.window_management.models import WindowBounds, WindowInfo, WindowState
 
 
 def _win(
@@ -92,7 +92,7 @@ def test_blocks_terminal_password_vscode_non_editor_and_active_selection() -> No
 
 
 def test_accepts_vscode_open_file_editor_and_notepad_control() -> None:
-    vsc_ok = _win(app_id="vscode", display="Visual Studio Code", wcls="Chrome_WidgetWin_1", title="main.py - jarvis_lite - Visual Studio Code")
+    vsc_ok = _win(app_id="vscode", display="Visual Studio Code", wcls="Chrome_WidgetWin_1", title="main.py - niko - Visual Studio Code")
     tg_ok = GuiTextTargetGuard(
         input_guard=_StubGuard(vsc_ok),
         foreground_hwnd_fn=lambda: 500,

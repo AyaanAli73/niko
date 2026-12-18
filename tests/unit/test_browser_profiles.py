@@ -1,4 +1,4 @@
-"""Unit tests for JARVIS isolated browser profile isolation, locking, and cleanup."""
+"""Unit tests for Niko isolated browser profile isolation, locking, and cleanup."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.tools.browser_control.errors import BrowserProfileError
-from jarvis_lite.tools.browser_control.models import BrowserProfileMode
-from jarvis_lite.tools.browser_control.profile_manager import (
+from niko.tools.browser_control.errors import BrowserProfileError
+from niko.tools.browser_control.models import BrowserProfileMode
+from niko.tools.browser_control.profile_manager import (
     LOCK_FILENAME,
     MARKER_FILENAME,
     BrowserProfileManager,

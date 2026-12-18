@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.voice.synthesis.asset_manager import extract_kokoro_vocab
-from jarvis_lite.voice.text_normalization.phoneme_processor import phonemize_and_validate_segment
+from niko.voice.synthesis.asset_manager import extract_kokoro_vocab
+from niko.voice.text_normalization.phoneme_processor import phonemize_and_validate_segment
 
 
 class _FakeBackend:

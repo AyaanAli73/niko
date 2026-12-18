@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.errors import AgentError
-from jarvis_lite.config.manager import ConfigurationManager
+from niko.agent.controller import AgentController
+from niko.agent.errors import AgentError
+from niko.config.manager import ConfigurationManager
 
 
 def test_emergency_stop_blocks_admission_and_requires_explicit_clean_reset() -> None:

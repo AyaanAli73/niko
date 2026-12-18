@@ -1,4 +1,4 @@
-"""Read-only diagnostics inspector for JARVIS Lite Part 6.3 offline Speech Recognition."""
+"""Read-only diagnostics inspector for Niko Part 6.3 offline Speech Recognition."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ import argparse
 import json
 from typing import Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.stt import collect_stt_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.stt import collect_stt_diagnostics
 
 
 def main(argv: Sequence[str] | None = None) -> int:

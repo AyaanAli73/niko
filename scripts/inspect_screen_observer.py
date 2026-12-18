@@ -6,9 +6,9 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.vision import ScreenObserverService, collect_vision_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.vision import ScreenObserverService, collect_vision_diagnostics
 
 
 def main(argv: list[str] | None = None) -> int:

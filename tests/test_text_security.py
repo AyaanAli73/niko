@@ -7,15 +7,15 @@ from dataclasses import replace
 
 import pytest
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import deep_merge
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import ToolRequest, TrustedInputSource
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import deep_merge
+from niko.config.manager import ConfigurationManager
+from niko.config.validator import validate_config_dict
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import ToolRequest, TrustedInputSource
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 
@@ -101,7 +101,7 @@ def test_ai_caller_cannot_bypass_replace_confirmation_or_log_raw_text(tmp_path) 
         def emit(self, record: logging.LogRecord) -> None:
             records.append(record.getMessage())
 
-    txt_logger = logging.getLogger("jarvis_lite.files.text_editing")
+    txt_logger = logging.getLogger("niko.files.text_editing")
     cap = _CapHandler()
     txt_logger.addHandler(cap)
     orig_lvl = txt_logger.level

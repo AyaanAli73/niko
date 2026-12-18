@@ -10,15 +10,15 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.discovery import is_playwright_available
-from jarvis_lite.tools.catalog import build_builtin_tool_definitions
-from jarvis_lite.vision import BrowserObservationService
-from jarvis_lite.vision.models import ObservationStatus
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.discovery import is_playwright_available
+from niko.tools.catalog import build_builtin_tool_definitions
+from niko.vision import BrowserObservationService
+from niko.vision.models import ObservationStatus
 
 
 def test_browser_vision_tools_cli_and_doctor() -> None:
@@ -39,7 +39,7 @@ def test_browser_vision_tools_cli_and_doctor() -> None:
         assert tools[tid].risk_level.value == "READ_ONLY"
 
     root = Path(__file__).resolve().parents[1]
-    app = JarvisApplication(project_root=root)
+    app = NikoApplication(project_root=root)
     app.initialize()
     try:
         res = app.command_service.process_text("Browser observation status", input_source=InputSource.CLI_INTERACTIVE)
@@ -86,7 +86,7 @@ def test_real_playwright_local_fixture_observation_and_freshness() -> None:
         b_svc.navigate(f"http://127.0.0.1:{port}/index.html")
         obs = obs_svc.observe_current_page(session_id="pw_test")
         assert obs.status in {ObservationStatus.OBSERVED, ObservationStatus.PARTIALLY_OBSERVED}
-        assert obs.safe_title == "JARVIS Browser Observation Fixture"
+        assert obs.safe_title == "Niko Browser Observation Fixture"
 
         safe_json = json.dumps(obs.to_safe_dict())
         assert "SYNTHETIC_PWD_CANARY_802" not in safe_json
@@ -96,7 +96,7 @@ def test_real_playwright_local_fixture_observation_and_freshness() -> None:
         # Verify EN + HI headings discovered in order
         headings = [e for e in obs.elements if e.role.value == "HEADING"]
         assert len(headings) >= 2
-        assert "JARVIS Local Observation Page" in headings[0].safe_name
+        assert "Niko Local Observation Page" in headings[0].safe_name
 
         # Verify duplicate "Save" buttons marked ambiguous
         saves = [e for e in obs.elements if e.role.value == "BUTTON" and e.safe_name == "Save"]

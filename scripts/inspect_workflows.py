@@ -6,12 +6,12 @@ import argparse
 import json
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.apps import ApplicationToolService
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.workflows import WorkflowToolService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.apps import ApplicationToolService
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
+from niko.tools.workflows import WorkflowToolService
 
 
 def inspect_workflows_payload(*, workflow_id: str | None = None) -> dict[str, Any]:
@@ -72,7 +72,7 @@ def inspect_workflows_payload(*, workflow_id: str | None = None) -> dict[str, An
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect Part 4.5 JARVIS Lite reusable workflows (read-only).")
+    parser = argparse.ArgumentParser(description="Inspect Part 4.5 Niko reusable workflows (read-only).")
     parser.add_argument("--list", action="store_true", help="List workflows.")
     parser.add_argument("--workflow", type=str, default=None, help="Inspect specific workflow ID or alias.")
     parser.add_argument("--validate", action="store_true", help="Validate all trusted workflow definitions cleanly.")

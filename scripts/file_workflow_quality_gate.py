@@ -16,27 +16,27 @@ from typing import Any
 
 import psutil
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.apps import ApplicationToolService
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.document_control.associations import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.config.validator import validate_config_dict
+from niko.core.health import run_health_check
+from niko.tools.apps import ApplicationToolService
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.document_control.associations import (
     probe_windows_registered_handler,
     verify_registered_handler_policy,
 )
-from jarvis_lite.tools.document_control.models import DocumentType
-from jarvis_lite.tools.document_control.pdf.dependency import inspect_pdf_dependency
-from jarvis_lite.tools.document_control.pdf.resource_limits import probe_job_object_support
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.file_control.errors import FileControlError
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.reparse_guard import inspect_stat_safety
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.workflow_control.models import WorkflowStatus
-from jarvis_lite.tools.workflows import WorkflowToolService
+from niko.tools.document_control.models import DocumentType
+from niko.tools.document_control.pdf.dependency import inspect_pdf_dependency
+from niko.tools.document_control.pdf.resource_limits import probe_job_object_support
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.errors import FileControlError
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.reparse_guard import inspect_stat_safety
+from niko.tools.registry import ToolRegistry
+from niko.tools.workflow_control.models import WorkflowStatus
+from niko.tools.workflows import WorkflowToolService
 from tests.fixtures.workflows.fixture_builder import build_workflow_sandbox
 
 
@@ -324,7 +324,7 @@ def run_final_phase4_quality_gate(
 
     stat_safety_probe = inspect_stat_safety(os.lstat(root), exists=True)
     storage_info = {
-        "workflow_control_kb": _measure_dir_kb(root / "jarvis_lite" / "tools" / "workflow_control"),
+        "workflow_control_kb": _measure_dir_kb(root / "niko" / "tools" / "workflow_control"),
         "workflow_configs_kb": _measure_dir_kb(root / "config" / "workflows"),
         "templates_kb": _measure_dir_kb(root / "assets" / "templates"),
     }
@@ -345,7 +345,7 @@ def run_final_phase4_quality_gate(
 
     report = {
         "schema_version": 1,
-        "project": "JARVIS Lite",
+        "project": "Niko",
         "phase": "04",
         "part": "4.5",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -387,7 +387,7 @@ def run_final_phase4_quality_gate(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run JARVIS Lite Final Phase 04 Quality Gate.")
+    parser = argparse.ArgumentParser(description="Run Niko Final Phase 04 Quality Gate.")
     parser.add_argument("--quick", action="store_true", help="Run fast contract, checkpoint, and diagnostics checks.")
     parser.add_argument("--full", action="store_true", help="Run full non-disruptive Part 4.5 test suites as well.")
     parser.add_argument("--json", action="store_true", help="Print JSON output.")

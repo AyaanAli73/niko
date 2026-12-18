@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.schema import VoiceTtsPiperConfig
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.synthesis.piper_provider import (
+from niko.config.manager import ConfigurationManager
+from niko.config.schema import VoiceTtsPiperConfig
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.piper_provider import (
     PiperSpeechProvider,
     verify_piper_assets,
 )

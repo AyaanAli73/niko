@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.normalizer import ResponseStatusMetadata, SpeechNormalizer
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.normalizer import ResponseStatusMetadata, SpeechNormalizer
 
 
 def _load_cases(root: Path, quick: bool, lang_filter: str) -> list[dict[str, Any]]:

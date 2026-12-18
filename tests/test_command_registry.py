@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.commands.errors import AmbiguousAliasError, DuplicateCommandError
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.models import (
+from niko.commands.errors import AmbiguousAliasError, DuplicateCommandError
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.models import (
     CommandAvailability,
     CommandCategory,
     CommandDefinition,
 )
-from jarvis_lite.commands.registry import CommandRegistry
+from niko.commands.registry import CommandRegistry
 
 
 class TestCommandRegistry(unittest.TestCase):

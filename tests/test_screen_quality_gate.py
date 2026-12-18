@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.evaluation import (
+from niko.vision.evaluation import (
     evaluate_screen_understanding,
     load_evaluation_corpus,
 )

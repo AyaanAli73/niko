@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.search.errors import SearchQueryError
-from jarvis_lite.tools.browser_control.search.query_validation import validate_search_query
+from niko.tools.browser_control.search.errors import SearchQueryError
+from niko.tools.browser_control.search.query_validation import validate_search_query
 
 
 @pytest.mark.unit

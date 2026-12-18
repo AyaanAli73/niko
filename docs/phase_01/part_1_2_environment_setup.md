@@ -1,7 +1,7 @@
 # Phase 01, Part 1.2 — Repository and Environment Setup
 
 ## Overview
-Part 1.2 establishes the Git repository, centralized project metadata (`jarvis_lite/project_info.py`), separated dependency declarations (`requirements/base.txt`, `requirements/development.txt`), `pyproject.toml`, editor/Git conventions (`.editorconfig`, `.gitattributes`, `.gitignore`), `AGENTS.md`, bootstrap/wheelhouse/test PowerShell scripts, and `scripts/verify_environment.py`.
+Part 1.2 establishes the Git repository, centralized project metadata (`niko/project_info.py`), separated dependency declarations (`requirements/base.txt`, `requirements/development.txt`), `pyproject.toml`, editor/Git conventions (`.editorconfig`, `.gitattributes`, `.gitignore`), `AGENTS.md`, bootstrap/wheelhouse/test PowerShell scripts, and `scripts/verify_environment.py`.
 
 ## Manual Setup (No PowerShell Script Execution Required)
 ```powershell

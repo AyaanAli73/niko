@@ -1,4 +1,4 @@
-# JARVIS Lite Foundation Quality Gate
+# Niko Foundation Quality Gate
 
 ## Gates
 1. `gate_01_runtime`: Python 3.14 x64, Windows x64, `.venv`, required foundation files.

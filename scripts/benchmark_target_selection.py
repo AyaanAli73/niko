@@ -7,12 +7,12 @@ import json
 import time
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import PhysicalBounds, PrivacyClassification
-from jarvis_lite.vision.targeting.ambiguity_resolver import AmbiguityClarificationStore
-from jarvis_lite.vision.targeting.candidate_ranker import filter_and_rank_candidates
-from jarvis_lite.vision.targeting.models import TargetCandidate
-from jarvis_lite.vision.targeting.multilingual_aliases import parse_target_request
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import PhysicalBounds, PrivacyClassification
+from niko.vision.targeting.ambiguity_resolver import AmbiguityClarificationStore
+from niko.vision.targeting.candidate_ranker import filter_and_rank_candidates
+from niko.vision.targeting.models import TargetCandidate
+from niko.vision.targeting.multilingual_aliases import parse_target_request
 
 
 def run_benchmark() -> dict[str, object]:

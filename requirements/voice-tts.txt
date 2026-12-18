@@ -3,7 +3,7 @@
 # Compatibility Decision:
 #   - 'kokoro-onnx==0.6.1' requires-python '>=3.10,<3.14' (excludes Python 3.14.4) and falls back
 #     under pip to legacy 'kokoro-onnx==0.4.7' with phonemizer-fork/csvw/rdflib overhead.
-#   - JARVIS Lite instead uses a direct CPU ONNX Runtime adapter (onnx-community/Kokoro-82M-v1.0-ONNX)
+#   - Niko instead uses a direct CPU ONNX Runtime adapter (onnx-community/Kokoro-82M-v1.0-ONNX)
 #     paired with reviewed Windows x64 CPU wheels:
 #       onnxruntime==1.32.0 (cp314-win_amd64, CPUExecutionProvider only)
 #       numpy==2.5.5 (cp314-win_amd64)

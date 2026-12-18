@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
-from jarvis_lite.tools.system_control.battery_service import BatteryService
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.system_control.battery_service import BatteryService
+from niko.tools.system_control.models import (
     PowerSourceType,
     SystemControlOperation,
     SystemControlRequest,
     SystemControlStatus,
 )
-from jarvis_lite.tools.windows_native.power_api import WindowsSystemPowerRaw
+from niko.tools.windows_native.power_api import WindowsSystemPowerRaw
 
 
 def test_desktop_without_battery_never_reports_zero_percent() -> None:

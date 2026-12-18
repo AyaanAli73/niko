@@ -7,10 +7,10 @@ import json
 import sys
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.models import BrowserNavigationStatus, BrowserSessionStatus
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.models import BrowserNavigationStatus, BrowserSessionStatus
 from tests.fixtures.browser.navigation_fixture import BrowserTestFixtureServer
 
 
@@ -49,7 +49,7 @@ def run_browser_smoke(*, headless: bool = True, online_url: str | None = None, b
             passed = (
                 launch_res.status == BrowserNavigationStatus.SUCCESS
                 and nav_index.status == BrowserNavigationStatus.SUCCESS
-                and "JARVIS Offline Test Home" in (nav_index.page_title or "")
+                and "Niko Offline Test Home" in (nav_index.page_title or "")
                 and nav_redirect.status == BrowserNavigationStatus.SUCCESS
                 and nav_redirect.redirected
                 and nav_404.status == BrowserNavigationStatus.HTTP_ERROR

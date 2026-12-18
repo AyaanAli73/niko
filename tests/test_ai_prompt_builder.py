@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.brain.planning.catalog_selector import CandidateSelector
-from jarvis_lite.brain.planning.errors import AI_CONTEXT_LIMIT_EXCEEDED, AIPlannerError
-from jarvis_lite.brain.planning.prompt_builder import (
+from niko.brain.planning.catalog_selector import CandidateSelector
+from niko.brain.planning.errors import AI_CONTEXT_LIMIT_EXCEEDED, AIPlannerError
+from niko.brain.planning.prompt_builder import (
     PlannerPromptBuilder,
     validate_few_shot_examples,
 )
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_reviewed_examples_pass_real_registry_validation() -> None:

@@ -15,12 +15,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.health import run_health_check  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.dependency import inspect_pdf_dependency  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.resource_limits import probe_job_object_support  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.health import run_health_check  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.document_control.pdf.dependency import inspect_pdf_dependency  # noqa: E402
+from niko.tools.document_control.pdf.resource_limits import probe_job_object_support  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 REQUIRED_PART44_DOCS = (
     "docs/document_operations_reference.md",
@@ -186,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(rep, indent=2))
     else:
         print(
-            f"JARVIS Lite Part 4.4 Gate: core={rep['core_status']}, "
+            f"Niko Part 4.4 Gate: core={rep['core_status']}, "
             f"optional_pdf={rep['optional_pdf_extraction_status']} "
             f"({rep['passed_checks']}/{rep['total_checks']})"
         )

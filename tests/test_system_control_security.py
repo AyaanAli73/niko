@@ -6,11 +6,11 @@ from unittest.mock import patch
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
+from niko.commands.models import CommandResultStatus
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
 
 
 @pytest.mark.security
@@ -32,13 +32,13 @@ def test_unsafe_system_control_config_rejected(section: str, key: str, value) ->
 
 @pytest.mark.security
 def test_negated_and_compound_system_commands_blocked_before_backends() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
-        with patch("jarvis_lite.tools.windows_native.audio_backend.PycawAudioBackend.write_volume_scalar") as mock_vol, patch(
-            "jarvis_lite.tools.windows_native.audio_backend.PycawAudioBackend.write_mute"
+        with patch("niko.tools.windows_native.audio_backend.PycawAudioBackend.write_volume_scalar") as mock_vol, patch(
+            "niko.tools.windows_native.audio_backend.PycawAudioBackend.write_mute"
         ) as mock_mute, patch(
-            "jarvis_lite.tools.windows_native.power_api.WindowsPowerBackend.execute_power_transition"
+            "niko.tools.windows_native.power_api.WindowsPowerBackend.execute_power_transition"
         ) as mock_pwr:
             for cmd in (
                 "Don't mute",
@@ -61,11 +61,11 @@ def test_negated_and_compound_system_commands_blocked_before_backends() -> None:
 
 @pytest.mark.security
 def test_shutdown_command_never_executes_when_disabled_or_forced() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         with patch(
-            "jarvis_lite.tools.windows_native.power_api.WindowsPowerBackend.execute_power_transition"
+            "niko.tools.windows_native.power_api.WindowsPowerBackend.execute_power_transition"
         ) as mock_pwr, patch("subprocess.run") as mock_sub:
             for cmd in ("shutdown computer", "computer band karo", "shutdown computer --force", "restart computer"):
                 res = app.command_service.process_text(cmd)

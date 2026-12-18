@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 import unittest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
 
 
 class TestCommandHandlers(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = JarvisApplication()
+        self.app = NikoApplication()
         self.app.initialize()
 
     def tearDown(self) -> None:
@@ -20,7 +20,7 @@ class TestCommandHandlers(unittest.TestCase):
     def test_all_core_handlers(self) -> None:
         svc = self.app.command_service
         for cmd in (
-            "hello jarvis",
+            "hello niko",
             "about",
             "version",
             "capabilities",

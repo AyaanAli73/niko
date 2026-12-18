@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.tools.document_control.errors import DocumentControlError
-from jarvis_lite.tools.document_control.models import SelectionSource
+from niko.tools.document_control.errors import DocumentControlError
+from niko.tools.document_control.models import SelectionSource
 from tests.fixtures.documents.fixture_builder import build_document_sandbox
 
 

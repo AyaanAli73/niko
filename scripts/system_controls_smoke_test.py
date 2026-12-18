@@ -6,9 +6,9 @@ import argparse
 import platform
 from dataclasses import dataclass
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.audio import AudioToolService
-from jarvis_lite.tools.system_control.models import SystemControlStatus
+from niko.config.manager import ConfigurationManager
+from niko.tools.audio import AudioToolService
+from niko.tools.system_control.models import SystemControlStatus
 
 
 @dataclass

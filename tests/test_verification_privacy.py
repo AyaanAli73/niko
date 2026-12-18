@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.health import run_health_check
+from niko.config.manager import ConfigurationManager
+from niko.core.health import run_health_check
 
 
 def test_verification_privacy_defaults_locked_and_health_present() -> None:

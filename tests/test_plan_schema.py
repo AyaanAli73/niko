@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.agent.errors import AgentError
-from jarvis_lite.agent.plan_schema import (
+from niko.agent.errors import AgentError
+from niko.agent.plan_schema import (
     PlanOutputType,
     ResultReference,
     build_plan_proposal_from_dict,

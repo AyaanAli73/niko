@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.tools.workflow_control.models import StepStatus, WorkflowStatus
-from jarvis_lite.tools.workflow_control.schema import parse_and_validate_workflow_dict
+from niko.tools.workflow_control.models import StepStatus, WorkflowStatus
+from niko.tools.workflow_control.schema import parse_and_validate_workflow_dict
 from tests.fixtures.workflows.fixture_builder import build_workflow_sandbox
 
 
@@ -34,7 +34,7 @@ def test_python_and_web_project_workflows_execute_cleanly_end_to_end(tmp_path: P
     assert done_rec.verified_steps == 5
     main_py = sb.approved_projects_dir / "AlphaPy" / "main.py"
     assert main_py.is_file()
-    assert 'print("Hello from JARVIS Lite!")' in main_py.read_text(encoding="utf-8")
+    assert 'print("Hello from Niko!")' in main_py.read_text(encoding="utf-8")
     assert sb.app_service.launched == ["vscode"]
     assert any("main.py" in entry for entry in sb.opened_documents)
 

@@ -6,10 +6,10 @@ import dataclasses
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.schema import VoiceSttConfig
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.language_policy import validate_requested_language
-from jarvis_lite.voice.recognition.whisper_cli import build_whisper_cli_invocation
+from niko.config.schema import VoiceSttConfig
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.language_policy import validate_requested_language
+from niko.voice.recognition.whisper_cli import build_whisper_cli_invocation
 
 
 class TestWhisperRuntimeInvocation(unittest.TestCase):

@@ -1,4 +1,4 @@
-# JARVIS Lite — Automation Security Model
+# Niko — Automation Security Model
 
 ## Core Security Boundaries
 1. **Finalized Registry (`ToolRegistry.finalize()`)**: No user command or model output can register arbitrary callables or handlers at runtime.

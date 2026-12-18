@@ -6,14 +6,14 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.responses import ResponseContext, ResponseKind, ResponseService
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.core.application import NikoApplication
+from niko.responses import ResponseContext, ResponseKind, ResponseService
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
 
 
 class TestResponseLocalization(unittest.TestCase):
     def test_en_hi_hinglish_open_and_time_greetings(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             svc = ResponseService(config=snap.config, project_root=Path("."))

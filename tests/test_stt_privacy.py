@@ -8,18 +8,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.recognition.models import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.manager import ConfigurationManager
+from niko.config.validator import validate_config_dict
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.recognition.models import (
     RecognitionRequest,
     TranscriptResult,
     TranscriptStatus,
 )
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.recognition.recognition_service import SpeechRecognitionService
-from jarvis_lite.voice.recognition.temporary_workspace import create_temp_stt_workspace
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.recognition.recognition_service import SpeechRecognitionService
+from niko.voice.recognition.temporary_workspace import create_temp_stt_workspace
 
 
 class _ListHandler(logging.Handler):
@@ -65,7 +65,7 @@ class TestSttPrivacyAndValidation(unittest.TestCase):
     def test_disallowed_temp_wav_creates_zero_files(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            from jarvis_lite.voice.recognition.errors import SttError
+            from niko.voice.recognition.errors import SttError
 
             with self.assertRaises(SttError) as ctx:
                 create_temp_stt_workspace(project_root=root, allow_temporary_wav=False)

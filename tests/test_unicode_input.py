@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.input_control.errors import InputValidationError
-from jarvis_lite.tools.input_control.unicode_input import validate_and_encode_text
+from niko.tools.input_control.errors import InputValidationError
+from niko.tools.input_control.unicode_input import validate_and_encode_text
 
 
 def test_encode_english_hindi_hinglish_and_surrogate_emoji() -> None:
-    en = validate_and_encode_text("Hello, JARVIS!")
+    en = validate_and_encode_text("Hello, Niko!")
     assert en.code_point_count == 14
     assert en.utf16_unit_count == 14
     assert en.native_event_count == 28

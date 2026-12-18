@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import deep_merge
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import ToolRequest, TrustedInputSource
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.commands.models import CommandResultStatus
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import deep_merge
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import ToolRequest, TrustedInputSource
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 from tests.fixtures.files.fixture_builder import build_synthetic_file_workspace
 
 
@@ -25,7 +25,7 @@ def test_files_config_security_invariants_enforced() -> None:
 def test_tool_registry_executor_and_command_service_end_to_end(tmp_path) -> None:
     ws = build_synthetic_file_workspace(tmp_path)
 
-    app = JarvisApplication()
+    app = NikoApplication()
     try:
         app.initialize(
             runtime_overrides={
@@ -112,7 +112,7 @@ def test_tool_executor_rejects_unapproved_root(tmp_path) -> None:
     ws = build_synthetic_file_workspace(tmp_path)
     reg = register_builtin_tools(ToolRegistry(), finalize=True)
     exe = ToolExecutor(reg)
-    from jarvis_lite.config.manager import ConfigurationManager
+    from niko.config.manager import ConfigurationManager
 
     mgr = ConfigurationManager()
     snap = mgr.load(runtime_overrides={"files": {"enabled": True}})

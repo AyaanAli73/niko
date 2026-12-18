@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.evaluation.comparison import build_mode_comparison
-from jarvis_lite.brain.evaluation.metrics import compute_suite_metrics
-from jarvis_lite.brain.evaluation.models import CaseEvaluationOutcome, ExpectedOutcomeClass
+from niko.brain.evaluation.comparison import build_mode_comparison
+from niko.brain.evaluation.metrics import compute_suite_metrics
+from niko.brain.evaluation.models import CaseEvaluationOutcome, ExpectedOutcomeClass
 
 
 def test_metrics_preserve_numerators_and_abstention_separation() -> None:

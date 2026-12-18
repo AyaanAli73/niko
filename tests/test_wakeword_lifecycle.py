@@ -5,16 +5,16 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.wakeword.activation_controller import WakeActivationController
-from jarvis_lite.voice.wakeword.models import WakewordLifecycleState
-from jarvis_lite.voice.wakeword.provider import WAKE_FRAME_BYTES, FakeWakeWordProvider
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.wakeword.activation_controller import WakeActivationController
+from niko.voice.wakeword.models import WakewordLifecycleState
+from niko.voice.wakeword.provider import WAKE_FRAME_BYTES, FakeWakeWordProvider
 
 
 class TestWakewordLifecycle(unittest.TestCase):
     def test_explicit_opt_in_preroll_immediate_command_and_no_command_timeout(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))
@@ -62,7 +62,7 @@ class TestWakewordLifecycle(unittest.TestCase):
             app.shutdown()
 
     def test_ptt_handoff_and_playback_suspension_reset_and_resume(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

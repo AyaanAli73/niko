@@ -6,15 +6,15 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.responses import ResponseService
-from jarvis_lite.voice.synthesis import collect_tts_diagnostics
-from jarvis_lite.voice.synthesis.voice_registry import VoicePresetRegistry
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.responses import ResponseService
+from niko.voice.synthesis import collect_tts_diagnostics
+from niko.voice.synthesis.voice_registry import VoicePresetRegistry
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS personality presets & preferences.")
+    parser = argparse.ArgumentParser(description="Inspect Niko personality presets & preferences.")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--effective", action="store_true")

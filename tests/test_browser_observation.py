@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.browser.bounds_validator import validate_viewport_bounds
-from jarvis_lite.vision.browser.url_sanitizer import is_restricted_browser_url, sanitize_browser_url
-from jarvis_lite.vision.browser_view import BrowserObservationService
-from jarvis_lite.vision.models import ObservationStatus
+from niko.config.manager import ConfigurationManager
+from niko.vision.browser.bounds_validator import validate_viewport_bounds
+from niko.vision.browser.url_sanitizer import is_restricted_browser_url, sanitize_browser_url
+from niko.vision.browser_view import BrowserObservationService
+from niko.vision.models import ObservationStatus
 
 
 def test_disabled_and_no_managed_browser_return_honest_statuses() -> None:

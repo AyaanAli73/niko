@@ -1,19 +1,19 @@
-"""End-to-end JarvisApplication, ToolRegistry, EN/HI/Hinglish routing, and doctor integration tests."""
+"""End-to-end NikoApplication, ToolRegistry, EN/HI/Hinglish routing, and doctor integration tests."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.document_control.associations import RegisteredHandlerInfo
-from jarvis_lite.tools.document_control.document_command_parser import parse_document_command
-from jarvis_lite.tools.document_control.document_launcher import (
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
+from niko.tools.document_control.associations import RegisteredHandlerInfo
+from niko.tools.document_control.document_command_parser import parse_document_command
+from niko.tools.document_control.document_launcher import (
     RawLaunchResult,
     SafeDocumentLauncher,
 )
-from jarvis_lite.tools.document_control.viewer_registry import DocumentViewerRegistry
+from niko.tools.document_control.viewer_registry import DocumentViewerRegistry
 from tests.fixtures.documents.fixture_builder import build_document_sandbox
 from tests.test_document_associations import _StubAppRegistry
 
@@ -24,7 +24,7 @@ def test_application_registers_all_nine_document_tools_and_reports_doctor_health
     mgr = ConfigurationManager(project_root=tmp_path)
     mgr.load()
 
-    app = JarvisApplication(project_root=tmp_path, config_manager=mgr)
+    app = NikoApplication(project_root=tmp_path, config_manager=mgr)
     app.initialize()
     try:
         expected_tools = {
@@ -99,7 +99,7 @@ def test_find_pdf_then_open_first_index_workflow_through_jarvis_application(tmp_
     mgr = ConfigurationManager(project_root=sb.project_root)
     mgr.load()
 
-    app = JarvisApplication(project_root=sb.project_root, config_manager=mgr)
+    app = NikoApplication(project_root=sb.project_root, config_manager=mgr)
     app.initialize(
         runtime_overrides={
             "files": {"enabled": True},

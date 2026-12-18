@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Idempotent Windows development environment bootstrap for JARVIS Lite (Phase 01, Part 1.2).
+    Idempotent Windows development environment bootstrap for Niko (Phase 01, Part 1.2).
 .DESCRIPTION
     Validates Python 3.14 x64 (via -PythonPath, existing .venv, py.exe, or python.exe),
     creates or reuses .venv, installs requested dependencies (online or offline via -Wheelhouse),
@@ -40,7 +40,7 @@ function Test-Python314x64 {
 }
 
 Write-Host "=============================================="
-Write-Host "      JARVIS LITE - ENVIRONMENT SETUP"
+Write-Host "      Niko LITE - ENVIRONMENT SETUP"
 Write-Host "         PHASE 01 | PART 1.2"
 Write-Host "=============================================="
 Write-Host "Project Root : $ProjectRoot"

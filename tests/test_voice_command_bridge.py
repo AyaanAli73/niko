@@ -8,19 +8,19 @@ import struct
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.interaction.models import VoiceExecutionMode, VoicePipelineStatus
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.recognition.recognition_service import SpeechRecognitionService
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.interaction.models import VoiceExecutionMode, VoicePipelineStatus
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.recognition.recognition_service import SpeechRecognitionService
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 class TestVoiceCommandBridge(unittest.TestCase):
     def test_end_to_end_fake_voice_to_confirmed_read_tool_and_context_followup(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(
             runtime_overrides={
                 "voice": {

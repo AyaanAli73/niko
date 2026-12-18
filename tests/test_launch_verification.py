@@ -5,14 +5,14 @@ from __future__ import annotations
 import threading
 import unittest
 
-from jarvis_lite.tools.application_registry.models import (
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
     ApplicationLaunchStatus,
     ProcessRecord,
     WindowObservation,
 )
-from jarvis_lite.tools.application_registry.verification import LaunchVerifier
+from niko.tools.application_registry.verification import LaunchVerifier
 
 
 def _defn() -> ApplicationDefinition:

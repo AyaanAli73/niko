@@ -4,7 +4,7 @@
 - Locale files: `en.json`, `hi.json`, `hinglish.json`.
 - Template schema: `template_id`, `response_kind` (17 `ResponseKind` categories), `personality`, `operation_family`, `required_facts`, `variants` (`display_template`, `speech_template`).
 
-## 2. Evidence-Based Outcome Mapping (`jarvis_lite/responses/result_adapter.py`)
+## 2. Evidence-Based Outcome Mapping (`niko/responses/result_adapter.py`)
 - `VERIFIED` / `ADJUSTED_VALUE_VERIFIED` -> `VERIFIED_SUCCESS` (reports observed values when adjusted).
 - `ALREADY_IN_REQUESTED_STATE` -> `ALREADY_COMPLETED`.
 - `DRY_RUN_COMPLETED` -> `INFORMATION` (`"Preview only: ..."`).

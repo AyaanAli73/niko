@@ -16,11 +16,11 @@ from typing import Any
 
 import psutil
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.vision import BrowserObservationService
-from jarvis_lite.vision.browser import build_elements_from_raw, compute_document_identity
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.vision import BrowserObservationService
+from niko.vision.browser import build_elements_from_raw, compute_document_identity
 
 
 def _start_fixture_server(directory: Path):

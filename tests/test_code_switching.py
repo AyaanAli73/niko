@@ -6,13 +6,13 @@ import struct
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.normalizer import CodeSwitchingStrategy, SpeechNormalizer
-from jarvis_lite.voice.synthesis.kokoro_provider import BaseTtsProvider
-from jarvis_lite.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.waveform_validation import validate_pcm16_waveform
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.normalizer import CodeSwitchingStrategy, SpeechNormalizer
+from niko.voice.synthesis.kokoro_provider import BaseTtsProvider
+from niko.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
+from niko.voice.synthesis.waveform_validation import validate_pcm16_waveform
+from niko.voice.tts import SpeechSynthesisService
 
 
 class _DualLangFakeProvider(BaseTtsProvider):
@@ -45,7 +45,7 @@ class _DualLangFakeProvider(BaseTtsProvider):
 
 class TestCodeSwitching(unittest.TestCase):
     def test_strategy_selection_and_segmented_source_ordering(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))
@@ -75,7 +75,7 @@ class TestCodeSwitching(unittest.TestCase):
             app.shutdown()
 
     def test_multi_segment_service_synthesis_stitches_bounded_pause(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(
             runtime_overrides={
                 "voice": {

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.search.errors import SearchUrlError
-from jarvis_lite.tools.browser_control.search.models import SearchProvider
-from jarvis_lite.tools.browser_control.search.providers import GOOGLE_PROVIDER, YOUTUBE_PROVIDER
-from jarvis_lite.tools.browser_control.search.url_builder import (
+from niko.tools.browser_control.search.errors import SearchUrlError
+from niko.tools.browser_control.search.models import SearchProvider
+from niko.tools.browser_control.search.providers import GOOGLE_PROVIDER, YOUTUBE_PROVIDER
+from niko.tools.browser_control.search.url_builder import (
     build_search_url,
     verify_encoded_roundtrip,
 )

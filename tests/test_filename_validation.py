@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.config.schema import FilesMutationsConfig
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.mutations.filename_validator import (
+from niko.config.schema import FilesMutationsConfig
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.mutations.filename_validator import (
     resolve_rename_target_name,
     validate_new_file_name_and_extension,
     validate_single_component_name,

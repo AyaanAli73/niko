@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from jarvis_lite.agent.planner import MultiStepPlanner
-from jarvis_lite.brain.local_model.models import InferenceResult
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.planner import MultiStepPlanner
+from niko.brain.local_model.models import InferenceResult
+from niko.config import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 class _FakeModelService:

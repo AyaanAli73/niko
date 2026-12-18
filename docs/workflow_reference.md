@@ -1,4 +1,4 @@
-# JARVIS Lite — Reusable Workflows Reference (Phase 04, Part 4.5)
+# Niko — Reusable Workflows Reference (Phase 04, Part 4.5)
 
 ## 1. Overview
 Phase 04, Part 4.5 provides a reviewed, declarative workflow orchestration layer combining validated `ToolRegistry` tools into reusable desktop sequences. Every step executes strictly through `ToolExecutor` under existing tool schemas, permissions, confirmations, timeouts, and emergency cancellation.
@@ -24,5 +24,5 @@ Phase 04, Part 4.5 provides a reviewed, declarative workflow orchestration layer
 
 ## 4. Multilingual Command Examples
 - **English**: `List workflows`, `Run coding workspace --dry-run`, `Create Python project DemoProject in Projects`, `Run web project setup for Portfolio`, `Preview Python project workflow`, `Show last workflow`, `Resume workflow`, `Preview undo`, `Stop workflow`
-- **Hinglish**: `Jarvis mera coding workspace ready karo`, `Python project setup karo`, `Projects mein DemoProject naam ka Python project banao`, `Available workflows dikhao`, `Workflow rok do`, `Last workflow ke undo options dikhao`
+- **Hinglish**: `Niko mera coding workspace ready karo`, `Python project setup karo`, `Projects mein DemoProject naam ka Python project banao`, `Available workflows dikhao`, `Workflow rok do`, `Last workflow ke undo options dikhao`
 - **Hindi**: `कोडिंग वर्कस्पेस तैयार करो`, `नया पाइथन प्रोजेक्ट बनाओ`, `उपलब्ध वर्कफ्लो दिखाओ`, `वर्कफ्लो रोक दो`, `पिछला वर्कफ्लो दिखाओ`

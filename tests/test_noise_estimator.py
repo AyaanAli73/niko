@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.vad import AdaptiveNoiseEstimator
+from niko.voice.vad import AdaptiveNoiseEstimator
 
 
 class TestNoiseEstimator(unittest.TestCase):

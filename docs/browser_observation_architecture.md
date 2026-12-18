@@ -1,7 +1,7 @@
 # Browser Observation Architecture (Phase 08, Part 8.2)
 
 ## Overview
-Part 8.2 adds read-only managed browser DOM observation through `jarvis_lite/vision/browser_view.py` (`BrowserObservationService`) and `jarvis_lite/vision/browser/`, integrated into `ScreenObserverService` (`vision/observer.py`).
+Part 8.2 adds read-only managed browser DOM observation through `niko/vision/browser_view.py` (`BrowserObservationService`) and `niko/vision/browser/`, integrated into `ScreenObserverService` (`vision/observer.py`).
 
 ## Managed Browser Ownership
 - Reuses `BrowserToolService`, `BrowserSessionManager`, and `PlaywrightBrowserBackend`'s single Playwright worker thread (`observe_page_dom` and `check_browser_element_freshness`).

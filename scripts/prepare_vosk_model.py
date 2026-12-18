@@ -7,9 +7,9 @@ import json
 import sys
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.stt import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.stt import (
     import_offline_vosk_model,
     plan_vosk_model_preparation,
     verify_vosk_assets,

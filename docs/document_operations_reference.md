@@ -1,4 +1,4 @@
-# JARVIS Lite — Document Operations Reference (Phase 04, Part 4.4)
+# Niko — Document Operations Reference (Phase 04, Part 4.4)
 
 ## 1. Overview
 Phase 04, Part 4.4 adds safe document selection, registered/explicit viewer opening, filesystem metadata inspection, and session-local document context tracking strictly within approved local roots (`desktop`, `documents`, `downloads`).

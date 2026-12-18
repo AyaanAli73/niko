@@ -8,13 +8,13 @@ import tkinter as tk
 def create_fixture_window() -> tk.Tk:
     """Build a harmless, self-contained Tkinter window exposing standard Windows UIA controls."""
     root = tk.Tk()
-    root.title("JARVIS UIA Test Fixture")
+    root.title("Niko UIA Test Fixture")
     root.geometry("420x340+120+120")
 
     frame = tk.Frame(root, padx=10, pady=10)
     frame.pack(fill="both", expand=True)
 
-    tk.Label(frame, text="JARVIS Safe Observation Fixture").pack(anchor="w")
+    tk.Label(frame, text="Niko Safe Observation Fixture").pack(anchor="w")
 
     btn_frame = tk.Frame(frame)
     btn_frame.pack(fill="x", pady=4)

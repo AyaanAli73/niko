@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.tools.input_control.emergency_stop import EmergencyStopController
-from jarvis_lite.tools.window_management.models import MonitorInfo, WindowBounds
+from niko.tools.input_control.emergency_stop import EmergencyStopController
+from niko.tools.window_management.models import MonitorInfo, WindowBounds
 
 
 class _FakeListener:

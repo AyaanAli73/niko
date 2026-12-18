@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.synthesis.language_policy import canonicalize_tts_language
-from jarvis_lite.voice.synthesis.phonemizer import (
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.language_policy import canonicalize_tts_language
+from niko.voice.synthesis.phonemizer import (
     DualFrontendPhonemizer,
     tokenize_phonemes_to_kokoro_ids,
 )

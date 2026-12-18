@@ -5,14 +5,14 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.normalizer import ResponseStatusMetadata, SpeechNormalizer
-from jarvis_lite.voice.text_normalization.semantic_validation import validate_semantic_integrity
+from niko.core.application import NikoApplication
+from niko.voice.normalizer import ResponseStatusMetadata, SpeechNormalizer
+from niko.voice.text_normalization.semantic_validation import validate_semantic_integrity
 
 
 class TestSpeechSemantics(unittest.TestCase):
     def test_negation_quantities_and_uncertainty_remain_intact(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

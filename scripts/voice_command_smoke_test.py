@@ -10,12 +10,12 @@ import wave
 from pathlib import Path
 from typing import Sequence
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.models import AudioFormat
-from jarvis_lite.voice.stt import SpeechRecognitionService
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.models import AudioFormat
+from niko.voice.stt import SpeechRecognitionService
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 def _read_wav(wav_path: Path) -> tuple[bytes, AudioFormat]:
@@ -58,7 +58,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             }
         }
 
-    app = JarvisApplication(project_root=Path("."))
+    app = NikoApplication(project_root=Path("."))
     snap = app.initialize(runtime_overrides=overrides)
     try:
         cfg = snap.config

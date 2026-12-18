@@ -11,8 +11,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.voice.vad import collect_vad_diagnostics  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.voice.vad import collect_vad_diagnostics  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     print("=" * 68)
-    print("  JARVIS LITE - VOICE ACTIVITY DETECTION INSPECTION (READ-ONLY)")
+    print("  Niko LITE - VOICE ACTIVITY DETECTION INSPECTION (READ-ONLY)")
     print("=" * 68)
     show_all = not (args.status or args.config or args.thresholds or args.limits or args.policies)
     if show_all or args.status:

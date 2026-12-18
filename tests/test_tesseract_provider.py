@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.visual.errors import VisualObservationError
-from jarvis_lite.vision.visual.tesseract_assets import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.visual.errors import VisualObservationError
+from niko.vision.visual.tesseract_assets import (
     probe_tesseract_runtime,
     validate_language_mode,
     verify_tessdata_assets,
 )
-from jarvis_lite.vision.visual.tesseract_runner import run_tesseract_tsv
+from niko.vision.visual.tesseract_runner import run_tesseract_tsv
 
 
 def test_language_allowlist_enforced() -> None:

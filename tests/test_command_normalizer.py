@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.commands.errors import CommandInputError
-from jarvis_lite.commands.normalizer import normalize_input
+from niko.commands.errors import CommandInputError
+from niko.commands.normalizer import normalize_input
 
 
 class TestCommandNormalizer(unittest.TestCase):
     def test_whitespace_and_prefix_stripping(self) -> None:
         self.assertEqual(normalize_input("  Hey Jarvis,   system   status? "), "system status")
-        self.assertEqual(normalize_input("hello jarvis"), "hello jarvis")
+        self.assertEqual(normalize_input("hello niko"), "hello niko")
 
     def test_preserves_windows_paths_and_quotes(self) -> None:
         res = normalize_input(r'help "C:\Users\Test\My Folder"')

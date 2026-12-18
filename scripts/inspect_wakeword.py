@@ -6,10 +6,10 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.wakeword import collect_wakeword_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.wakeword import collect_wakeword_diagnostics
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(diag, indent=2))
         return 0
 
-    print("JARVIS Lite — Optional Hey Jarvis Wake Word")
+    print("Niko — Optional Hey Jarvis Wake Word")
     print(f"Status: {diag['overall_status']} | Default Mode: {diag['default_activation_mode']} | Enabled: {diag['enabled']}")
     print(f"Deps  : {diag['dependencies']}")
     if args.assets:

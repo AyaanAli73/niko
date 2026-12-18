@@ -1,6 +1,6 @@
-# JARVIS Lite — Canonical ActionResult & Error Code Contract
+# Niko — Canonical ActionResult & Error Code Contract
 
-## 1. `ActionResult` Fields (`jarvis_lite/tools/contracts.py`)
+## 1. `ActionResult` Fields (`niko/tools/contracts.py`)
 - `schema_version` (`1`)
 - `request_id`, `tool_id`
 - `status`: `"ok" | "failed" | "cancelled" | "needs_confirmation"`
@@ -9,7 +9,7 @@
 - `observed_state`: Dictionary of genuine observed values (`dict`)
 - `verification`: `{ "method": ..., "verified": bool }`
 - `evidence`: Structured `VerificationEvidence` records
-- `error_code`: Machine-readable stable code (`jarvis_lite/tools/errors.py`) or `null`
+- `error_code`: Machine-readable stable code (`niko/tools/errors.py`) or `null`
 - `duration_ms`, `warnings`, `side_effect_possible`, `cleanup_status`, `confirmation_reference`
 
 ## 2. Result Honesty Rules

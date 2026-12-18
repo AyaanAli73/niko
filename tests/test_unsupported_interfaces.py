@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.verification import assess_interface_support
+from niko.vision.verification import assess_interface_support
 
 
 def test_games_canvas_protected_and_custom_rejected_with_manual_takeover() -> None:

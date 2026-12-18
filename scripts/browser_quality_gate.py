@@ -16,34 +16,34 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.core.resource_budget import take_resource_snapshot
-from jarvis_lite.project_info import APP_NAME, VERSION
-from jarvis_lite.tools.browser_control.discovery import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.core.resource_budget import take_resource_snapshot
+from niko.project_info import APP_NAME, VERSION
+from niko.tools.browser_control.discovery import (
     discover_browser_backends,
     is_playwright_available,
 )
-from jarvis_lite.tools.browser_control.reliability.connectivity_probe import (
+from niko.tools.browser_control.reliability.connectivity_probe import (
     NetworkDiagnosticsService,
 )
-from jarvis_lite.tools.browser_control.reliability.errors import RELIABILITY_ERROR_CODES
-from jarvis_lite.tools.browser_control.reliability.failure_classifier import classify_failure
-from jarvis_lite.tools.browser_control.reliability.models import (
+from niko.tools.browser_control.reliability.errors import RELIABILITY_ERROR_CODES
+from niko.tools.browser_control.reliability.failure_classifier import classify_failure
+from niko.tools.browser_control.reliability.models import (
     FailureCategory,
     OperationStage,
     PageStateClassification,
 )
-from jarvis_lite.tools.browser_control.reliability.recovery_policy import (
+from niko.tools.browser_control.reliability.recovery_policy import (
     evaluate_recovery_policy,
 )
-from jarvis_lite.tools.browser_control.search.providers import SearchProviderRegistry
-from jarvis_lite.tools.browser_control.search.url_builder import build_search_url
-from jarvis_lite.tools.browser_control.url_validator import validate_navigation_target
+from niko.tools.browser_control.search.providers import SearchProviderRegistry
+from niko.tools.browser_control.search.url_builder import build_search_url
+from niko.tools.browser_control.url_validator import validate_navigation_target
 
 REQUIRED_PHASE03_DOCS = (
     "docs/network_diagnostics.md",
@@ -76,10 +76,10 @@ class BrowserGateCheck:
 
 def browser_source_revision_hash(root: Path) -> str:
     h = hashlib.sha256()
-    for p in sorted((root / "jarvis_lite" / "tools" / "browser_control").rglob("*.py")):
+    for p in sorted((root / "niko" / "tools" / "browser_control").rglob("*.py")):
         h.update(str(p.relative_to(root)).encode("utf-8"))
         h.update(str(p.stat().st_size).encode("utf-8"))
-    b_facade = root / "jarvis_lite" / "tools" / "browser.py"
+    b_facade = root / "niko" / "tools" / "browser.py"
     if b_facade.is_file():
         h.update(str(b_facade.stat().st_size).encode("utf-8"))
     return h.hexdigest()[:16]
@@ -134,7 +134,7 @@ def run_browser_quality_gate(
 
     cfg_mgr = ConfigurationManager(project_root=root)
     snap = cfg_mgr.load()
-    app = JarvisApplication(project_root=root, config_manager=cfg_mgr)
+    app = NikoApplication(project_root=root, config_manager=cfg_mgr)
     t0_app = time.perf_counter()
     app.initialize()
     app_startup_ms = round((time.perf_counter() - t0_app) * 1000.0, 2)
@@ -327,7 +327,7 @@ def run_browser_quality_gate(
         ])
 
         # Gate 23 — Performance & Storage
-        src_kb = _measure_dir_kb(root / "jarvis_lite" / "tools" / "browser_control")
+        src_kb = _measure_dir_kb(root / "niko" / "tools" / "browser_control")
         fix_kb = _measure_dir_kb(root / "tests" / "fixtures" / "browser")
         gates.append(
             BrowserGateCheck(
@@ -497,7 +497,7 @@ def run_browser_quality_gate(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run JARVIS Lite Phase 03 Final Browser Quality Gate.")
+    parser = argparse.ArgumentParser(description="Run Niko Phase 03 Final Browser Quality Gate.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--quick", action="store_true", help="Run essential non-disruptive browser gates.")
     group.add_argument("--full", action="store_true", help="Run full Phase 03 gate suite + pytest.")

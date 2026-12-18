@@ -7,18 +7,18 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.discovery import BrowserBackendInfo
-from jarvis_lite.tools.browser_control.playwright_backend import PlaywrightBrowserBackend
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import ExecutionContext
-from jarvis_lite.tools.contracts import ActionResultStatus, ToolRequest, TrustedInputSource
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.manager import ConfigurationManager
+from niko.config.validator import validate_config_dict
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.discovery import BrowserBackendInfo
+from niko.tools.browser_control.playwright_backend import PlaywrightBrowserBackend
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import ExecutionContext
+from niko.tools.contracts import ActionResultStatus, ToolRequest, TrustedInputSource
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 from tests.fakes_browser_media import FakeMultiTabMediaBackend
 
 
@@ -57,7 +57,7 @@ def test_ai_caller_cannot_spoof_tab_close_confirmation_and_registry_has_no_arbit
     mgr = ConfigurationManager(project_root=Path(__file__).resolve().parents[2])
     snap = mgr.load()
     monkeypatch.setattr(
-        "jarvis_lite.tools.browser.select_managed_backend",
+        "niko.tools.browser.select_managed_backend",
         lambda **_kw: (
             BrowserBackendInfo(
                 browser_id="chrome",

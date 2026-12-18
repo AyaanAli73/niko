@@ -15,11 +15,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.resource_budget import ResourceBudgetManager  # noqa: E402
-from jarvis_lite.tools.contracts import TrustedInputSource  # noqa: E402
-from jarvis_lite.voice.backend import FakeAudioBackend  # noqa: E402
-from jarvis_lite.voice.capture import VoiceCaptureManager  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.resource_budget import ResourceBudgetManager  # noqa: E402
+from niko.tools.contracts import TrustedInputSource  # noqa: E402
+from niko.voice.backend import FakeAudioBackend  # noqa: E402
+from niko.voice.capture import VoiceCaptureManager  # noqa: E402
 
 
 def _make_sine_pcm_bytes(
@@ -89,7 +89,7 @@ def run_smoke_test(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run JARVIS Lite bounded microphone capture smoke test."
+        description="Run Niko bounded microphone capture smoke test."
     )
     parser.add_argument(
         "--synthetic",
@@ -128,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if payload.get("success") else 1
 
     print("=" * 64)
-    print(f"  JARVIS LITE - MICROPHONE SMOKE TEST ({payload.get('mode', '').upper()})")
+    print(f"  Niko LITE - MICROPHONE SMOKE TEST ({payload.get('mode', '').upper()})")
     print("=" * 64)
     print(f"Success    : {payload.get('success')} (state={payload.get('state')})")
     if payload.get("device"):

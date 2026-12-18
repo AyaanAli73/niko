@@ -4,7 +4,7 @@
 {"case_id": "pron_brand_004", "source_text": "Chrome open kar diya hai.", "language": "hinglish", "expected_contains": ["क्रोम", "कर दिया है"], "must_not_contain": []}
 {"case_id": "pron_brand_005", "source_text": "YouTube par search karo.", "language": "hinglish", "expected_contains": ["यूट्यूब"], "must_not_contain": []}
 {"case_id": "pron_brand_006", "source_text": "Blender aur Unity installed hain.", "language": "hinglish", "expected_contains": ["ब्लेंडर", "यूनिटी", "हैं"], "must_not_contain": []}
-{"case_id": "pron_brand_007", "source_text": "JARVIS offline mode me hai.", "language": "hinglish", "expected_contains": ["जार्विस", "में है"], "must_not_contain": []}
+{"case_id": "pron_brand_007", "source_text": "Niko offline mode me hai.", "language": "hinglish", "expected_contains": ["जार्विस", "में है"], "must_not_contain": []}
 {"case_id": "pron_tech_001", "source_text": "C++ and C# run on .NET.", "language": "en", "expected_contains": ["C plus plus", "C sharp", "dot net"], "must_not_contain": []}
 {"case_id": "pron_tech_002", "source_text": "C++ aur C# seekho.", "language": "hinglish", "expected_contains": ["सी प्लस प्लस", "सी शार्प"], "must_not_contain": []}
 {"case_id": "pron_tech_003", "source_text": "CPU and GPU usage with SSD and USB.", "language": "en", "expected_contains": ["C P U", "G P U", "S S D", "U S B"], "must_not_contain": []}

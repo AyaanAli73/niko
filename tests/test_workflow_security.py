@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep, WorkflowStatus
-from jarvis_lite.agent.plan_validator import PlanValidator
-from jarvis_lite.agent.planner import ComplexityClass, PlanningResult
-from jarvis_lite.agent.workflow import WorkflowExecutor
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.controller import AgentController
+from niko.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep, WorkflowStatus
+from niko.agent.plan_validator import PlanValidator
+from niko.agent.planner import ComplexityClass, PlanningResult
+from niko.agent.workflow import WorkflowExecutor
+from niko.config import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_unconfirmed_high_risk_or_model_mutating_plan_blocks_execution() -> None:

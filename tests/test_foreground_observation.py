@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import ObservationStatus
-from jarvis_lite.vision.uia import WindowsUiaService
-from jarvis_lite.vision.windows.foreground_resolver import ResolvedForegroundTarget
-from jarvis_lite.vision.windows.tree_walker import TraversalResult
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import ObservationStatus
+from niko.vision.uia import WindowsUiaService
+from niko.vision.windows.foreground_resolver import ResolvedForegroundTarget
+from niko.vision.windows.tree_walker import TraversalResult
 
 
 def test_disabled_by_default_and_protected_target_rejected() -> None:

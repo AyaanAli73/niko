@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.editing.errors import TextControlError
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 
@@ -31,7 +31,7 @@ def test_external_same_size_modification_triggers_conflict(tmp_path) -> None:
 
 def test_external_replacement_mid_commit_raises_conflict_and_preserves_disk(tmp_path, monkeypatch) -> None:
     sb = build_text_sandbox(tmp_path)
-    from jarvis_lite.tools.file_control.editing.atomic_writer import AtomicTextWriter
+    from niko.tools.file_control.editing.atomic_writer import AtomicTextWriter
 
     orig_stage = AtomicTextWriter.execute_commit
     target_path = sb.documents_dir / "utf8.txt"
@@ -44,7 +44,7 @@ def test_external_replacement_mid_commit_raises_conflict_and_preserves_disk(tmp_
 
     monkeypatch.setattr(AtomicTextWriter, "execute_commit", _tamper_during_commit)
     with pytest.raises(TextControlError) as exc:
-        sb.service.append_text(root="documents", relative_path="utf8.txt", text="Jarvis edit")
+        sb.service.append_text(root="documents", relative_path="utf8.txt", text="Niko edit")
     assert exc.value.error_code == "TEXT_CONTENT_CONFLICT"
     assert target_path.read_bytes() == b"Externally recreated!\n"
 

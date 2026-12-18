@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.search.errors import SearchProviderError
-from jarvis_lite.tools.browser_control.search.models import SearchProvider
-from jarvis_lite.tools.browser_control.search.providers import (
+from niko.tools.browser_control.search.errors import SearchProviderError
+from niko.tools.browser_control.search.models import SearchProvider
+from niko.tools.browser_control.search.providers import (
     GOOGLE_PROVIDER,
     YOUTUBE_PROVIDER,
     SearchProviderRegistry,

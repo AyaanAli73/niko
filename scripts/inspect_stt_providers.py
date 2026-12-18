@@ -6,9 +6,9 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.stt import collect_stt_providers_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.stt import collect_stt_providers_diagnostics
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary, indent=2))
         return 0
 
-    print("JARVIS Lite — Speech Recognition Providers")
+    print("Niko — Speech Recognition Providers")
     print(f"Default Provider : {summary['default_provider']}")
     print(f"Selection Mode   : {summary['selection_mode']} (auto_fallback={summary['automatic_fallback']})")
     for p in summary["providers"]:

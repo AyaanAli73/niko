@@ -7,10 +7,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.browser_control.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.tools.browser_control.models import (
     BrowserBackendType,
     BrowserMode,
     BrowserNavigationResult,
@@ -19,17 +19,17 @@ from jarvis_lite.tools.browser_control.models import (
     BrowserSessionStatus,
     BrowserVerificationLevel,
 )
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResultStatus,
     TrustedInputSource,
     parse_tool_request_json,
 )
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.schema_export import export_catalog
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
+from niko.tools.schema_export import export_catalog
 
 
 @pytest.mark.integration
@@ -52,7 +52,7 @@ def test_search_tools_registered_and_reported_by_health(tmp_path: Path) -> None:
     yt_desc = next(t for t in exported["tools"] if t["tool_id"] == "browser.search_youtube")
     assert yt_desc["arguments"]["properties"]["query"]["x-sensitive"] is True
 
-    app = JarvisApplication(project_root=tmp_path)
+    app = NikoApplication(project_root=tmp_path)
     app.initialize()
     try:
         report = run_health_check(project_root=tmp_path, config_manager=app._config_manager)
@@ -66,7 +66,7 @@ def test_search_tools_registered_and_reported_by_health(tmp_path: Path) -> None:
 
 @pytest.mark.integration
 def test_synthetic_ai_json_search_and_interactive_session_sequence(tmp_path: Path) -> None:
-    app = JarvisApplication(project_root=tmp_path)
+    app = NikoApplication(project_root=tmp_path)
     snap = app.initialize(
         runtime_overrides={
             "automation": {"enabled": True, "browser_enabled": True},

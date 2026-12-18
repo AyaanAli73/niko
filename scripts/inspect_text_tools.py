@@ -12,10 +12,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
-from jarvis_lite.tools.text import TextToolService  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
+from niko.tools.text import TextToolService  # noqa: E402
 
 PART43_TOOL_IDS = (
     "files.read_text",
@@ -89,14 +89,14 @@ def collect_text_tools_report() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS Lite Part 4.3 text-editing & typing configuration.")
+    parser = argparse.ArgumentParser(description="Inspect Niko Part 4.3 text-editing & typing configuration.")
     parser.add_argument("--json", action="store_true", help="Print JSON output.")
     args = parser.parse_args(argv)
     rep = collect_text_tools_report()
     if args.json:
         print(json.dumps(rep, indent=2))
     else:
-        print("JARVIS Lite — Text Editing & GUI Typing Readiness")
+        print("Niko — Text Editing & GUI Typing Readiness")
         print(f"Text Editing Enabled : {rep['text_editing_enabled']}")
         print(f"GUI Typing Enabled   : {rep['gui_typing_enabled']}")
         print(f"Registered Tools     : {len(rep['registered_part43_tools'])}/{len(PART43_TOOL_IDS)}")

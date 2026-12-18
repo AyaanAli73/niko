@@ -7,15 +7,15 @@ import sys
 import time
 from typing import Any
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.models import AgentJob
-from jarvis_lite.agent.plan_schema import PlanStep
-from jarvis_lite.agent.planner import MultiStepPlanner
-from jarvis_lite.agent.workflow import WorkflowExecutor
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.controller import AgentController
+from niko.agent.models import AgentJob
+from niko.agent.plan_schema import PlanStep
+from niko.agent.planner import MultiStepPlanner
+from niko.agent.workflow import WorkflowExecutor
+from niko.config import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.tools.registry import ToolRegistry
 
 
 def main() -> int:
@@ -25,7 +25,7 @@ def main() -> int:
 
     samples = [
         "Open Chrome, search YouTube for Tom and Jerry, and play the first video",
-        'Open Notepad and type "Hello Jarvis"',
+        'Open Notepad and type "Hello Niko"',
         "Open Calculator",
     ]
 

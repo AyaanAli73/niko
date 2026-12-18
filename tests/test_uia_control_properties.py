@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.models import CanonicalControlType
-from jarvis_lite.vision.windows.control_mapper import map_uia_control_type
+from niko.vision.models import CanonicalControlType
+from niko.vision.windows.control_mapper import map_uia_control_type
 
 
 def test_uia_control_type_mapping_and_unknown_distinction() -> None:

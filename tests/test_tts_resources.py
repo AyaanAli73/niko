@@ -6,14 +6,14 @@ import threading
 import unittest
 from pathlib import Path
 
-from jarvis_lite.brain.local_model.resource_policy import HeavyWorkerCoordinator
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.synthesis.kokoro_provider import BaseTtsProvider
-from jarvis_lite.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.resource_policy import acquire_tts_worker_resources
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.brain.local_model.resource_policy import HeavyWorkerCoordinator
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.kokoro_provider import BaseTtsProvider
+from niko.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
+from niko.voice.synthesis.resource_policy import acquire_tts_worker_resources
+from niko.voice.tts import SpeechSynthesisService
 
 
 class _SlowProvider(BaseTtsProvider):
@@ -41,7 +41,7 @@ class _SlowProvider(BaseTtsProvider):
 
 class TestTtsResources(unittest.TestCase):
     def test_heavy_worker_exclusion_between_whisper_and_kokoro(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))
@@ -62,7 +62,7 @@ class TestTtsResources(unittest.TestCase):
             app.shutdown()
 
     def test_concurrent_tts_requests_rejected_cleanly(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "provider": "kokoro_onnx"}}})
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

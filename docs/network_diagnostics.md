@@ -9,7 +9,7 @@
 ## Offline Distinction Rules
 - An active local interface never implies proven external internet connectivity (`LOCAL_NETWORK_AVAILABLE`).
 - A single timed-out website is never reported as complete internet loss (`TIMEOUT` / `DESTINATION_UNREACHABLE`); `INTERNET_UNAVAILABLE_LIKELY` requires stronger evidence (e.g., `NO_ACTIVE_INTERFACE` or `ERR_INTERNET_DISCONNECTED`).
-- Local JARVIS commands (`system.*`, `apps.*`, `windows.*`, `audio.*`, `diagnostics.*`) remain fully operational offline.
+- Local Niko commands (`system.*`, `apps.*`, `windows.*`, `audio.*`, `diagnostics.*`) remain fully operational offline.
 
 ## Known Platform Limitation
 - Windows OS `socket.getaddrinfo()` calls may not immediately unblock mid-syscall when a Future waiter times out.

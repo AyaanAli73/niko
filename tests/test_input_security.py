@@ -8,11 +8,11 @@ from unittest.mock import patch
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
+from niko.commands.models import CommandResultStatus
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
 
 
 @pytest.mark.security
@@ -34,13 +34,13 @@ def test_unsafe_input_config_flags_rejected(key: str, value: bool) -> None:
 
 @pytest.mark.security
 def test_negated_and_compound_input_commands_blocked_before_sendinput() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
-        with patch("jarvis_lite.tools.windows_native.input_api.win32_input_api.send_vk_events") as mock_vk, patch(
-            "jarvis_lite.tools.windows_native.input_api.win32_input_api.send_unicode_units"
+        with patch("niko.tools.windows_native.input_api.win32_input_api.send_vk_events") as mock_vk, patch(
+            "niko.tools.windows_native.input_api.win32_input_api.send_unicode_units"
         ) as mock_uni, patch(
-            "jarvis_lite.tools.windows_native.input_api.win32_input_api.send_mouse_button"
+            "niko.tools.windows_native.input_api.win32_input_api.send_mouse_button"
         ) as mock_mb:
             for cmd in (
                 "Do not click at 500 300",
@@ -60,25 +60,25 @@ def test_negated_and_compound_input_commands_blocked_before_sendinput() -> None:
 
 @pytest.mark.security
 def test_typed_text_never_leaks_into_result_data_or_logs() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     secret = "SuperSecretPassphrase991!"
     log_stream = StringIO()
     handler = logging.StreamHandler(log_stream)
-    logging.getLogger("jarvis_lite").addHandler(handler)
+    logging.getLogger("niko").addHandler(handler)
     try:
-        with patch("jarvis_lite.tools.input_control.target_guard.InputTargetGuard.validate_named_target") as mock_guard, patch(
-            "jarvis_lite.tools.input_control.target_guard.InputTargetGuard.verify_still_foreground",
+        with patch("niko.tools.input_control.target_guard.InputTargetGuard.validate_named_target") as mock_guard, patch(
+            "niko.tools.input_control.target_guard.InputTargetGuard.verify_still_foreground",
             return_value=None,
         ), patch(
-            "jarvis_lite.tools.windows_native.input_api.win32_input_api.send_unicode_units"
+            "niko.tools.windows_native.input_api.win32_input_api.send_unicode_units"
         ) as mock_uni:
-            from jarvis_lite.tools.window_management.models import (
+            from niko.tools.window_management.models import (
                 WindowBounds,
                 WindowInfo,
                 WindowState,
             )
-            from jarvis_lite.tools.windows_native.input_api import SendInputOutcome
+            from niko.tools.windows_native.input_api import SendInputOutcome
 
             mock_guard.return_value = WindowInfo(
                 window_id="W1",
@@ -106,17 +106,17 @@ def test_typed_text_never_leaks_into_result_data_or_logs() -> None:
         assert secret not in str(res.data)
         assert secret not in log_stream.getvalue()
     finally:
-        logging.getLogger("jarvis_lite").removeHandler(handler)
+        logging.getLogger("niko").removeHandler(handler)
         app.shutdown()
 
 
 @pytest.mark.security
 def test_prohibited_shortcut_blocked_by_command_pipeline() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
-        with patch("jarvis_lite.tools.input_control.target_guard.InputTargetGuard.validate_named_target") as mock_guard:
-            from jarvis_lite.tools.window_management.models import (
+        with patch("niko.tools.input_control.target_guard.InputTargetGuard.validate_named_target") as mock_guard:
+            from niko.tools.window_management.models import (
                 WindowBounds,
                 WindowInfo,
                 WindowState,

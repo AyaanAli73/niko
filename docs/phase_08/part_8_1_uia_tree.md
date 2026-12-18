@@ -2,7 +2,7 @@
 
 ## Status
 - **Implementation**: Complete (`[screen].enabled = false` by default, `observation_only = true`, zero new dependencies using `comtypes==1.5.0` + `UIAutomationCore.dll`).
-- **Core Modules**: `jarvis_lite/vision/{models,errors,privacy_policy,observation_store,reference_registry,uia,observer,diagnostics,tool_handlers}.py` and `jarvis_lite/vision/windows/{com_worker,uia_backend,foreground_resolver,tree_walker,control_mapper,bounds_validator}.py`.
+- **Core Modules**: `niko/vision/{models,errors,privacy_policy,observation_store,reference_registry,uia,observer,diagnostics,tool_handlers}.py` and `niko/vision/windows/{com_worker,uia_backend,foreground_resolver,tree_walker,control_mapper,bounds_validator}.py`.
 - **Tools & Commands**: Registered 6 read-only `vision.*` tools (`vision.status`, `vision.inspect_active_window`, `vision.list_controls`, `vision.inspect_control`, `vision.refresh_observation`, `vision.clear_observation_context`), CLI commands (`Screen status`, `Inspect active window`, `List visible controls`, `Inspect control E003`, `Refresh screen observation`, `Clear screen observation`), and `doctor` `screen_observation`.
 
 ## Observed Verification & Benchmark Results

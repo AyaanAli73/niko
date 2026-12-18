@@ -1,7 +1,7 @@
-# JARVIS Lite — Unified Tool Registry Reference (Phase 02, Part 2.5)
+# Niko — Unified Tool Registry Reference (Phase 02, Part 2.5)
 
 ## 1. Purpose
-`ToolRegistry` (`jarvis_lite/tools/registry.py`) and `catalog.py` provide the single authoritative registry for all implemented Phase 01 & Phase 02 tools (`namespace.operation`), enforcing typed argument schemas, bounded timeouts, permissions, confirmations, and verification policies.
+`ToolRegistry` (`niko/tools/registry.py`) and `catalog.py` provide the single authoritative registry for all implemented Phase 01 & Phase 02 tools (`namespace.operation`), enforcing typed argument schemas, bounded timeouts, permissions, confirmations, and verification policies.
 
 ## 2. Registered Namespaces
 - **`apps.*`** (`APPLICATION`): `apps.list`, `apps.info`, `apps.status`, `apps.open`
@@ -20,8 +20,8 @@
 - **`workflows.*`** (`WORKFLOWS`, Part 4.5): `workflows.list`, `workflows.inspect`, `workflows.preview`, `workflows.run`, `workflows.status`, `workflows.history`, `workflows.resume`, `workflows.preview_undo`, `workflows.execute_undo`
 - **`automation.stop`** (`AUTOMATION_CONTROL`): Emergency cancellation signal callable independently of execution locks
 - **`system.*` & `diagnostics.*`**: `system.memory`, `system.cpu`, `system.storage`, `system.resources`, `diagnostics.doctor`
-- **Hybrid Fast Command Router (`jarvis_lite/brain/`, Part 5.1)**: All `BrainRouter` rules map `IntentCatalog` intents to existing canonical `ToolRegistry` IDs and validate proposals via `validate_tool_proposal` without invoking tool handlers directly; all executions proceed solely through `ToolExecutor`.
-- **Structured AI Action Planner (`jarvis_lite/brain/planning/`, Part 5.3)**: Derives sanitized compact candidate catalogs (`34` operational eligible tools out of `145` registered under current config, excluding `power.*`, `keyboard.*`, `mouse.*`, `text.*`, file writes/renames, and restricted tools) from `ToolRegistry`, binds proposals to immutable `CandidateCatalogSnapshot` hashes, validates independently, and executes only confirmed proposals through `AIExecutionBridge` -> `ToolExecutor`.
+- **Hybrid Fast Command Router (`niko/brain/`, Part 5.1)**: All `BrainRouter` rules map `IntentCatalog` intents to existing canonical `ToolRegistry` IDs and validate proposals via `validate_tool_proposal` without invoking tool handlers directly; all executions proceed solely through `ToolExecutor`.
+- **Structured AI Action Planner (`niko/brain/planning/`, Part 5.3)**: Derives sanitized compact candidate catalogs (`34` operational eligible tools out of `145` registered under current config, excluding `power.*`, `keyboard.*`, `mouse.*`, `text.*`, file writes/renames, and restricted tools) from `ToolRegistry`, binds proposals to immutable `CandidateCatalogSnapshot` hashes, validates independently, and executes only confirmed proposals through `AIExecutionBridge` -> `ToolExecutor`.
 
 ## 3. Inspection & Schema Export
 ```powershell

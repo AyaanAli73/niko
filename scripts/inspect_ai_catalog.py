@@ -12,12 +12,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.planning.catalog_selector import CandidateSelector  # noqa: E402
-from jarvis_lite.brain.planning.tool_catalog import ToolCatalogBuilder  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.brain.planning.catalog_selector import CandidateSelector  # noqa: E402
+from niko.brain.planning.tool_catalog import ToolCatalogBuilder  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

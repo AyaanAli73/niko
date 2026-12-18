@@ -7,21 +7,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.text_normalization.pronunciation_lexicon import load_pronunciation_lexicons
+from niko.core.application import NikoApplication
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.text_normalization.pronunciation_lexicon import load_pronunciation_lexicons
 
 
 class TestPronunciationLexicon(unittest.TestCase):
     def test_brands_technical_terms_and_case_boundary_ram_vs_ram(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             loaded = load_pronunciation_lexicons(config=snap.config.voice.tts.pronunciation, project_root=Path("."))
             self.assertEqual(loaded.validation_errors, ())
             self.assertIn("Google Chrome", loaded.app_registry_brands)
 
-            from jarvis_lite.voice.normalizer import SpeechNormalizer
+            from niko.voice.normalizer import SpeechNormalizer
 
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))
             # Personal name 'Ram' must remain 'Ram' while acronym 'RAM' becomes 'ram'
@@ -44,7 +44,7 @@ class TestPronunciationLexicon(unittest.TestCase):
                 json.dumps({"revision": "bad", "entries": [{"term": "bad", "language": "en", "spoken_text": "<speak>hack</speak>"}]}),
                 encoding="utf-8",
             )
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             snap = app.initialize(
                 runtime_overrides={
                     "voice": {

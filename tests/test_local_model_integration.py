@@ -6,10 +6,10 @@ import io
 import json
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.interface.cli import main as cli_main
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.interface.cli import main as cli_main
 
 
 def test_cli_model_status_and_disabled_preview_never_load_model(tmp_path: Path) -> None:
@@ -56,7 +56,7 @@ def test_health_reports_local_ai_truthfully_without_loading(tmp_path: Path) -> N
 
 
 def test_application_shutdown_calls_planner_shutdown(tmp_path: Path, monkeypatch) -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     called = {"count": 0}
     orig_shutdown = getattr(app.brain_router.planner_provider, "shutdown", None)

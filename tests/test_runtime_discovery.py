@@ -5,10 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
-from jarvis_lite.brain.local_model.errors import MODEL_RUNTIME_DLL_MISSING, MODEL_RUNTIME_MISSING
-from jarvis_lite.brain.local_model.launch_config import build_launch_configuration
-from jarvis_lite.brain.local_model.models import CpuProfileSettings, RuntimeInspection
-from jarvis_lite.brain.local_model.runtime_discovery import discover_runtime
+from niko.brain.local_model.errors import MODEL_RUNTIME_DLL_MISSING, MODEL_RUNTIME_MISSING
+from niko.brain.local_model.launch_config import build_launch_configuration
+from niko.brain.local_model.models import CpuProfileSettings, RuntimeInspection
+from niko.brain.local_model.runtime_discovery import discover_runtime
 
 
 def test_discover_runtime_reports_missing_directory(tmp_path: Path) -> None:
@@ -26,7 +26,7 @@ def test_discover_runtime_detects_missing_dll_exit_code(tmp_path: Path, monkeypa
     def fake_run(*_args, **_kwargs):
         return SimpleNamespace(returncode=-1073741515, stdout="", stderr="llama.dll was not found")
 
-    monkeypatch.setattr("jarvis_lite.brain.local_model.runtime_discovery.subprocess.run", fake_run)
+    monkeypatch.setattr("niko.brain.local_model.runtime_discovery.subprocess.run", fake_run)
     insp = discover_runtime(project_root=tmp_path, runtime_directory=rt_dir, probe_help=True)
     assert insp.found is True
     assert insp.error_code == MODEL_RUNTIME_DLL_MISSING

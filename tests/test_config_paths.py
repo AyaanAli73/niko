@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.errors import ConfigurationPathError
-from jarvis_lite.config.paths import resolve_app_path
+from niko.config.errors import ConfigurationPathError
+from niko.config.paths import resolve_app_path
 
 
 class TestConfigPaths(unittest.TestCase):

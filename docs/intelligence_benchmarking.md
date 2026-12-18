@@ -1,4 +1,4 @@
-# JARVIS Lite — Intelligence Benchmarking & Resource Monitoring (`Part 5.5`)
+# Niko — Intelligence Benchmarking & Resource Monitoring (`Part 5.5`)
 
 ## 1. Benchmark Architecture (`latency_benchmark.py`, `resource_monitor.py`)
 Benchmarks separate deterministic rule routing from local `Qwen2.5-0.5B-Instruct (Q4_K_M GGUF)` + `llama-server.exe` CPU inference:

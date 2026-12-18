@@ -1,4 +1,4 @@
-# JARVIS Lite — Workflow Engine Architecture (Phase 04, Part 4.5)
+# Niko — Workflow Engine Architecture (Phase 04, Part 4.5)
 
 ## 1. Execution Pipeline
 `CommandParser` (`workflow_command_parser.py`) -> `WorkflowRegistry` -> Typed Parameter Validation (`parameters.py`) -> `WorkflowCompiler` -> Immutable `CompiledWorkflowPlan` -> `WorkflowPreflightService` -> Bound Confirmation (`WorkflowConfirmationChallenge`) -> Sequential `WorkflowEngine` -> `ToolExecutor.execute()` per step -> `WorkflowExecutionReceipt` -> Canonical `ActionResult`.

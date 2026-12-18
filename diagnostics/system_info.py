@@ -81,7 +81,7 @@ def collect_system_info() -> SystemInfo:
     else:
         notes.append(
             f"Unsupported operating system '{os_name}'. "
-            "JARVIS Lite targets Windows 10/11 x64."
+            "Niko targets Windows 10/11 x64."
         )
 
     is_os_x64 = os_arch.upper() in {"AMD64", "X86_64", "X64"}
@@ -96,7 +96,7 @@ def collect_system_info() -> SystemInfo:
     if is_os_x64 and not is_py_64bit:
         notes.append(
             "64-bit OS detected, but Python is running in 32-bit mode. "
-            "Use 64-bit Python 3.14+ for JARVIS Lite."
+            "Use 64-bit Python 3.14+ for Niko."
         )
 
     supports_x64_runtime = is_os_compatible and is_os_x64 and is_py_64bit

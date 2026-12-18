@@ -9,20 +9,20 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation.listening_session import ListeningSessionManager
-from jarvis_lite.voice.evaluation.pronunciation_evaluator import evaluate_pronunciation_case
-from jarvis_lite.voice.evaluation.semantic_evaluator import evaluate_semantic_case
-from jarvis_lite.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
-from jarvis_lite.voice.evaluation.tts_report_builder import build_phase07_quality_report
-from jarvis_lite.voice.normalizer import SpeechNormalizer
-from jarvis_lite.voice.synthesis import (
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation.listening_session import ListeningSessionManager
+from niko.voice.evaluation.pronunciation_evaluator import evaluate_pronunciation_case
+from niko.voice.evaluation.semantic_evaluator import evaluate_semantic_case
+from niko.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
+from niko.voice.evaluation.tts_report_builder import build_phase07_quality_report
+from niko.voice.normalizer import SpeechNormalizer
+from niko.voice.synthesis import (
     ProviderQualificationRegistry,
     collect_tts_diagnostics,
 )
-from jarvis_lite.voice.synthesis.provider_qualification import compute_tts_evidence_fingerprint
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.voice.synthesis.provider_qualification import compute_tts_evidence_fingerprint
+from niko.voice.tts import SpeechSynthesisService
 
 
 def _run_pytest_group(root: Path, files: list[str]) -> tuple[bool, str]:

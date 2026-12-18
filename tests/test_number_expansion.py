@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.normalizer import SpeechNormalizer
-from jarvis_lite.voice.text_normalization.english_numbers import (
+from niko.core.application import NikoApplication
+from niko.voice.normalizer import SpeechNormalizer
+from niko.voice.text_normalization.english_numbers import (
     int_to_english_words,
     numeric_string_to_english,
     ordinal_to_english_words,
@@ -36,7 +36,7 @@ class TestNumberExpansion(unittest.TestCase):
         self.assertEqual(int_to_english_words(1000000, numeric_style="indian"), "ten lakh")
 
     def test_semantic_versions_ipv4_and_filenames_stay_distinct(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

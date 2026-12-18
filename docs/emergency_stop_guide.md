@@ -1,4 +1,4 @@
-# JARVIS Lite — Emergency Stop & Safety Recovery Guide
+# Niko — Emergency Stop & Safety Recovery Guide
 
 ## 1. Emergency Stop Mechanisms
 1. **Temporary Global Hotkey (`RegisterHotKey`)**:
@@ -13,5 +13,5 @@
    - Typing `stop automation`, `emergency stop`, or `ruko` calls `InputExecutor.stop_active()`.
 
 ## 2. Cleanup & Recovery Behavior
-- When cancelled or stopped mid-operation, `InputStateTracker.cleanup()` releases any JARVIS-owned mouse button or modifier key in LIFO order.
+- When cancelled or stopped mid-operation, `InputStateTracker.cleanup()` releases any Niko-owned mouse button or modifier key in LIFO order.
 - If a release fails (`CleanupStatus.CLEANUP_FAILED`), `InputExecutor` sets `_cleanup_blocked = True` and refuses subsequent input actions until manual application recovery (`CLEANUP_BLOCKED`).

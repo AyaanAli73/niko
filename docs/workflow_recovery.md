@@ -1,4 +1,4 @@
-# JARVIS Lite — Failure Policies, Partial Completion & Safe Recovery (Phase 04, Part 4.5)
+# Niko — Failure Policies, Partial Completion & Safe Recovery (Phase 04, Part 4.5)
 
 ## 1. Honest Execution State Machine
 `CREATED` -> `VALIDATING` -> `PREFLIGHT` -> (`AWAITING_CONFIRMATION`) -> `RUNNING` -> (`PAUSED_FOR_USER`) -> `COMPLETED` | `COMPLETED_WITH_WARNINGS` | `PARTIALLY_COMPLETED` | `FAILED` | `CANCELLED` | `TIMED_OUT` | `EXPIRED`.

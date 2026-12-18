@@ -1,6 +1,6 @@
 # Phase 03, Part 3.2 — Google and YouTube Search Tools Report
 
-- **Task ID**: `JARVIS-P03-002`
+- **Task ID**: `Niko-P03-002`
 - **Status**: Implemented & Offline-Fixture Verified (Optional live online search pending explicit authorization)
 - **Runtime Baseline**: Python 3.14.4 x64 (`.venv`), Windows 11 x64, zero additional dependencies installed.
 
@@ -20,9 +20,9 @@
 - `.\.venv\Scripts\python.exe -m scripts.doctor --json`: `search_tools` `HEALTHY`, `tool_registry` `registered=71, available=59, disabled=12, finalized=True`.
 - `.\.venv\Scripts\python.exe -m scripts.inspect_search --provider google --query "C++ tutorial"`: `https://www.google.com/search?q=C%2B%2B+tutorial`, `Round-trip : True`.
 - `.\.venv\Scripts\python.exe -m scripts.inspect_search --provider youtube --query "Blender animation" --json`: `https://www.youtube.com/results?search_query=Blender+animation`, `roundtrip_verified: true`.
-- `.\.venv\Scripts\python.exe -m jarvis_lite --command "search Google for C++ tutorial --dry-run" --json`: `SUCCESS` (`DRY_RUN_COMPLETED`, `duration_ms=8.12`, query redacted to `q_5de2df90fc`, `result_content_verified=false`).
+- `.\.venv\Scripts\python.exe -m niko --command "search Google for C++ tutorial --dry-run" --json`: `SUCCESS` (`DRY_RUN_COMPLETED`, `duration_ms=8.12`, query redacted to `q_5de2df90fc`, `result_content_verified=false`).
 - `.\.venv\Scripts\python.exe -m scripts.search_smoke_test --json`: `passed=true`, `session_reused_across_all=true`, `profile_cleaned=true`, verified Google EN/C++ (`32.58 ms`)/ampersand/Hindi, YouTube (`47.26 ms`), query mismatch (`SEARCH_QUERY_MISMATCH`), HTTP 429 (`SEARCH_RATE_LIMITED`), and consent redirect (`USER_ATTENTION_REQUIRED`) on live isolated Google Chrome.
-- `JARVIS_RUN_BROWSER_SMOKE=1 pytest tests/smoke/test_windows_search_smoke.py`: `1 passed in 4.77s`.
+- `Niko_RUN_BROWSER_SMOKE=1 pytest tests/smoke/test_windows_search_smoke.py`: `1 passed in 4.77s`.
 - Complete default `pytest`: `477 passed, 6 skipped in 271.13s` (all 6 skipped tests are opt-in Windows smoke suites).
 - `.\.venv\Scripts\python.exe -m ruff check . --ignore E501`: `All checks passed!`.
 - Resource impact: `startup_rss_mib=42.6`, `playwright_imported=False`, `parse_search_command` `38.94 us/call`, `build_search_url` `57.69 us/call`.

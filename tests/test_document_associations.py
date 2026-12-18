@@ -6,20 +6,20 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.schema import DocumentsConfig
-from jarvis_lite.tools.application_registry.models import (
+from niko.config.schema import DocumentsConfig
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
     ApplicationDiscoveryResult,
     DiscoveryAvailability,
 )
-from jarvis_lite.tools.document_control.associations import (
+from niko.tools.document_control.associations import (
     RegisteredHandlerInfo,
     verify_registered_handler_policy,
 )
-from jarvis_lite.tools.document_control.errors import DocumentControlError
-from jarvis_lite.tools.document_control.models import DocumentType
-from jarvis_lite.tools.document_control.viewer_registry import DocumentViewerRegistry
+from niko.tools.document_control.errors import DocumentControlError
+from niko.tools.document_control.models import DocumentType
+from niko.tools.document_control.viewer_registry import DocumentViewerRegistry
 
 
 class _StubAppRegistry:

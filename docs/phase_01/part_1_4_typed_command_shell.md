@@ -1,19 +1,19 @@
 # Phase 01, Part 1.4 — Typed Command Shell
 
 ## Summary
-Implements the UI-independent command pipeline (`jarvis_lite/commands/`), temporary in-memory session manager (`jarvis_lite/session/`), lifecycle orchestrator (`jarvis_lite/core/application.py`), terminal shell & CLI (`jarvis_lite/interface/`, `jarvis_lite/__main__.py`, `scripts/jarvis_cli.py`), and `[shell]` config section.
+Implements the UI-independent command pipeline (`niko/commands/`), temporary in-memory session manager (`niko/session/`), lifecycle orchestrator (`niko/core/application.py`), terminal shell & CLI (`niko/interface/`, `niko/__main__.py`, `scripts/niko_cli.py`), and `[shell]` config section.
 
 ## Launch Commands
 ```powershell
 # Interactive typed shell
-.\.venv\Scripts\python.exe -m jarvis_lite
+.\.venv\Scripts\python.exe -m niko
 
 # Secondary entry point
-.\.venv\Scripts\python.exe -m scripts.jarvis_cli
+.\.venv\Scripts\python.exe -m scripts.niko_cli
 
 # One-shot command & JSON output
-.\.venv\Scripts\python.exe -m jarvis_lite --command "ram" --json
-.\.venv\Scripts\python.exe -m jarvis_lite --list-commands
+.\.venv\Scripts\python.exe -m niko --command "ram" --json
+.\.venv\Scripts\python.exe -m niko --list-commands
 ```
 
 ## Exit Codes

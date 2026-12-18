@@ -7,8 +7,8 @@ import platform
 
 import pytest
 
-from jarvis_lite.tools.file_control.mutations.collision_detector import CollisionDetector
-from jarvis_lite.tools.file_control.mutations.windows_backend import safe_rename_no_replace
+from niko.tools.file_control.mutations.collision_detector import CollisionDetector
+from niko.tools.file_control.mutations.windows_backend import safe_rename_no_replace
 
 
 def test_collision_detector_catches_case_and_broken_symlink(tmp_path) -> None:
@@ -46,7 +46,7 @@ def test_movefileexw_zero_flags_never_replaces_existing_file(tmp_path) -> None:
     src.write_bytes(b"SRC_DATA")
     dst.write_bytes(b"DST_DATA_PROTECTED")
 
-    from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
+    from niko.tools.file_control.mutations.errors import FileMutationError
 
     with pytest.raises(FileMutationError) as ei:
         safe_rename_no_replace(src, dst)

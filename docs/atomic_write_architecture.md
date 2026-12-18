@@ -1,4 +1,4 @@
-# JARVIS Lite — Atomic Write & Backup Architecture (Phase 04, Part 4.3)
+# Niko — Atomic Write & Backup Architecture (Phase 04, Part 4.3)
 
 ## 1. Two-Stage Atomic Write Pipeline (`atomic_writer.py`)
 Every modifying plain-text operation follows a deterministic sequence with `max_mutation_retries = 0`:

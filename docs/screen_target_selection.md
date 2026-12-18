@@ -1,7 +1,7 @@
 # Screen Target Selection (Phase 08, Part 8.4)
 
 ## Overview
-`jarvis_lite/vision/targeting/` implements deterministic, evidence-based target selection across Part 8.1 (UIA), Part 8.2 (managed browser DOM), and Part 8.3 (OCR visual observations).
+`niko/vision/targeting/` implements deterministic, evidence-based target selection across Part 8.1 (UIA), Part 8.2 (managed browser DOM), and Part 8.3 (OCR visual observations).
 
 ## Ranking Tiers
 1. **Tier 1 (`100` / `95`)**: Exact session reference (`E001`, `B001`) or verified unique semantic identifier (`automation_id` / `data-testid`).

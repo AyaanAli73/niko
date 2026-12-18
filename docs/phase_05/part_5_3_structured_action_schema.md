@@ -1,10 +1,10 @@
 # Phase 05, Part 5.3 — Structured AI Action Schema, Compact Tool Catalog & Secure Hybrid Tool Execution
 
-**Task ID:** `JARVIS-P05-003`  
+**Task ID:** `Niko-P05-003`  
 **Status:** Implemented and verified against live `Qwen2.5-0.5B-Instruct (Q4_K_M)` + `llama-server.exe` (`b13171`) on Windows 11 x64 CPU (`AVX2`).
 
 ## 1. Delivered Modules & Capabilities
-- **Structured AI Planning Package (`jarvis_lite/brain/planning/`)**:
+- **Structured AI Planning Package (`niko/brain/planning/`)**:
   - `errors.py`: Standardized typed planning error codes (`AI_PROPOSAL_INVALID_JSON`, `AI_PROPOSAL_SCHEMA_INVALID`, `AI_PROPOSAL_UNKNOWN_TOOL`, `AI_ARGUMENT_INVALID`, `AI_UNGROUNDED_ARGUMENT`, `AI_INTENT_MISMATCH`, `AI_AUTHORIZATION_REQUIRED`, `AI_CONFIRMATION_EXPIRED`, `AI_EXECUTION_FAILED`, `AI_EXECUTION_CANCELLED`, etc.).
   - `action_schema.py`: Frozen `AIProposal` v1 dataclass contract supporting strictly four response kinds (`action`, `clarification`, `answer`, `unsupported`) plus canonical JSON Schema export (`schema_version: 1`).
   - `tool_catalog.py`: Deterministic catalog builder filtering the canonical `ToolRegistry` (`145` total registered tools -> `34` eligible operational tools, `111` excluded: `power.*`, `keyboard.*`, `mouse.*`, `text.*`, mutating `files.create_*/rename_*/append_*/replace_*`, `windows.close`).
@@ -19,10 +19,10 @@
   - `execution_bridge.py`: `AIExecutionBridge` translating confirmed `AIProposal` items into canonical `ToolRequest` calls through `ToolExecutor` (`ActionResult`).
   - `response_formatter.py`, `diagnostics.py`, `__init__.py`: `StructuredPlannerOrchestrator` wiring candidate selection, prompt building, generation, validation, authorization, and execution reporting without mutating rules-first routing.
 - **Configuration, Router, Command Shell, CLI & Health Integration**:
-  - Central `[ai.planner]` configuration (`AIPlannerConfig` in `jarvis_lite/config/`) enforcing `rules_first = true`, `preserve_literal_arguments = true`, `require_intent_grounding = true`, `require_argument_grounding = true`, `reject_unknown_tools = true`, `allow_fuzzy_tool_resolution = false`, `allow_nested_workflows = false`, `allow_runtime_native_tools = false`, `allow_automatic_mutation_retry = false`, `log_model_proposals = false`, `max_proposal_actions = 1`, and `execution_mode in {"preview_only", "confirm_each_action"}` (`[ai].enabled = true`, `[ai.planner].enabled = false` by default).
-  - `LocalInferenceClient.chat_completion(..., response_format=..., grammar=...)` and `LocalModelService.generate_structured(...)` in `jarvis_lite/brain/local_model/`.
-  - `BrainRouter.route(..., allow_planner_fallback=True)` & `plan_with_model` in `jarvis_lite/brain/router.py` preserving deterministic rules-first priority.
-  - Planner lifecycle commands (`planner.status`, `planner.pending`, `planner.confirm`, `planner.cancel`) in `jarvis_lite/commands/handlers/planner_commands.py`, `CommandService.process_text` confirmation queue integration, `--plan-only` CLI flag in `jarvis_lite/interface/cli.py`, `JarvisApplication.shutdown()` session cleanup, and `ai_planner` `ComponentHealth` check in `jarvis_lite/core/health.py`.
+  - Central `[ai.planner]` configuration (`AIPlannerConfig` in `niko/config/`) enforcing `rules_first = true`, `preserve_literal_arguments = true`, `require_intent_grounding = true`, `require_argument_grounding = true`, `reject_unknown_tools = true`, `allow_fuzzy_tool_resolution = false`, `allow_nested_workflows = false`, `allow_runtime_native_tools = false`, `allow_automatic_mutation_retry = false`, `log_model_proposals = false`, `max_proposal_actions = 1`, and `execution_mode in {"preview_only", "confirm_each_action"}` (`[ai].enabled = true`, `[ai.planner].enabled = false` by default).
+  - `LocalInferenceClient.chat_completion(..., response_format=..., grammar=...)` and `LocalModelService.generate_structured(...)` in `niko/brain/local_model/`.
+  - `BrainRouter.route(..., allow_planner_fallback=True)` & `plan_with_model` in `niko/brain/router.py` preserving deterministic rules-first priority.
+  - Planner lifecycle commands (`planner.status`, `planner.pending`, `planner.confirm`, `planner.cancel`) in `niko/commands/handlers/planner_commands.py`, `CommandService.process_text` confirmation queue integration, `--plan-only` CLI flag in `niko/interface/cli.py`, `NikoApplication.shutdown()` session cleanup, and `ai_planner` `ComponentHealth` check in `niko/core/health.py`.
 - **Developer Tools, Corpus Fixtures, Suites & Documentation**:
   - Scripts: `scripts/inspect_planner.py`, `scripts/inspect_ai_catalog.py`, `scripts/validate_ai_proposal.py`, `scripts/planner_smoke_test.py`, `scripts/benchmark_planner.py`, `scripts/planner_quality_gate.py`.
   - Fixtures: `tests/fixtures/planning/{valid_proposals.jsonl,invalid_proposals.jsonl,planner_cases.jsonl}` (`6` valid proposals, `19` invalid cases, `12` evaluation cases).

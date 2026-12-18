@@ -6,19 +6,19 @@ from unittest.mock import patch
 
 import pytest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.manager import ConfigurationManager
+from niko.config.validator import validate_config_dict
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     ActionResultStatus,
     ToolRequest,
     TrustedInputSource,
 )
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 
 
 @pytest.mark.security
@@ -54,7 +54,7 @@ def test_unknown_disabled_power_and_shell_requests_never_hit_backends() -> None:
     )
 
     with patch("subprocess.run") as mock_sub, patch("subprocess.Popen") as mock_popen, patch(
-        "jarvis_lite.tools.windows_native.power_api.WindowsPowerBackend.execute_power_transition"
+        "niko.tools.windows_native.power_api.WindowsPowerBackend.execute_power_transition"
     ) as mock_pwr:
         for tid in ("shell.exec", "python.eval", "power.shutdown", "power.restart", "media.play", "display.set_brightness"):
             res = executor.execute(ToolRequest(tool_id=tid, arguments={}), ctx)

@@ -7,17 +7,17 @@ import logging
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis_lite.brain.models import RoutingDecisionStatus
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.commands.service import CommandService
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.session.manager import SessionManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.models import RoutingDecisionStatus
+from niko.brain.router import BrainRouter
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.commands.registry import CommandRegistry
+from niko.commands.service import CommandService
+from niko.config.manager import ConfigurationManager
+from niko.session.manager import SessionManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 
 
 def _build_env(*, pdf_extract_enabled: bool = False):
@@ -37,7 +37,7 @@ def _build_env(*, pdf_extract_enabled: bool = False):
         registry=creg,
         config_manager=ConfigurationManager(),
         session_manager=sess,
-        logger=logging.getLogger("jarvis_lite.test.router_security"),
+        logger=logging.getLogger("niko.test.router_security"),
         brain_router=router,
         initial_services={"tool_registry": treg, "tool_executor": texec, "brain_router": router},
     )
@@ -119,7 +119,7 @@ def test_hindi_commands_preserve_identical_permission_and_root_boundaries(tmp_pa
 def test_routing_logs_exclude_private_query_and_typing_payloads() -> None:
     treg = ToolRegistry()
     register_builtin_tools(treg, finalize=True)
-    log = logging.getLogger("jarvis_lite.test.privacy")
+    log = logging.getLogger("niko.test.privacy")
     log.setLevel(logging.INFO)
     captured: list[str] = []
 

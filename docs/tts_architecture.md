@@ -4,11 +4,11 @@
 `Trusted CommandResult/ActionResult -> ResponseService -> ResponseMessage -> AsyncSpeechScheduler (Priority Queue & Sentence Chunking) -> SpeechCacheManager (Static-Phrase LRU) / SpeechNormalizer (Part 7.2) -> DirectKokoroOnnxSession / WindowsSapiProvider -> MicrophoneCoordinator (Half-Duplex) -> SpeakerController -> SpeechPlaybackResult`
 
 ## 2. Personality & Evidence Separation (Part 7.3)
-- `jarvis_lite/responses/` and `jarvis_lite/voice/personality.py` remain strictly presentation-only: they never execute desktop tools, grant permissions, approve confirmations, or retry failed actions if TTS fails.
+- `niko/responses/` and `niko/voice/personality.py` remain strictly presentation-only: they never execute desktop tools, grant permissions, approve confirmations, or retry failed actions if TTS fails.
 - Configuration generation tracking (`configuration_generation`) and cancellation tokens reject obsolete pending speech before playback.
 
 ## 2. Text Normalization & Strategy Policy (Part 7.2)
-- Exposed via `jarvis_lite/voice/normalizer.py` (`SpeechNormalizer`, `SpeechNormalizationResult`, `SpeechPlan`, `SpeechSegment`).
+- Exposed via `niko/voice/normalizer.py` (`SpeechNormalizer`, `SpeechNormalizationResult`, `SpeechPlan`, `SpeechSegment`).
 - Supports `hindi_dominant`, `english_dominant`, `mixed_phonemes` (gated/disabled by default), and `segmented` strategies cleanly bounded by `[voice.tts.normalization]` (`max_input_characters = 500`, `max_expanded_characters = 2000`, `max_segments = 8`).
 - Preserves original/display text immutably, never translates via cloud services or Qwen, redacts secrets in speech (`preserve_sensitive_values = false`), and validates negation & critical numbers before synthesis.
 

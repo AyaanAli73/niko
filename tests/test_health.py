@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis_lite.core.health import run_health_check
+from niko.core.health import run_health_check
 from scripts.check_config import main as check_config_main
 from scripts.doctor import main as doctor_main
 
@@ -24,7 +24,7 @@ class TestHealthAndCLIs(unittest.TestCase):
         self.assertTrue(all(c.status == "NOT_IMPLEMENTED" for c in future))
 
     def test_missing_psutil_marks_unhealthy(self) -> None:
-        with patch("jarvis_lite.core.health.importlib.util.find_spec", return_value=None):
+        with patch("niko.core.health.importlib.util.find_spec", return_value=None):
             report = run_health_check()
         self.assertFalse(report.foundation_ready)
         self.assertEqual(report.overall_status, "UNHEALTHY")

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.backend import FakeAudioBackend, RawAudioDeviceRecord
-from jarvis_lite.voice.device_selection import revalidate_selected_device, select_input_device
-from jarvis_lite.voice.devices import enumerate_input_devices
-from jarvis_lite.voice.errors import VoiceCaptureError
+from niko.voice.backend import FakeAudioBackend, RawAudioDeviceRecord
+from niko.voice.device_selection import revalidate_selected_device, select_input_device
+from niko.voice.devices import enumerate_input_devices
+from niko.voice.errors import VoiceCaptureError
 
 
 class TestAudioDevices(unittest.TestCase):

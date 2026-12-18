@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.vision.models import PhysicalBounds
-from jarvis_lite.vision.targeting.errors import ScreenTargetingError
-from jarvis_lite.vision.targeting.validators import validate_fresh_geometry
+from niko.vision.models import PhysicalBounds
+from niko.vision.targeting.errors import ScreenTargetingError
+from niko.vision.targeting.validators import validate_fresh_geometry
 from scripts.screen_action_smoke_test import run_synthetic_action_smoke
 
 

@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.tools.workflow_control.errors import WorkflowControlError
-from jarvis_lite.tools.workflow_control.models import (
+from niko.tools.workflow_control.errors import WorkflowControlError
+from niko.tools.workflow_control.models import (
     WorkflowCategory,
     WorkflowDefinition,
     WorkflowStepDefinition,
 )
-from jarvis_lite.tools.workflow_control.registry import WorkflowRegistry
+from niko.tools.workflow_control.registry import WorkflowRegistry
 from tests.fixtures.workflows.fixture_builder import build_workflow_sandbox
 
 

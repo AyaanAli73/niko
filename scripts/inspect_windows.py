@@ -7,8 +7,8 @@ import json
 import platform
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.windows import WindowToolService
+from niko.config.manager import ConfigurationManager
+from niko.tools.windows import WindowToolService
 
 
 def _build_parser() -> argparse.ArgumentParser:

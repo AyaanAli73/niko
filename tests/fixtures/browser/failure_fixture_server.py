@@ -14,10 +14,10 @@ from urllib.parse import parse_qs, urlsplit
 
 def _results_cards_html(*, changed_layout: bool) -> str:
     tag = "article" if changed_layout else "div"
-    cls = "" if changed_layout else 'class="search-result-item" data-jarvis-result="true"'
+    cls = "" if changed_layout else 'class="search-result-item" data-niko-result="true"'
     return f"""
     <header><nav><a href="/nav-home">Home Nav Link</a></nav></header>
-    <div id="contents" data-jarvis-search-layout="{'v2' if changed_layout else 'v1'}">
+    <div id="contents" data-niko-search-layout="{'v2' if changed_layout else 'v1'}">
       <{tag} {cls} data-sponsored="true" data-result-kind="video">
         <span class="sponsored-badge">Sponsored</span>
         <h3><a href="/watch?v=sponsored_ad">Sponsored Python Video Ad</a></h3>
@@ -111,7 +111,7 @@ class FailureAndCheckpointFixtureServer:
                     vid = html.escape(qs.get("v", ["unknown"])[0], quote=True)
                     no_media = qs.get("no_media", ["0"])[0] == "1"
                     media_html = (
-                        "<div data-jarvis-content-unavailable='true'>Video stream missing.</div>"
+                        "<div data-niko-content-unavailable='true'>Video stream missing.</div>"
                         if no_media
                         else '<video id="v" width="480" height="270" muted controls preload="auto" src="/media/sample.wav"></video>'
                     )
@@ -149,32 +149,32 @@ class FailureAndCheckpointFixtureServer:
                     self.end_headers()
                     return
                 if path == "/login-required":
-                    self._send(HTTPStatus.OK, b"<html data-jarvis-page-state='login_required'><head><title>Sign In Required</title></head><body><form action='/signin' data-jarvis-auth-required='true'><input type='password' /></form></body></html>")
+                    self._send(HTTPStatus.OK, b"<html data-niko-page-state='login_required'><head><title>Sign In Required</title></head><body><form action='/signin' data-niko-auth-required='true'><input type='password' /></form></body></html>")
                     return
                 if path == "/consent-required":
-                    self._send(HTTPStatus.OK, b"<html data-jarvis-page-state='consent_required'><head><title>Cookie Consent</title></head><body><div id='consent-dialog' data-jarvis-consent-dialog='true'>Consent needed</div></body></html>")
+                    self._send(HTTPStatus.OK, b"<html data-niko-page-state='consent_required'><head><title>Cookie Consent</title></head><body><div id='consent-dialog' data-niko-consent-dialog='true'>Consent needed</div></body></html>")
                     return
                 if path == "/challenge":
-                    self._send(HTTPStatus.OK, b"<html data-jarvis-page-state='captcha_or_challenge'><head><title>Verify You Are Human</title></head><body><div id='captcha-challenge' data-jarvis-captcha='true'>Challenge</div></body></html>")
+                    self._send(HTTPStatus.OK, b"<html data-niko-page-state='captcha_or_challenge'><head><title>Verify You Are Human</title></head><body><div id='captcha-challenge' data-niko-captcha='true'>Challenge</div></body></html>")
                     return
                 if path == "/blocked-content":
-                    self._send(HTTPStatus.OK, b"<html data-jarvis-page-state='access_forbidden'><head><title>Content Blocked</title></head><body><div data-jarvis-blocked-content='true'>Region blocked</div></body></html>")
+                    self._send(HTTPStatus.OK, b"<html data-niko-page-state='access_forbidden'><head><title>Content Blocked</title></head><body><div data-niko-blocked-content='true'>Region blocked</div></body></html>")
                     return
                 if path == "/empty-results":
-                    self._send(HTTPStatus.OK, b"<html data-jarvis-page-state='empty_results'><head><title>No Results</title></head><body><div id='empty-results-marker' data-jarvis-empty-results='true'>No results found.</div></body></html>")
+                    self._send(HTTPStatus.OK, b"<html data-niko-page-state='empty_results'><head><title>No Results</title></head><body><div id='empty-results-marker' data-niko-empty-results='true'>No results found.</div></body></html>")
                     return
                 if path == "/unsupported-layout":
                     self._send(HTTPStatus.OK, b"<html><head><title>Unrecognized Site</title></head><body><div><a href='/watch?v=trap'>Trap Arbitrary Link</a></div></body></html>")
                     return
                 if path == "/media-unavailable":
-                    self._send(HTTPStatus.OK, b"<html data-jarvis-page-state='content_unavailable'><head><title>Media Unavailable</title></head><body><div data-jarvis-content-unavailable='true'>Unavailable</div></body></html>")
+                    self._send(HTTPStatus.OK, b"<html data-niko-page-state='content_unavailable'><head><title>Media Unavailable</title></head><body><div data-niko-content-unavailable='true'>Unavailable</div></body></html>")
                     return
                 self._send(HTTPStatus.NOT_FOUND, b"<html><head><title>404</title></head><body>Missing route</body></html>")
 
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
         self._thread = threading.Thread(
             target=self._server.serve_forever,
-            name="jarvis-failure-fixture-server",
+            name="niko-failure-fixture-server",
             daemon=True,
         )
         self._thread.start()

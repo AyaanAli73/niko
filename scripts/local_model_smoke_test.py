@@ -13,15 +13,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.local_model.inference_service import LocalModelService  # noqa: E402
-from jarvis_lite.brain.local_model.models import GenerationMode, InferenceRequest  # noqa: E402
-from jarvis_lite.brain.router import BrainRouter  # noqa: E402
-from jarvis_lite.commands.handlers import register_builtin_commands  # noqa: E402
-from jarvis_lite.commands.registry import CommandRegistry  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.brain.local_model.inference_service import LocalModelService  # noqa: E402
+from niko.brain.local_model.models import GenerationMode, InferenceRequest  # noqa: E402
+from niko.brain.router import BrainRouter  # noqa: E402
+from niko.commands.handlers import register_builtin_commands  # noqa: E402
+from niko.commands.registry import CommandRegistry  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 
 def _find_managed_server_pids(runtime_dir: Path) -> list[int]:
@@ -83,7 +83,7 @@ def run_smoke_test(*, enable_in_memory: bool = True) -> dict[str, Any]:
         prompts = [
             ("en_preview", "en", "What can a lightweight Windows assistant do? Reply in two short sentences."),
             ("hi_preview", "hi", "एक हल्का विंडोज़ असिस्टेंट क्या कर सकता है? दो छोटे वाक्यों में बताइए।"),
-            ("hinglish_preview", "hinglish", "JARVIS Lite kya hota hai? Short me batao."),
+            ("hinglish_preview", "hinglish", "Niko kya hota hai? Short me batao."),
         ]
         for label, loc, text in prompts:
             inf = svc.generate(

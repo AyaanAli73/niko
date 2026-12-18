@@ -8,11 +8,11 @@ import wave
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.voice.errors import VoiceCaptureError
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, CaptureLifecycleState, CaptureResult
-from jarvis_lite.voice.wav_export import export_capture_wav
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.voice.errors import VoiceCaptureError
+from niko.voice.models import TARGET_CAPTURE_FORMAT, CaptureLifecycleState, CaptureResult
+from niko.voice.wav_export import export_capture_wav
 from tests.fixtures.audio.fixture_builder import generate_sine_pcm
 
 

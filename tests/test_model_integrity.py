@@ -9,20 +9,20 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.brain.local_model.asset_manager import build_asset_plan, prepare_and_install_assets
-from jarvis_lite.brain.local_model.errors import (
+from niko.brain.local_model.asset_manager import build_asset_plan, prepare_and_install_assets
+from niko.brain.local_model.errors import (
     MODEL_HASH_MISMATCH,
     MODEL_UNSAFE_ARCHIVE_ENTRY,
     LocalModelError,
 )
-from jarvis_lite.brain.local_model.integrity import (
+from niko.brain.local_model.integrity import (
     compute_streaming_sha256,
     validate_gguf_header,
     validate_safe_local_file,
     verify_all_assets,
 )
-from jarvis_lite.brain.local_model.manifest import validate_manifest_dict
-from jarvis_lite.config.paths import resolve_project_root
+from niko.brain.local_model.manifest import validate_manifest_dict
+from niko.config.paths import resolve_project_root
 
 
 def _make_dummy_gguf(path: Path, payload: bytes = b"dummy-weights") -> bytes:
@@ -117,7 +117,7 @@ def test_zip_slip_archive_entry_blocked(tmp_path: Path) -> None:
     bad_zip = tmp_path / "evil.zip"
     with zipfile.ZipFile(bad_zip, "w") as zf:
         zf.writestr("../escape.exe", b"MZ")
-    from jarvis_lite.brain.local_model.asset_manager import safe_extract_runtime_zip
+    from niko.brain.local_model.asset_manager import safe_extract_runtime_zip
 
     with pytest.raises(LocalModelError) as exc:
         safe_extract_runtime_zip(bad_zip, tmp_path / "rt")

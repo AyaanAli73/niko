@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.vision.ocr import OcrObservationService
-from jarvis_lite.vision.visual.models import ImageTransform
+from niko.config.manager import ConfigurationManager
+from niko.core.health import run_health_check
+from niko.vision.ocr import OcrObservationService
+from niko.vision.visual.models import ImageTransform
 
 
 def test_privacy_defaults_locked() -> None:

@@ -10,10 +10,10 @@ import time
 
 import psutil
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.responses import ResponseContext, ResponseService
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.responses import ResponseContext, ResponseService
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
 
 
 def _pct95(vals: list[float]) -> float:

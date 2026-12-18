@@ -1,4 +1,4 @@
-"""Opt-in real Windows browser smoke tests for Part 3.4 media and tabs (requires JARVIS_RUN_BROWSER_SMOKE=1)."""
+"""Opt-in real Windows browser smoke tests for Part 3.4 media and tabs (requires Niko_RUN_BROWSER_SMOKE=1)."""
 
 from __future__ import annotations
 
@@ -9,14 +9,14 @@ import pytest
 from scripts.media_smoke_test import run_media_smoke
 from scripts.tabs_smoke_test import run_tabs_smoke
 
-RUN_REAL_SMOKE = os.environ.get("JARVIS_RUN_BROWSER_SMOKE", "").strip() == "1"
+RUN_REAL_SMOKE = os.environ.get("Niko_RUN_BROWSER_SMOKE", "").strip() == "1"
 
 
 @pytest.mark.smoke
 @pytest.mark.browser_automation
 @pytest.mark.skipif(
     not RUN_REAL_SMOKE,
-    reason="Set JARVIS_RUN_BROWSER_SMOKE=1 to run real Windows Chrome/Edge Part 3.4 offline fixture smoke tests.",
+    reason="Set Niko_RUN_BROWSER_SMOKE=1 to run real Windows Chrome/Edge Part 3.4 offline fixture smoke tests.",
 )
 def test_real_windows_browser_media_and_tabs_smoke() -> None:
     media_out = run_media_smoke(headless=True)

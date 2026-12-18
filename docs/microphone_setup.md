@@ -1,6 +1,6 @@
 # Microphone Setup Guide (Phase 06, Part 6.1)
 
-JARVIS Lite uses a local, CPU-first microphone input layer built on `sounddevice` (PortAudio) without requiring NumPy, external cloud APIs, or automatic background listening.
+Niko uses a local, CPU-first microphone input layer built on `sounddevice` (PortAudio) without requiring NumPy, external cloud APIs, or automatic background listening.
 
 ## Prerequisites
 - Windows 10/11 x64, Python 3.14.4 x64 inside `.venv`.
@@ -23,7 +23,7 @@ enabled = true
 Keep all privacy locks intact (`push_to_talk = true`, `continuous_listening = false`, `allow_background_recording = false`, `start_recording_on_launch = false`, `wake_word_enabled = false`, `save_audio = false`, `log_audio_payload = false`).
 
 ## 3. Select & Test a Microphone
-Inside the JARVIS shell (`.\.venv\Scripts\python.exe -m jarvis_lite`):
+Inside the Niko shell (`.\.venv\Scripts\python.exe -m niko`):
 - `list microphones` (or `microphone devices dikhao` / `माइक्रोफोन दिखाओ`)
 - `voice status` (or `current microphone batao`)
 - `select microphone <index|id|name>` (or `use default microphone`)

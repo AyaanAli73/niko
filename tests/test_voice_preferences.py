@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.responses import map_kokoro_speed_to_sapi_rate, resolve_speech_speed
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.core.application import NikoApplication
+from niko.responses import map_kokoro_speed_to_sapi_rate, resolve_speech_speed
 
 
 class TestVoicePreferences(unittest.TestCase):
@@ -22,7 +22,7 @@ class TestVoicePreferences(unittest.TestCase):
         self.assertEqual(map_kokoro_speed_to_sapi_rate(0.8), -2)
 
     def test_trusted_user_commands_update_personality_and_speed_cleanly(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         app.initialize()
         try:
             cs = app.command_service

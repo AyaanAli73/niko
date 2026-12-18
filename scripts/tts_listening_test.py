@@ -6,13 +6,13 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation.listening_session import ListeningSessionManager
-from jarvis_lite.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
-from jarvis_lite.voice.evaluation.tts_models import ListeningRating
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation.listening_session import ListeningSessionManager
+from niko.voice.evaluation.tts_corpus_loader import load_tts_jsonl_corpus
+from niko.voice.evaluation.tts_models import ListeningRating
+from niko.voice.tts import SpeechSynthesisService
 
 
 def main(argv: list[str] | None = None) -> int:

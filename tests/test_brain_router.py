@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import json
 
-from jarvis_lite.brain.models import RouteType, RoutingDecisionStatus
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.models import RouteType, RoutingDecisionStatus
+from niko.brain.router import BrainRouter
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.registry import CommandRegistry
+from niko.config.manager import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def _make_router(*, preferred_browser: str = "google_chrome") -> BrainRouter:

@@ -7,10 +7,10 @@ import json
 import sys
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.responses import ResponseContext, ResponseService
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.responses import ResponseContext, ResponseService
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
 
 
 def main(argv: list[str] | None = None) -> int:

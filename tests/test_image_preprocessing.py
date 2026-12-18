@@ -7,11 +7,11 @@ import zlib
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.visual.errors import VisualObservationError
-from jarvis_lite.vision.visual.image_preprocessor import preprocess_image_bytes
-from jarvis_lite.vision.visual.image_validation import read_png_dimensions, validate_image_budget
-from jarvis_lite.vision.visual.models import ImageTransform
+from niko.config.manager import ConfigurationManager
+from niko.vision.visual.errors import VisualObservationError
+from niko.vision.visual.image_preprocessor import preprocess_image_bytes
+from niko.vision.visual.image_validation import read_png_dimensions, validate_image_budget
+from niko.vision.visual.models import ImageTransform
 
 
 def _make_png(width: int, height: int) -> bytes:

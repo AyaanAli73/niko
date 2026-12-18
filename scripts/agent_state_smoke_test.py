@@ -5,11 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.errors import AgentError
-from jarvis_lite.agent.models import AgentEventType
-from jarvis_lite.agent.state import AgentState
-from jarvis_lite.config.manager import ConfigurationManager
+from niko.agent.controller import AgentController
+from niko.agent.errors import AgentError
+from niko.agent.models import AgentEventType
+from niko.agent.state import AgentState
+from niko.config.manager import ConfigurationManager
 
 
 def run_smoke() -> dict[str, object]:

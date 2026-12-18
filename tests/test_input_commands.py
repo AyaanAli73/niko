@@ -6,9 +6,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.input_control.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.input_control.models import (
     CleanupStatus,
     InputActionResult,
     InputActionStatus,
@@ -19,7 +19,7 @@ from jarvis_lite.tools.input_control.models import (
 
 class TestInputCommands(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = JarvisApplication()
+        self.app = NikoApplication()
         self.app.initialize()
 
     def tearDown(self) -> None:
@@ -56,7 +56,7 @@ class TestInputCommands(unittest.TestCase):
                 safe_message="Dry-run validated.",
             )
             with patch(
-                "jarvis_lite.tools.input_control.executor.InputExecutor.execute",
+                "niko.tools.input_control.executor.InputExecutor.execute",
                 return_value=fake,
             ) as mock_exec:
                 res = self.app.command_service.process_text(phrase)

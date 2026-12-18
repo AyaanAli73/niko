@@ -1,4 +1,4 @@
-# JARVIS Lite — Document & PDF Security Boundaries (Phase 04, Part 4.4)
+# Niko — Document & PDF Security Boundaries (Phase 04, Part 4.4)
 
 ## 1. Defense-in-Depth Invariants (`config/validator.py`)
 The configuration validator permanently blocks disabling any of these Part 4.4 security invariants:

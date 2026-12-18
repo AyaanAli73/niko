@@ -15,16 +15,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.health import run_health_check  # noqa: E402
-from jarvis_lite.tools.contracts import TrustedInputSource  # noqa: E402
-from jarvis_lite.voice.activity.frame_splitter import FrameSplitter  # noqa: E402
-from jarvis_lite.voice.activity.noise_estimator import AdaptiveNoiseEstimator  # noqa: E402
-from jarvis_lite.voice.backend import FakeAudioBackend  # noqa: E402
-from jarvis_lite.voice.capture import VoiceCaptureManager  # noqa: E402
-from jarvis_lite.voice.models import AudioFormat  # noqa: E402
-from jarvis_lite.voice.push_to_talk import PushToTalkController  # noqa: E402
-from jarvis_lite.voice.vad import (  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.health import run_health_check  # noqa: E402
+from niko.tools.contracts import TrustedInputSource  # noqa: E402
+from niko.voice.activity.frame_splitter import FrameSplitter  # noqa: E402
+from niko.voice.activity.noise_estimator import AdaptiveNoiseEstimator  # noqa: E402
+from niko.voice.backend import FakeAudioBackend  # noqa: E402
+from niko.voice.capture import VoiceCaptureManager  # noqa: E402
+from niko.voice.models import AudioFormat  # noqa: E402
+from niko.voice.push_to_talk import PushToTalkController  # noqa: E402
+from niko.voice.vad import (  # noqa: E402
     DetectorState,
     LiveVadMonitor,
     StopReason,
@@ -223,7 +223,7 @@ def run_vad_quality_gate(*, run_real_device: bool = False) -> dict[str, Any]:
 
     # 15. Optional real hardware smoke vs pending 10-utterance human speech evaluation
     if run_real_device:
-        from jarvis_lite.voice.sounddevice_backend import SoundDeviceAudioBackend
+        from niko.voice.sounddevice_backend import SoundDeviceAudioBackend
 
         real_cap = VoiceCaptureManager(config=enabled_cap_cfg, project_root=PROJECT_ROOT, backend=SoundDeviceAudioBackend())
         try:
@@ -289,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(rep, indent=2))
     else:
         print("=" * 72)
-        print("  JARVIS LITE - PHASE 06 PART 6.2 VAD QUALITY GATE")
+        print("  Niko LITE - PHASE 06 PART 6.2 VAD QUALITY GATE")
         print("=" * 72)
         print(f"Overall : {rep['overall_status']} ({rep['passed']}/{rep['total_checks']} PASS, {rep['failed']} FAIL, {rep['pending']} PENDING)")
         for c in rep["checks"]:

@@ -6,8 +6,8 @@ import argparse
 import json
 from dataclasses import replace
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import (
     CanonicalControlType,
     ControlState,
     ElementIdentityEvidence,
@@ -17,8 +17,8 @@ from jarvis_lite.vision.models import (
     UIElementObservation,
     WindowObservation,
 )
-from jarvis_lite.vision.observer import ScreenObserverService
-from jarvis_lite.vision.windows.foreground_resolver import ResolvedForegroundTarget
+from niko.vision.observer import ScreenObserverService
+from niko.vision.windows.foreground_resolver import ResolvedForegroundTarget
 
 
 class _MovingResolver:
@@ -48,7 +48,7 @@ def run_synthetic_action_smoke(*, move_before_click: bool = True) -> dict[str, o
         hwnd=505,
         pid=606,
         process_name="native_fixture.py",
-        title="JARVIS Part 8.4 Native Fixture",
+        title="Niko Part 8.4 Native Fixture",
         window_state="NORMAL",
         bounds=PhysicalBounds(left=100, top=100, right=560, bottom=420),
         identity_fingerprint="fp-505",
@@ -65,7 +65,7 @@ def run_synthetic_action_smoke(*, move_before_click: bool = True) -> dict[str, o
         target_hwnd=505,
         target_pid=606,
         application_id="native_fixture.py",
-        safe_window_title="JARVIS Part 8.4 Native Fixture",
+        safe_window_title="Niko Part 8.4 Native Fixture",
         target_identity_fingerprint="fp-505",
         expires_at="2099-01-01T00:00:00+00:00",
         elements=(

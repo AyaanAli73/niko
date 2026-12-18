@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
-from jarvis_lite.voice.resampler import (
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
+from niko.voice.resampler import (
     downmix_to_mono_int16,
     normalize_pcm_to_target,
     resample_mono_int16,
 )
-from jarvis_lite.voice.signal_metrics import compute_signal_metrics
+from niko.voice.signal_metrics import compute_signal_metrics
 from tests.fixtures.audio.fixture_builder import generate_impulse_pcm, generate_sine_pcm
 
 

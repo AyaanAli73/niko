@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.tools.document_control.models import DocumentMetadata, DocumentType
+from niko.tools.document_control.models import DocumentMetadata, DocumentType
 from tests.fixtures.documents.fixture_builder import build_document_sandbox
 
 

@@ -1,4 +1,4 @@
-"""CLI runner evaluating JARVIS Lite rules-only, hybrid, diagnostic, and paired comparisons."""
+"""CLI runner evaluating Niko rules-only, hybrid, diagnostic, and paired comparisons."""
 
 from __future__ import annotations
 
@@ -11,14 +11,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.evaluation.corpus_loader import VALID_SPLITS  # noqa: E402
-from jarvis_lite.brain.evaluation.evaluation_runner import run_evaluation_suite  # noqa: E402
-from jarvis_lite.brain.evaluation.models import EvaluationScope  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
+from niko.brain.evaluation.corpus_loader import VALID_SPLITS  # noqa: E402
+from niko.brain.evaluation.evaluation_runner import run_evaluation_suite  # noqa: E402
+from niko.brain.evaluation.models import EvaluationScope  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Evaluate JARVIS Lite Phase 05 routing & planner intelligence.")
+    parser = argparse.ArgumentParser(description="Evaluate Niko Phase 05 routing & planner intelligence.")
     parser.add_argument("--mode", choices=["rules", "hybrid", "diagnostic", "compare"], default="compare")
     parser.add_argument("--split", choices=list(VALID_SPLITS) + ["all"], default="all")
     scope_grp = parser.add_mutually_exclusive_group()
@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print("==============================================")
-        print("  JARVIS LITE - INTELLIGENCE EVALUATION")
+        print("  Niko LITE - INTELLIGENCE EVALUATION")
         print("==============================================")
         print(f"Mode / Scope : {report['evaluation_mode']} / {report['evaluation_scope']}")
         print(f"Dataset Hash : {report['dataset_hash'][:16]}...")

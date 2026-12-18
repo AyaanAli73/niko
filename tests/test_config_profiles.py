@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis_lite.config.profiles import (
+from niko.config.profiles import (
     resolve_hardware_profile,
     validate_saved_hardware_report,
 )
@@ -40,7 +40,7 @@ class TestConfigProfiles(unittest.TestCase):
             self.assertTrue(any("old" in w for w in warns2))
 
     def test_manual_profile_downgraded_under_high_memory_pressure(self) -> None:
-        with patch("jarvis_lite.config.profiles.collect_memory_info") as mock_mem:
+        with patch("niko.config.profiles.collect_memory_info") as mock_mem:
             mock_mem.return_value.total_mib = 16384.0
             mock_mem.return_value.available_mib = 1500.0
             mock_mem.return_value.high_memory_pressure = True

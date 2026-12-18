@@ -6,12 +6,12 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.cache import STATIC_PHRASE_ALLOWLIST
-from jarvis_lite.voice.synthesis import SpeechRequest
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.cache import STATIC_PHRASE_ALLOWLIST
+from niko.voice.synthesis import SpeechRequest
+from niko.voice.tts import SpeechSynthesisService
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(payload, indent=2))
             return 0
 
-        print("JARVIS Lite — Bounded Speech Cache Diagnostics (Part 7.4)")
+        print("Niko — Bounded Speech Cache Diagnostics (Part 7.4)")
         print(f"Cache Policy   : memory_enabled={cfg.voice.tts.cache.memory_enabled} | disk_enabled={cfg.voice.tts.cache.disk_enabled} | static_only={cfg.voice.tts.cache.static_phrases_only}")
         print(f"Statistics     : {stats}")
         if verify_report is not None:

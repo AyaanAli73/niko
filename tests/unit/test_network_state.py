@@ -9,13 +9,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from jarvis_lite.tools.browser_control.reliability.connectivity_probe import (
+from niko.tools.browser_control.reliability.connectivity_probe import (
     NetworkDiagnosticsService,
 )
-from jarvis_lite.tools.browser_control.reliability.models import (
+from niko.tools.browser_control.reliability.models import (
     ConnectivityClassification,
 )
-from jarvis_lite.tools.browser_control.reliability.network_state import inspect_local_interfaces
+from niko.tools.browser_control.reliability.network_state import inspect_local_interfaces
 
 
 def _up_stats(*names: str):

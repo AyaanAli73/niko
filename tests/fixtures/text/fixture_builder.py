@@ -5,11 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.config.schema import FilesConfig, TextGuiConfig
-from jarvis_lite.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS
-from jarvis_lite.tools.text import TextToolService
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.config.schema import FilesConfig, TextGuiConfig
+from niko.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS
+from niko.tools.text import TextToolService
 
 FIXTURE_NAMES = (
     "utf8",
@@ -53,7 +53,7 @@ def build_text_fixtures(target_dir: Path, *, oversized_bytes: int = 1_100_000) -
     _w(
         "duplicate_matches",
         "duplicate_matches.txt",
-        "Hello world\r\nHello JARVIS\r\nHello again\r\n".encode("utf-8"),
+        "Hello world\r\nHello Niko\r\nHello again\r\n".encode("utf-8"),
     )
     _w("invalid_encoding", "invalid_encoding.txt", b"\xff\xfe\x00\xd8bad_utf8_\x80\x81")
     _w("oversized", "oversized.txt", b"A" * oversized_bytes)

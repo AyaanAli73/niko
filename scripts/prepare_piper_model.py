@@ -6,9 +6,9 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.synthesis.piper_provider import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.synthesis.piper_provider import (
     probe_piper_dependencies,
     verify_piper_assets,
 )
@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(payload, indent=2))
     else:
-        print("JARVIS Lite — Optional Piper Asset Planner (Part 7.5)")
+        print("Niko — Optional Piper Asset Planner (Part 7.5)")
         print(f"  Enabled: {payload['piper_enabled']} | Deps: {dep_note}")
         print(f"  Assets : {asset_msg}")
     return 0

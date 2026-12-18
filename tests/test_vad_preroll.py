@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.voice.vad import AudioFrame, DetectorState, PreRollRingBuffer, VoiceActivityService
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.voice.vad import AudioFrame, DetectorState, PreRollRingBuffer, VoiceActivityService
 from tests.fixtures.audio.fixture_builder import build_vad_scenario
 
 

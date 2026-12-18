@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.media.models import (
+from niko.tools.browser_control.media.models import (
     MediaPlayerKind,
     MediaState,
     MediaType,
@@ -12,7 +12,7 @@ from jarvis_lite.tools.browser_control.media.models import (
     PlaybackState,
     sanitize_media_state,
 )
-from jarvis_lite.tools.browser_control.media.verification import (
+from niko.tools.browser_control.media.verification import (
     verify_fullscreen_state,
     verify_pause_state,
     verify_playback_progress,

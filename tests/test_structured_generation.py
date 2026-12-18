@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.brain.local_model.models import InferenceResult
-from jarvis_lite.brain.planning.errors import AI_EXECUTION_CANCELLED, AI_RESPONSE_TRUNCATED
-from jarvis_lite.brain.planning.strict_json import parse_strict_json
-from jarvis_lite.brain.planning.structured_generation import StructuredGenerator
+from niko.brain.local_model.models import InferenceResult
+from niko.brain.planning.errors import AI_EXECUTION_CANCELLED, AI_RESPONSE_TRUNCATED
+from niko.brain.planning.strict_json import parse_strict_json
+from niko.brain.planning.structured_generation import StructuredGenerator
 
 
 class _FakeModelSvc:

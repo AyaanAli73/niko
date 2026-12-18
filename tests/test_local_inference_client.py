@@ -9,13 +9,13 @@ from typing import Any
 
 import pytest
 
-from jarvis_lite.brain.local_model.errors import (
+from niko.brain.local_model.errors import (
     MODEL_AUTHENTICATION_FAILED,
     MODEL_RESPONSE_INVALID,
     MODEL_SERVER_UNVERIFIED,
     LocalModelError,
 )
-from jarvis_lite.brain.local_model.local_client import LocalInferenceClient
+from niko.brain.local_model.local_client import LocalInferenceClient
 
 
 class _MockLlamaHandler(http.server.BaseHTTPRequestHandler):

@@ -1,4 +1,4 @@
-"""Integration tests for CommandService.execute_decision, CLI --route-only, JarvisApplication, and doctor."""
+"""Integration tests for CommandService.execute_decision, CLI --route-only, NikoApplication, and doctor."""
 
 from __future__ import annotations
 
@@ -6,16 +6,16 @@ import io
 import json
 from unittest.mock import patch
 
-from jarvis_lite.brain.models import RoutingDecisionStatus
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.interface.cli import main as cli_main
+from niko.brain.models import RoutingDecisionStatus
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.interface.cli import main as cli_main
 
 
 def test_cli_route_only_json_returns_decision_without_execution() -> None:
     buf = io.StringIO()
-    with patch("jarvis_lite.tools.executor.ToolExecutor.execute", side_effect=AssertionError("Must not execute during --route-only")):
+    with patch("niko.tools.executor.ToolExecutor.execute", side_effect=AssertionError("Must not execute during --route-only")):
         code = cli_main(["--route-only", "--command", "Chrome kholo", "--json"], output_stream=buf)
     assert code == 0
     payload = json.loads(buf.getvalue())
@@ -26,7 +26,7 @@ def test_cli_route_only_json_returns_decision_without_execution() -> None:
 
 
 def test_application_route_and_execute_decision_pipeline() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize(
         runtime_overrides={
             "audio": {"enabled": True},

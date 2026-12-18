@@ -1,4 +1,4 @@
-"""Lightweight environment verification utility for JARVIS Lite (Phase 01, Part 1.2)."""
+"""Lightweight environment verification utility for Niko (Phase 01, Part 1.2)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.project_info import APP_NAME, REQUIRED_PYTHON, VERSION
+from niko.project_info import APP_NAME, REQUIRED_PYTHON, VERSION
 
 STDLIB_MODULES = (
     "pathlib",
@@ -33,7 +33,7 @@ STDLIB_MODULES = (
 
 REQUIRED_PROJECT_FILES = (
     "pyproject.toml",
-    "jarvis_lite/project_info.py",
+    "niko/project_info.py",
     "requirements/base.txt",
     "requirements/development.txt",
     "diagnostics/audit.py",
@@ -350,7 +350,7 @@ def run_environment_verification(
 def format_report_text(report: EnvironmentReport) -> str:
     lines = [
         "==============================================",
-        "      JARVIS LITE - ENVIRONMENT VERIFY",
+        "      Niko LITE - ENVIRONMENT VERIFY",
         f"        {report.project_name} | {report.project_version}",
         "==============================================",
         f"Readiness : {report.readiness}",
@@ -369,7 +369,7 @@ def format_report_text(report: EnvironmentReport) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.verify_environment",
-        description="Verify JARVIS Lite Python environment and foundation readiness.",
+        description="Verify Niko Python environment and foundation readiness.",
     )
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON only.")
     parser.add_argument("--development", action="store_true", help="Also require dev tools (pytest, ruff).")

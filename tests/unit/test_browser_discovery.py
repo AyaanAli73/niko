@@ -7,15 +7,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.tools.application_registry.models import (
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
     ApplicationDiscoveryResult,
     DiscoveryAvailability,
     LaunchMethod,
 )
-from jarvis_lite.tools.application_registry.resolver import ApplicationResolution
-from jarvis_lite.tools.browser_control import discovery
+from niko.tools.application_registry.resolver import ApplicationResolution
+from niko.tools.browser_control import discovery
 
 
 def _mock_resolution(app_id: str, name: str, exe_path: str | None, found: bool) -> ApplicationResolution:

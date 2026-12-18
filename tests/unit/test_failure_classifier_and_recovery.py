@@ -8,16 +8,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from jarvis_lite.tools.browser_control.reliability.exception_mapper import (
+from niko.tools.browser_control.reliability.exception_mapper import (
     map_native_browser_exception,
 )
-from jarvis_lite.tools.browser_control.reliability.failure_classifier import classify_failure
-from jarvis_lite.tools.browser_control.reliability.failure_formatter import (
+from niko.tools.browser_control.reliability.failure_classifier import classify_failure
+from niko.tools.browser_control.reliability.failure_formatter import (
     format_failure_message,
 )
-from jarvis_lite.tools.browser_control.reliability.handover import ManualHandoverManager
-from jarvis_lite.tools.browser_control.reliability.http_classifier import classify_http_status
-from jarvis_lite.tools.browser_control.reliability.models import (
+from niko.tools.browser_control.reliability.handover import ManualHandoverManager
+from niko.tools.browser_control.reliability.http_classifier import classify_http_status
+from niko.tools.browser_control.reliability.models import (
     ConnectivityClassification,
     FailureCategory,
     HandoverState,
@@ -26,13 +26,13 @@ from jarvis_lite.tools.browser_control.reliability.models import (
     PageStateClassification,
     RecoveryDecisionType,
 )
-from jarvis_lite.tools.browser_control.reliability.page_state_classifier import (
+from niko.tools.browser_control.reliability.page_state_classifier import (
     classify_page_state,
 )
-from jarvis_lite.tools.browser_control.reliability.recovery_policy import (
+from niko.tools.browser_control.reliability.recovery_policy import (
     evaluate_recovery_policy,
 )
-from jarvis_lite.tools.browser_control.reliability.retry_policy import execute_bounded_read_only
+from niko.tools.browser_control.reliability.retry_policy import execute_bounded_read_only
 
 
 @pytest.mark.unit
@@ -104,7 +104,7 @@ def test_failure_classifier_precedence_partial_execution_and_formatting() -> Non
     assert bf_off.error_code == "INTERNET_UNAVAILABLE_LIKELY"
     msg_hi = format_failure_message(bf_off, language="hinglish")
     assert "internet connection available nahi lag raha" in msg_hi
-    assert "Local JARVIS" in msg_hi
+    assert "Local Niko" in msg_hi
 
     # Cancellation after mutation submitted preserves side_effect_possible=True + evidence
     bf_cancel = classify_failure(

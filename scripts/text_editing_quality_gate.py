@@ -15,10 +15,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.health import run_health_check  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.health import run_health_check  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 REQUIRED_PART43_DOCS = (
     "docs/text_editing_reference.md",
@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(rep, indent=2))
     else:
-        print(f"JARVIS Lite Part 4.3 Gate: {rep['overall_status']} ({rep['passed_checks']}/{rep['total_checks']})")
+        print(f"Niko Part 4.3 Gate: {rep['overall_status']} ({rep['passed_checks']}/{rep['total_checks']})")
         for c in rep["checks"]:
             mark = "PASS" if c["passed"] else "FAIL"
             print(f"  [{mark}] {c['name']}: {c['detail']}")

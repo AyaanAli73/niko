@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.tools.media import MediaToolService
-from jarvis_lite.tools.system_control.media_controller import MediaController
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.media import MediaToolService
+from niko.tools.system_control.media_controller import MediaController
+from niko.tools.system_control.models import (
     SystemControlOperation,
     SystemControlRequest,
     SystemControlStatus,
     SystemVerificationLevel,
 )
-from jarvis_lite.tools.windows_native.media_backend import RawMediaSession
+from niko.tools.windows_native.media_backend import RawMediaSession
 
 
 class _MockMediaBackend:

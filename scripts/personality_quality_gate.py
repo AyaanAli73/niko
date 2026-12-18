@@ -9,9 +9,9 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.responses import ResponseService
-from jarvis_lite.voice.synthesis import collect_tts_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.responses import ResponseService
+from niko.voice.synthesis import collect_tts_diagnostics
 
 
 def _run_pytest_group(root: Path, files: list[str]) -> tuple[bool, str]:

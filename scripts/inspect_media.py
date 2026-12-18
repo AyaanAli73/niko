@@ -6,14 +6,14 @@ import argparse
 import json
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser_control.discovery import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser_control.discovery import (
     discover_browser_backends,
     is_playwright_available,
 )
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def collect_media_diagnostics() -> dict[str, Any]:
@@ -66,14 +66,14 @@ def collect_media_diagnostics() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS Lite browser media & tab readiness.")
+    parser = argparse.ArgumentParser(description="Inspect Niko browser media & tab readiness.")
     parser.add_argument("--json", action="store_true", help="Output structured JSON diagnostics.")
     args = parser.parse_args(argv)
     report = collect_media_diagnostics()
     if args.json:
         print(json.dumps(report, indent=2))
         return 0
-    print("JARVIS Lite — Part 3.4 Browser Media & Tabs Diagnostics")
+    print("Niko — Part 3.4 Browser Media & Tabs Diagnostics")
     print(f"Playwright Ready: {report['playwright_ready']} ({report['playwright_reason'] or 'ok'})")
     print(f"[browser_media] enabled={report['browser_media_config']['enabled']}, global_hotkey_fallback={report['browser_media_config']['allow_global_keyboard_fallback']}")
     print(f"[browser_tabs] enabled={report['browser_tabs_config']['enabled']}, max_tabs={report['browser_tabs_config']['max_managed_tabs']}, close_confirm={report['browser_tabs_config']['require_close_confirmation']}")

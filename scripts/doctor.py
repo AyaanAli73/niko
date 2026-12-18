@@ -7,16 +7,16 @@ import json
 import sys
 from datetime import datetime
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.core.resource_budget import take_resource_snapshot
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.health import run_health_check
+from niko.core.resource_budget import take_resource_snapshot
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.doctor",
-        description="JARVIS Lite Doctor — central configuration, resource, and foundation diagnostics.",
+        description="Niko Doctor — central configuration, resource, and foundation diagnostics.",
     )
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON only.")
     parser.add_argument("--verbose", action="store_true", help="Include detailed component breakdown.")
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(snap.to_dict(), indent=2))
             else:
                 print("==============================================")
-                print("     JARVIS LITE - RESOURCE SNAPSHOT")
+                print("     Niko LITE - RESOURCE SNAPSHOT")
                 print("==============================================")
                 print(f"System Total RAM (MiB) : {snap.system_total_ram_mb}")
                 print(f"System Avail RAM (MiB) : {snap.system_available_ram_mb}")
@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if report.foundation_ready else 1
 
         print("==============================================")
-        print("         JARVIS LITE - DOCTOR")
+        print("         Niko LITE - DOCTOR")
         print(f"     {report.project} | {report.version}")
         print("==============================================")
         print(f"Overall Status     : {report.overall_status}")

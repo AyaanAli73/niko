@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.search.search_state import SearchSessionStateManager
+from niko.tools.browser_control.search.search_state import SearchSessionStateManager
 
 
 @pytest.mark.unit

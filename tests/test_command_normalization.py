@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.brain.normalizer import CommandNormalizationError, normalize_for_routing
+from niko.brain.normalizer import CommandNormalizationError, normalize_for_routing
 
 
 def test_assistant_prefixes_and_politeness_stripped_safely() -> None:

@@ -19,29 +19,29 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.health import run_health_check  # noqa: E402
-from jarvis_lite.tools.contracts import TrustedInputSource  # noqa: E402
-from jarvis_lite.voice.audio_buffer import BoundedAudioBuffer  # noqa: E402
-from jarvis_lite.voice.audio_format import negotiate_capture_format  # noqa: E402
-from jarvis_lite.voice.backend import FakeAudioBackend, RawAudioDeviceRecord  # noqa: E402
-from jarvis_lite.voice.capture import VoiceCaptureManager  # noqa: E402
-from jarvis_lite.voice.device_selection import revalidate_selected_device, select_input_device  # noqa: E402
-from jarvis_lite.voice.devices import enumerate_input_devices  # noqa: E402
-from jarvis_lite.voice.diagnostics import collect_voice_capture_diagnostics  # noqa: E402
-from jarvis_lite.voice.errors import VoiceCaptureError  # noqa: E402
-from jarvis_lite.voice.lifecycle import validate_transition  # noqa: E402
-from jarvis_lite.voice.models import (  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.health import run_health_check  # noqa: E402
+from niko.tools.contracts import TrustedInputSource  # noqa: E402
+from niko.voice.audio_buffer import BoundedAudioBuffer  # noqa: E402
+from niko.voice.audio_format import negotiate_capture_format  # noqa: E402
+from niko.voice.backend import FakeAudioBackend, RawAudioDeviceRecord  # noqa: E402
+from niko.voice.capture import VoiceCaptureManager  # noqa: E402
+from niko.voice.device_selection import revalidate_selected_device, select_input_device  # noqa: E402
+from niko.voice.devices import enumerate_input_devices  # noqa: E402
+from niko.voice.diagnostics import collect_voice_capture_diagnostics  # noqa: E402
+from niko.voice.errors import VoiceCaptureError  # noqa: E402
+from niko.voice.lifecycle import validate_transition  # noqa: E402
+from niko.voice.models import (  # noqa: E402
     TARGET_CAPTURE_FORMAT,
     AudioFormat,
     CaptureLifecycleState,
     CaptureRequest,
 )
-from jarvis_lite.voice.push_to_talk import PushToTalkController  # noqa: E402
-from jarvis_lite.voice.resampler import normalize_pcm_to_target  # noqa: E402
-from jarvis_lite.voice.signal_metrics import compute_signal_metrics  # noqa: E402
-from jarvis_lite.voice.sounddevice_backend import SoundDeviceAudioBackend  # noqa: E402
-from jarvis_lite.voice.wav_export import export_capture_wav  # noqa: E402
+from niko.voice.push_to_talk import PushToTalkController  # noqa: E402
+from niko.voice.resampler import normalize_pcm_to_target  # noqa: E402
+from niko.voice.signal_metrics import compute_signal_metrics  # noqa: E402
+from niko.voice.sounddevice_backend import SoundDeviceAudioBackend  # noqa: E402
+from niko.voice.wav_export import export_capture_wav  # noqa: E402
 
 
 @dataclass
@@ -344,7 +344,7 @@ def run_voice_capture_quality_gate(*, run_real_device: bool = False) -> dict[str
     )
 
     # 18. Tkinter panel importability & no hardcoded secrets/LLM audio leak
-    import jarvis_lite.interface.voice_capture_panel as panel_mod  # noqa: F401
+    import niko.interface.voice_capture_panel as panel_mod  # noqa: F401
 
     _record(
         "18_ui_panel_importable",
@@ -463,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2))
     else:
         print("=" * 72)
-        print("  JARVIS LITE - PHASE 06 PART 6.1 VOICE CAPTURE QUALITY GATE")
+        print("  Niko LITE - PHASE 06 PART 6.1 VOICE CAPTURE QUALITY GATE")
         print("=" * 72)
         print(
             f"Overall : {result['overall_status']} ({result['passed']}/{result['total_checks']} PASS, {result['failed']} FAIL, {result['pending']} PENDING)"

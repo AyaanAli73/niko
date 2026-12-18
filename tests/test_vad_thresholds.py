@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from dataclasses import replace
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.voice.vad import NoiseEstimate, VadError, resolve_effective_thresholds
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.voice.vad import NoiseEstimate, VadError, resolve_effective_thresholds
 
 
 class TestVadThresholds(unittest.TestCase):

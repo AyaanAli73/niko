@@ -6,12 +6,12 @@ import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.playback.models import SpeechLifecycleState
-from jarvis_lite.voice.speaker import SpeakerController
-from jarvis_lite.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.playback.models import SpeechLifecycleState
+from niko.voice.speaker import SpeakerController
+from niko.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
+from niko.voice.tts import SpeechSynthesisService
 
 
 def _fake_waveform() -> SpeechWaveform:

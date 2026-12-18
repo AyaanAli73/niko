@@ -6,15 +6,15 @@ import logging
 import threading
 from io import StringIO
 
-from jarvis_lite.tools.audio import AudioToolService
-from jarvis_lite.tools.system_control.audio_controller import AudioController
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.audio import AudioToolService
+from niko.tools.system_control.audio_controller import AudioController
+from niko.tools.system_control.models import (
     SystemControlOperation,
     SystemControlRequest,
     SystemControlStatus,
     SystemVerificationLevel,
 )
-from jarvis_lite.tools.windows_native.audio_backend import RawAudioEndpoint
+from niko.tools.windows_native.audio_backend import RawAudioEndpoint
 
 
 class _MockAudioBackend:
@@ -187,7 +187,7 @@ def test_missing_backend_missing_device_readback_failure_and_mismatch() -> None:
 def test_dry_run_cancellation_and_logging() -> None:
     bk = _MockAudioBackend(initial_scalar=0.4)
     stream = StringIO()
-    logger = logging.getLogger("jarvis_lite.test_audio")
+    logger = logging.getLogger("niko.test_audio")
     handler = logging.StreamHandler(stream)
     logger.addHandler(handler)
     logger.setLevel(logging.INFO)

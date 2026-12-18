@@ -9,11 +9,11 @@ import pytest
 
 from diagnostics.hardware import CPUInfo, DriveStorageInfo, MemoryInfo, StorageInfo
 from diagnostics.system_info import SystemInfo
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.errors import ConfigurationParseError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.lifecycle import LifecycleState
+from niko.commands.models import CommandResultStatus
+from niko.config.errors import ConfigurationParseError
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
+from niko.core.lifecycle import LifecycleState
 
 
 @pytest.mark.integration
@@ -70,10 +70,10 @@ def test_hardware_profile_and_config_integration(tmp_project_dir: Path) -> None:
         'schema_version = 1\n[performance]\nprofile = "auto"\n',
         encoding="utf-8",
     )
-    with patch("jarvis_lite.config.profiles.collect_system_info", return_value=fake_sys), patch(
-        "jarvis_lite.config.profiles.collect_cpu_info", return_value=fake_cpu
-    ), patch("jarvis_lite.config.profiles.collect_memory_info", return_value=fake_mem), patch(
-        "jarvis_lite.config.profiles.collect_storage_info", return_value=fake_storage
+    with patch("niko.config.profiles.collect_system_info", return_value=fake_sys), patch(
+        "niko.config.profiles.collect_cpu_info", return_value=fake_cpu
+    ), patch("niko.config.profiles.collect_memory_info", return_value=fake_mem), patch(
+        "niko.config.profiles.collect_storage_info", return_value=fake_storage
     ):
         mgr = ConfigurationManager(project_root=tmp_project_dir)
         snap = mgr.load()
@@ -84,7 +84,7 @@ def test_hardware_profile_and_config_integration(tmp_project_dir: Path) -> None:
 
 
 @pytest.mark.integration
-def test_config_and_profile_command_integration(jarvis_app: JarvisApplication) -> None:
+def test_config_and_profile_command_integration(jarvis_app: NikoApplication) -> None:
     """Integration B: ConfigurationManager + CommandService profile command."""
     res = jarvis_app.command_service.process_text("profile")
     assert res.status in {CommandResultStatus.SUCCESS, CommandResultStatus.WARNING}
@@ -93,11 +93,11 @@ def test_config_and_profile_command_integration(jarvis_app: JarvisApplication) -
 
 @pytest.mark.integration
 def test_hardware_metrics_and_ram_command(
-    jarvis_app: JarvisApplication, synthetic_memory_ok: MemoryInfo
+    jarvis_app: NikoApplication, synthetic_memory_ok: MemoryInfo
 ) -> None:
     """Integration C: Controlled memory snapshot -> ram command structured data."""
     with patch(
-        "jarvis_lite.commands.handlers.system.collect_memory_info",
+        "niko.commands.handlers.system.collect_memory_info",
         return_value=synthetic_memory_ok,
     ):
         res = jarvis_app.command_service.process_text("ram")
@@ -107,9 +107,9 @@ def test_hardware_metrics_and_ram_command(
 
 
 @pytest.mark.integration
-def test_diagnostics_doctor_missing_dependency(jarvis_app: JarvisApplication) -> None:
+def test_diagnostics_doctor_missing_dependency(jarvis_app: NikoApplication) -> None:
     """Integration D: Missing psutil -> doctor command reports FAILED."""
-    with patch("jarvis_lite.core.health.importlib.util.find_spec", return_value=None):
+    with patch("niko.core.health.importlib.util.find_spec", return_value=None):
         res = jarvis_app.command_service.process_text("doctor")
     assert res.status == CommandResultStatus.FAILED
     assert res.data["foundation_ready"] is False
@@ -118,7 +118,7 @@ def test_diagnostics_doctor_missing_dependency(jarvis_app: JarvisApplication) ->
 @pytest.mark.integration
 def test_logging_and_command_execution_privacy(tmp_project_dir: Path) -> None:
     """Integration E: Logging in temp dir records metadata without raw user text."""
-    app = JarvisApplication(project_root=tmp_project_dir)
+    app = NikoApplication(project_root=tmp_project_dir)
     app.initialize()
     try:
         res = app.command_service.process_text("ram SECRET_TOKEN_12345")
@@ -126,7 +126,7 @@ def test_logging_and_command_execution_privacy(tmp_project_dir: Path) -> None:
     finally:
         app.shutdown()
 
-    log_file = tmp_project_dir / "logs" / "jarvis.log"
+    log_file = tmp_project_dir / "logs" / "niko.log"
     assert log_file.is_file()
     content = log_file.read_text(encoding="utf-8")
     assert "SECRET_TOKEN_12345" not in content
@@ -156,7 +156,7 @@ def test_application_lifecycle_transitions(tmp_project_dir: Path) -> None:
         project_root=tmp_project_dir,
         profile_resolver=lambda p, _r: ("balanced", "balanced" if p == "auto" else p, [], []),
     )
-    app = JarvisApplication(project_root=tmp_project_dir, config_manager=mgr)
+    app = NikoApplication(project_root=tmp_project_dir, config_manager=mgr)
     assert app.state == LifecycleState.CREATED
     app.initialize()
     assert app.state == LifecycleState.READY

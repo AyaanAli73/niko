@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.window_management.confirmation import ConfirmationManager
-from jarvis_lite.tools.window_management.errors import WindowConfirmationError
-from jarvis_lite.tools.window_management.models import (
+from niko.tools.window_management.confirmation import ConfirmationManager
+from niko.tools.window_management.errors import WindowConfirmationError
+from niko.tools.window_management.models import (
     TargetIdentitySnapshot,
     WindowOperation,
 )

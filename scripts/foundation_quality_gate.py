@@ -17,14 +17,14 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.logging_setup import redact_sensitive_fields, sanitize_log_message
+from niko.commands.models import CommandResultStatus
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
+from niko.core.logging_setup import redact_sensitive_fields, sanitize_log_message
 from scripts.benchmark_foundation import collect_storage_audit, run_benchmark
 from scripts.verify_environment import run_environment_verification
 
@@ -139,7 +139,7 @@ def run_quality_gate(
     blocking: list[str] = []
     warnings: list[str] = []
     manual_checks = [
-        "Optional manual offline test: disconnect internet and run `python -m jarvis_lite --command status`."
+        "Optional manual offline test: disconnect internet and run `python -m niko --command status`."
     ]
     test_summary: dict[str, Any] = {
         "collected": None,
@@ -240,9 +240,9 @@ def run_quality_gate(
 
     # Gate 05: Automated Test Suite
     t0 = time.perf_counter()
-    if mode == "full" and os.environ.get("JARVIS_QUALITY_GATE_ACTIVE") != "1":
+    if mode == "full" and os.environ.get("Niko_QUALITY_GATE_ACTIVE") != "1":
         env_vars = os.environ.copy()
-        env_vars["JARVIS_QUALITY_GATE_ACTIVE"] = "1"
+        env_vars["Niko_QUALITY_GATE_ACTIVE"] = "1"
         try:
             pt = subprocess.run(
                 [sys.executable, "-m", "pytest", "-v", "--tb=short"],
@@ -292,7 +292,7 @@ def run_quality_gate(
 
     # Gate 06: Command Processing
     t0 = time.perf_counter()
-    app = JarvisApplication(project_root=root)
+    app = NikoApplication(project_root=root)
     try:
         app.initialize()
         r_ok = app.command_service.process_text("ram")
@@ -364,7 +364,7 @@ def run_quality_gate(
 
     # Gate 09: Offline Readiness
     t0 = time.perf_counter()
-    app_off = JarvisApplication(project_root=root)
+    app_off = NikoApplication(project_root=root)
     try:
         app_off.initialize()
         with patch.object(socket, "create_connection", side_effect=OSError("Blocked")):
@@ -470,7 +470,7 @@ def run_quality_gate(
 
     report = QualityReport(
         schema_version=1,
-        project="JARVIS Lite",
+        project="Niko",
         phase="01",
         part="1.5",
         timestamp=datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -493,7 +493,7 @@ def run_quality_gate(
 def format_quality_report_text(report: QualityReport) -> str:
     lines = [
         "==============================================",
-        "     JARVIS LITE - FOUNDATION QUALITY GATE",
+        "     Niko LITE - FOUNDATION QUALITY GATE",
         "           PHASE 01 | PART 1.5",
         "==============================================",
     ]

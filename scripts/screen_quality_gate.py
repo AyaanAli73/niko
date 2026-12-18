@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.diagnostics import collect_vision_diagnostics
-from jarvis_lite.vision.evaluation import evaluate_screen_understanding
+from niko.config.manager import ConfigurationManager
+from niko.vision.diagnostics import collect_vision_diagnostics
+from niko.vision.evaluation import evaluate_screen_understanding
 from scripts.benchmark_screen_understanding import run_benchmark
 from scripts.screen_action_smoke_test import run_synthetic_action_smoke
 from scripts.screen_verification_smoke_test import run_synthetic_verification_smoke
@@ -62,7 +62,7 @@ def evaluate_phase_08_gate(*, quick: bool = False) -> tuple[int, dict[str, Any]]
 
     report = {
         "schema_version": 1,
-        "project": "JARVIS Lite",
+        "project": "Niko",
         "phase": "Phase 08",
         "overall_status": overall,
         "phase_08_complete": overall == "READY",

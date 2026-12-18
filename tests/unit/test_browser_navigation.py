@@ -8,18 +8,18 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control import discovery
-from jarvis_lite.tools.browser_control.backend import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control import discovery
+from niko.tools.browser_control.backend import (
     BackendLaunchOutput,
     BackendNavigationOutput,
 )
-from jarvis_lite.tools.browser_control.errors import (
+from niko.tools.browser_control.errors import (
     BrowserBlockedTargetError,
     BrowserNavigationError,
 )
-from jarvis_lite.tools.browser_control.models import (
+from niko.tools.browser_control.models import (
     BrowserBackendInfo,
     BrowserBackendType,
     BrowserNavigationStatus,
@@ -79,7 +79,7 @@ def _fake_backend_factory(nav_side_effect=None, http_status: int = 200, final_ur
 def test_navigate_autolaunches_verifies_url_and_title(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     binfo = BrowserBackendInfo("google_chrome", "Google Chrome", "chrome", "C:/Chrome/chrome.exe", True, True, "mock")
     monkeypatch.setattr(discovery, "is_playwright_available", lambda: (True, None))
-    monkeypatch.setattr("jarvis_lite.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
+    monkeypatch.setattr("niko.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
     backend = _fake_backend_factory()
 
     svc = BrowserToolService(
@@ -99,7 +99,7 @@ def test_navigate_autolaunches_verifies_url_and_title(monkeypatch: pytest.Monkey
 @pytest.mark.unit
 def test_navigate_http_error_reported_accurately(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     binfo = BrowserBackendInfo("google_chrome", "Google Chrome", "chrome", "C:/Chrome/chrome.exe", True, True, "mock")
-    monkeypatch.setattr("jarvis_lite.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
+    monkeypatch.setattr("niko.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
     backend = _fake_backend_factory(http_status=404, final_url="https://example.com/missing")
 
     svc = BrowserToolService(
@@ -117,7 +117,7 @@ def test_navigate_http_error_reported_accurately(monkeypatch: pytest.MonkeyPatch
 @pytest.mark.unit
 def test_navigate_timeout_and_redirect_block_and_cancel(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     binfo = BrowserBackendInfo("google_chrome", "Google Chrome", "chrome", "C:/Chrome/chrome.exe", True, True, "mock")
-    monkeypatch.setattr("jarvis_lite.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
+    monkeypatch.setattr("niko.tools.browser.select_managed_backend", lambda **kw: (binfo, None, None))
 
     # Pre-cancelled token
     svc = BrowserToolService(

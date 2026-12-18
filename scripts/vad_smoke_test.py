@@ -14,11 +14,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.tools.contracts import TrustedInputSource  # noqa: E402
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat  # noqa: E402
-from jarvis_lite.voice.resampler import normalize_pcm_to_target  # noqa: E402
-from jarvis_lite.voice.vad import StopReason, VadError, VoiceActivityService  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.tools.contracts import TrustedInputSource  # noqa: E402
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat  # noqa: E402
+from niko.voice.resampler import normalize_pcm_to_target  # noqa: E402
+from niko.voice.vad import StopReason, VadError, VoiceActivityService  # noqa: E402
 from tests.fixtures.audio.fixture_builder import build_vad_scenario  # noqa: E402
 
 
@@ -65,7 +65,7 @@ def run_vad_smoke(
     vad_svc = VoiceActivityService(base_cfg)
 
     if real_device:
-        from jarvis_lite.voice.capture import VoiceCaptureManager
+        from niko.voice.capture import VoiceCaptureManager
 
         eff_cfg = replace(
             base_cfg,
@@ -100,7 +100,7 @@ def run_vad_smoke(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run JARVIS Lite Part 6.2 VAD smoke test.")
+    parser = argparse.ArgumentParser(description="Run Niko Part 6.2 VAD smoke test.")
     parser.add_argument("--synthetic", action="store_true", help="Run default deterministic synthetic scenario.")
     parser.add_argument("--fixture", default=None, help="Named scenario or reviewed WAV under tests/fixtures/audio/ or data/voice/recordings/.")
     parser.add_argument("--real-device", action="store_true", help="Explicitly capture bounded audio from host microphone.")
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2))
     else:
         print("=" * 68)
-        print(f"  JARVIS LITE - VAD SMOKE TEST ({str(result.get('mode', '')).upper()})")
+        print(f"  Niko LITE - VAD SMOKE TEST ({str(result.get('mode', '')).upper()})")
         print("=" * 68)
         if result.get("utterance"):
             u = result["utterance"]

@@ -6,12 +6,12 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.tools.contracts import TrustedInputSource
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.push_to_talk import PushToTalkController
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.tools.contracts import TrustedInputSource
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.push_to_talk import PushToTalkController
 from tests.fixtures.audio.fixture_builder import generate_sine_pcm
 
 

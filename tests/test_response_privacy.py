@@ -5,14 +5,14 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.responses import ResponseContext, ResponseService
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.core.application import NikoApplication
+from niko.responses import ResponseContext, ResponseService
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
 
 
 class TestResponsePrivacy(unittest.TestCase):
     def test_credentials_paths_and_ssml_sanitized_in_speech(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             svc = ResponseService(config=snap.config, project_root=Path("."))

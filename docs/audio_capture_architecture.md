@@ -1,7 +1,7 @@
 # Audio Capture Architecture (Phase 06, Part 6.1)
 
 ## Design Overview
-All offline microphone capture functionality resides in `jarvis_lite/voice/` and operates strictly on demand under explicit user trigger (push-to-talk or explicit test/record commands).
+All offline microphone capture functionality resides in `niko/voice/` and operates strictly on demand under explicit user trigger (push-to-talk or explicit test/record commands).
 
 ## Module Breakdown
 - `errors.py`: Canonical typed exception (`VoiceCaptureError`) and 23 standardized `VOICE_*` / `CAPTURE_*` / `WAV_*` error codes.
@@ -12,7 +12,7 @@ All offline microphone capture functionality resides in `jarvis_lite/voice/` and
 - `audio_buffer.py`: Thread-safe `BoundedAudioBuffer` with fixed byte capacity, frame-aligned overflow counting, post-seal write lock, and explicit zero-fill `discard()`.
 - `resampler.py`: Pure Python stdlib (`array('h')`, `math`) stereo-to-mono downmix and 256-phase windowed-sinc anti-aliased downsampler normalizing native audio into `16000 Hz / 1 ch / int16` without NumPy or removed Python 3.14 `audioop`.
 - `signal_metrics.py`: Finite PCM RMS, Peak, dBFS (floored at `-96.0 dBFS`, zero `NaN`/`Inf`), silence classification, and clipping counts.
-- `capture.py`, `capture_session.py`, `lifecycle.py`, `push_to_talk.py`: Single-session lock, validated state machine (`DISABLED -> IDLE -> STARTING -> RECORDING -> STOPPING -> FINALIZING -> READY/CANCELLED/FAILED -> DISCARDED -> CLOSED`), monotonic max-duration timer, cooperative `cancel_token` support, `PushToTalkController` key-repeat debounce & focus-loss stop, and clean `JarvisApplication.shutdown()` teardown.
+- `capture.py`, `capture_session.py`, `lifecycle.py`, `push_to_talk.py`: Single-session lock, validated state machine (`DISABLED -> IDLE -> STARTING -> RECORDING -> STOPPING -> FINALIZING -> READY/CANCELLED/FAILED -> DISCARDED -> CLOSED`), monotonic max-duration timer, cooperative `cancel_token` support, `PushToTalkController` key-repeat debounce & focus-loss stop, and clean `NikoApplication.shutdown()` teardown.
 - `wav_export.py`: Exclusive no-overwrite (`O_CREAT | O_EXCL`) WAV writer confined to `data/voice/recordings/`, gated by `allow_explicit_wav_export` + `explicit_request=True`.
 - `interface/voice_capture_panel.py`: Optional lightweight Tkinter Hold-to-Talk panel with Space/mouse hold, `<FocusOut>` safety stop, and 120 ms level-meter polling.
 

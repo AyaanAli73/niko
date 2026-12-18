@@ -1,4 +1,4 @@
-"""Read-only inspection CLI for Windows Known Folders and JARVIS approved file roots."""
+"""Read-only inspection CLI for Windows Known Folders and Niko approved file roots."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.tools.file_control.root_registry import ApprovedRootRegistry  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.tools.file_control.root_registry import ApprovedRootRegistry  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

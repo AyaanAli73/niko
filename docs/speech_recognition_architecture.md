@@ -4,7 +4,7 @@
 
 Part 6.3 adds offline speech-to-text on top of Part 6.1 (canonical `16 kHz / mono / int16` PCM capture) and Part 6.2 (adaptive VAD segmentation) without spawning persistent audio/AI daemons or executing recognized speech automatically.
 
-## Module Layout (`jarvis_lite/voice/recognition/` & `jarvis_lite/voice/stt.py`)
+## Module Layout (`niko/voice/recognition/` & `niko/voice/stt.py`)
 
 - `models.py` / `errors.py`: Typed contracts (`RecognitionRequest`, `TranscriptResult`, `TranscriptSegment`, `RecognitionMetrics`, `TranscriptStatus`, `SttLifecycleState`, `SttLocalReceipt`) and `21` typed `STT_*` error codes. `.to_safe_dict(include_transcript_text=False)` redacts spoken text by default.
 - `manifest.py` / `asset_manager.py`: Loads `models/stt/manifest.example.json`, blocks English-only `.en.` models (`STT_MODEL_FORMAT_INVALID`), enforces approved HTTPS origins on explicit downloads, performs streaming SHA-256 + GGML magic verification, and persists DLL/executable digests in `models/stt/manifest.local.json`.

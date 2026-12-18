@@ -1,10 +1,10 @@
-# JARVIS Lite — Local Model & Runtime Setup Guide (Phase 05, Part 5.2)
+# Niko — Local Model & Runtime Setup Guide (Phase 05, Part 5.2)
 
-This guide explains how JARVIS Lite provisions and verifies the offline **Qwen2.5-0.5B-Instruct (Q4_K_M GGUF)** model and the standalone **llama.cpp** Windows CPU runtime (`b13171`).
+This guide explains how Niko provisions and verifies the offline **Qwen2.5-0.5B-Instruct (Q4_K_M GGUF)** model and the standalone **llama.cpp** Windows CPU runtime (`b13171`).
 
 ## 1. Design Principles
 - **Offline-first & CPU-first**: Runs via prebuilt `win-cpu-x64` native binaries (`gpu_layers = 0`), requiring no dedicated GPU, CUDA, PyTorch, or paid APIs.
-- **Explicit Consent Before Large Downloads**: Neither startup (`jarvis`), nor `doctor`, nor tests download ~493 MiB automatically. Downloads occur only when running `prepare_local_model --download`.
+- **Explicit Consent Before Large Downloads**: Neither startup (`niko`), nor `doctor`, nor tests download ~493 MiB automatically. Downloads occur only when running `prepare_local_model --download`.
 - **Cryptographic Provenance**: All downloaded or offline-imported assets are checked against exact byte lengths and SHA-256 digests pinned in [`models/manifest.example.json`](file:///d:/ai%20bot/models/manifest.example.json).
 
 ## 2. Inspect Storage & Readiness (No Download / No Load)
@@ -39,7 +39,7 @@ If you already copied verified files onto an offline Windows machine:
 
 ## 5. Verification & Lifecycle Commands
 - Verify hashes: `.\.venv\Scripts\python.exe -m scripts.prepare_local_model --verify --json`
-- CLI status (never loads weights): `.\.venv\Scripts\python.exe -m jarvis_lite --command "model status" --json`
+- CLI status (never loads weights): `.\.venv\Scripts\python.exe -m niko --command "model status" --json`
 - Explicit load / preview / unload (when `[ai].enabled = true`):
   - `model load`
   - `model test`

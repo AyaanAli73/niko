@@ -1,18 +1,18 @@
-"""End-to-end JarvisApplication command parsing, multilingual routing, confirmation, and doctor tests."""
+"""End-to-end NikoApplication command parsing, multilingual routing, confirmation, and doctor tests."""
 
 from __future__ import annotations
 
 from dataclasses import replace
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.text import TextToolService
-from jarvis_lite.tools.text_control.models import GuiTextOutcome, GuiTypingResult
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.text import TextToolService
+from niko.tools.text_control.models import GuiTextOutcome, GuiTypingResult
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 
 def test_multilingual_text_file_commands_end_to_end(tmp_path) -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         sb = build_text_sandbox(tmp_path)
@@ -74,7 +74,7 @@ def test_multilingual_text_file_commands_end_to_end(tmp_path) -> None:
 
 
 def test_unicode_typing_commands_negation_compound_and_doctor(monkeypatch) -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         captured_calls: list[dict] = []

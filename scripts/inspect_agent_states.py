@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from jarvis_lite.agent.state import ALLOWED_TRANSITIONS, AgentState
+from niko.agent.state import ALLOWED_TRANSITIONS, AgentState
 
 
 def main(argv: list[str] | None = None) -> int:

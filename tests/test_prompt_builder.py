@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.local_model.models import GenerationMode
-from jarvis_lite.brain.local_model.prompt_builder import (
+from niko.brain.local_model.models import GenerationMode
+from niko.brain.local_model.prompt_builder import (
     SYSTEM_PROMPT_INTENT_PREVIEW,
     SYSTEM_PROMPT_PREVIEW,
     SYSTEM_PROMPT_SMOKE,

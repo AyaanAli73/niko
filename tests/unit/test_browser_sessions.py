@@ -6,14 +6,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.tools.browser_control.backend import BackendLaunchOutput
-from jarvis_lite.tools.browser_control.models import (
+from niko.tools.browser_control.backend import BackendLaunchOutput
+from niko.tools.browser_control.models import (
     BrowserBackendType,
     BrowserProfileMode,
     BrowserProfileSpec,
     BrowserSessionStatus,
 )
-from jarvis_lite.tools.browser_control.session_manager import BrowserSessionManager
+from niko.tools.browser_control.session_manager import BrowserSessionManager
 
 
 @pytest.mark.unit

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.document_control.errors import DocumentControlError
-from jarvis_lite.tools.document_control.pdf.page_ranges import resolve_requested_pages
+from niko.tools.document_control.errors import DocumentControlError
+from niko.tools.document_control.pdf.page_ranges import resolve_requested_pages
 
 
 def test_one_based_page_and_inclusive_range_resolution() -> None:

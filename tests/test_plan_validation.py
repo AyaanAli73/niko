@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from jarvis_lite.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep
-from jarvis_lite.agent.plan_validator import PlanValidator
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep
+from niko.agent.plan_validator import PlanValidator
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def _validator() -> PlanValidator:

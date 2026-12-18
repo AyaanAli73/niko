@@ -7,14 +7,14 @@ import json
 import sys
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import TrustedInputSource, parse_tool_request_json
-from jarvis_lite.tools.errors import ToolError
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.schemas import redact_sensitive_arguments
+from niko.config.manager import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import TrustedInputSource, parse_tool_request_json
+from niko.tools.errors import ToolError
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
+from niko.tools.schemas import redact_sensitive_arguments
 
 
 def _build_parser() -> argparse.ArgumentParser:

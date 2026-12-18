@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.schema import VoiceTtsCacheConfig
-from jarvis_lite.voice.cache.cache_policy import (
+from niko.config.schema import VoiceTtsCacheConfig
+from niko.voice.cache.cache_policy import (
     compute_speech_cache_key,
     evaluate_cache_eligibility,
 )
-from jarvis_lite.voice.cache.speech_cache import SpeechCacheManager
-from jarvis_lite.voice.synthesis import SpeechWaveform
+from niko.voice.cache.speech_cache import SpeechCacheManager
+from niko.voice.synthesis import SpeechWaveform
 
 
 def _waveform(samples: int = 240) -> SpeechWaveform:

@@ -9,10 +9,10 @@ import sys
 import time
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.vision import ObservationStatus, ScreenObserverService
-from jarvis_lite.vision.windows.tree_walker import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.vision import ObservationStatus, ScreenObserverService
+from niko.vision.windows.tree_walker import (
     TraversalBudgets,
     UIAElementAdapter,
     traverse_uia_tree,
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
             for _ in range(15):
                 time.sleep(0.2)
                 cand = svc.inspect_active_window(session_id="fixture_smoke")
-                if cand.status in {ObservationStatus.OBSERVED, ObservationStatus.PARTIALLY_OBSERVED} and "JARVIS UIA Test Fixture" in cand.safe_window_title:
+                if cand.status in {ObservationStatus.OBSERVED, ObservationStatus.PARTIALLY_OBSERVED} and "Niko UIA Test Fixture" in cand.safe_window_title:
                     obs = cand
                     break
             if obs is None:
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(results, indent=2))
     else:
-        print("JARVIS Lite — UIA Smoke Test (Part 8.1)")
+        print("Niko — UIA Smoke Test (Part 8.1)")
         for k, v in results.items():
             print(f"  {k}: {v}")
     return 0

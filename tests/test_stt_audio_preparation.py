@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.config.schema import VoiceSttConfig
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
-from jarvis_lite.voice.recognition.audio_preparation import validate_and_prepare_audio
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.models import RecognitionRequest
+from niko.config.schema import VoiceSttConfig
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
+from niko.voice.recognition.audio_preparation import validate_and_prepare_audio
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.models import RecognitionRequest
 
 
 class TestSttAudioPreparation(unittest.TestCase):

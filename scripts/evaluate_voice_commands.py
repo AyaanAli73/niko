@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from typing import Any, Sequence
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.core.application import NikoApplication
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -26,7 +26,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(".").resolve()
-    app = JarvisApplication(project_root=root)
+    app = NikoApplication(project_root=root)
     snap = app.initialize()
     try:
         bridge = VoiceCommandBridge(command_service=app.command_service, config=snap.config)
@@ -129,12 +129,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             "clar_failures": clar_failures[:20],
         }
         if args.audio_manifest:
-            from jarvis_lite.core.resource_budget import ResourceBudgetManager
-            from jarvis_lite.voice.evaluation import (
+            from niko.core.resource_budget import ResourceBudgetManager
+            from niko.voice.evaluation import (
                 evaluate_provider_on_samples,
                 load_recorded_audio_eval_manifest,
             )
-            from jarvis_lite.voice.stt import ProviderSelectionController
+            from niko.voice.stt import ProviderSelectionController
 
             samples = load_recorded_audio_eval_manifest(root / args.audio_manifest)
             budget = ResourceBudgetManager(snap.config.performance, target_dir=root)

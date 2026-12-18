@@ -6,11 +6,11 @@ import argparse
 import json
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.models import BrowserNavigationStatus
-from jarvis_lite.tools.browser_control.tabs.models import TabOperationStatus
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.models import BrowserNavigationStatus
+from niko.tools.browser_control.tabs.models import TabOperationStatus
 from tests.fixtures.browser.media_fixture_server import MediaAndTabsFixtureServer
 
 
@@ -82,7 +82,7 @@ def run_tabs_smoke(*, headless: bool = True) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run JARVIS Lite offline real-browser tabs & history smoke test.")
+    parser = argparse.ArgumentParser(description="Run Niko offline real-browser tabs & history smoke test.")
     parser.add_argument("--headed", action="store_true", help="Run visible browser window instead of headless.")
     parser.add_argument("--json", action="store_true", help="Emit structured JSON summary.")
     args = parser.parse_args(argv)

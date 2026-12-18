@@ -1,9 +1,9 @@
-# JARVIS Lite — Offline PDF Extraction Architecture (Phase 04, Part 4.4)
+# Niko — Offline PDF Extraction Architecture (Phase 04, Part 4.4)
 
 ## 1. Optional Pure-Python Dependency Strategy
 - **Package**: `pypdf==7.3.1` declared optionally in `requirements/documents.txt` (`Requires-Python >= 3.10`, Python 3.14 compatible pure-Python wheel, zero transitive runtime dependencies).
 - **Default Policy**: Not installed unless explicitly authorized. When absent (`inspect_pdf_dependency()["available"] == False`) or when `[documents.pdf].extraction_enabled = false`, PDF parsing operations fail gracefully with `PDF_DEPENDENCY_UNAVAILABLE` or `PDF_EXTRACTION_DISABLED` while document opening and basic metadata remain operational.
-- **Startup Budget**: `pypdf` is never imported during `JarvisApplication` startup, `ToolRegistry` loading, or `doctor` checks.
+- **Startup Budget**: `pypdf` is never imported during `NikoApplication` startup, `ToolRegistry` loading, or `doctor` checks.
 
 ## 2. Parent-Validated Snapshot + Isolated Worker Subprocess
 1. **Parent Validation (`pdf/reader.py`)**: Verifies approved root + `allow_pdf_extract` (or `allow_content_read`), checks non-reparse/non-cloud status, verifies `size <= max_input_bytes` (default 10 MiB), confirms `%PDF-1.` magic bytes, hashes SHA-256 into `ImmutablePdfSnapshot`, and closes the file descriptor before starting a worker.

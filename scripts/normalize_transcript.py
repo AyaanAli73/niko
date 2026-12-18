@@ -6,8 +6,8 @@ import argparse
 import json
 from typing import Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.transcript_normalizer import VoiceTranscriptNormalizer
+from niko.config.manager import ConfigurationManager
+from niko.voice.transcript_normalizer import VoiceTranscriptNormalizer
 
 
 def main(argv: Sequence[str] | None = None) -> int:

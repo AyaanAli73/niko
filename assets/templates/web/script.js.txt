@@ -1,4 +1,4 @@
-// Reviewed minimal starter script for JARVIS Lite web workspace.
+// Reviewed minimal starter script for Niko web workspace.
 document.addEventListener("DOMContentLoaded", () => {
     console.info("Static web starter loaded.");
 });

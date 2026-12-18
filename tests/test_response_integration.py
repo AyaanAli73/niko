@@ -6,13 +6,13 @@ import threading
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.responses import ResponseContext, ResponseService
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
-from jarvis_lite.voice.synthesis.kokoro_provider import BaseTtsProvider
-from jarvis_lite.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.responses import ResponseContext, ResponseService
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.voice.synthesis.kokoro_provider import BaseTtsProvider
+from niko.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
+from niko.voice.tts import SpeechSynthesisService
 
 
 class _FailingTtsProvider(BaseTtsProvider):
@@ -36,7 +36,7 @@ class _FailingTtsProvider(BaseTtsProvider):
 
 class TestResponseIntegration(unittest.TestCase):
     def test_cancelled_or_stale_generation_cannot_play_and_tts_failure_preserves_text(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "provider": "kokoro_onnx"}}})
         try:
             r_svc = ResponseService(config=snap.config, project_root=Path("."))

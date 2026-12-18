@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.models import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.models import (
     BrowserNavigationStatus,
     BrowserSessionStatus,
 )
@@ -20,8 +20,8 @@ from tests.fixtures.browser.navigation_fixture import BrowserTestFixtureServer
 @pytest.mark.windows_automation
 @pytest.mark.browser_automation
 def test_real_isolated_browser_offline_fixture_smoke() -> None:
-    if os.environ.get("JARVIS_RUN_BROWSER_SMOKE") != "1":
-        pytest.skip("Set JARVIS_RUN_BROWSER_SMOKE=1 to run real Chrome/Edge Playwright smoke tests.")
+    if os.environ.get("Niko_RUN_BROWSER_SMOKE") != "1":
+        pytest.skip("Set Niko_RUN_BROWSER_SMOKE=1 to run real Chrome/Edge Playwright smoke tests.")
 
     root = resolve_project_root()
     mgr = ConfigurationManager(project_root=root)
@@ -46,7 +46,7 @@ def test_real_isolated_browser_offline_fixture_smoke() -> None:
 
             r_home = svc.navigate(f"{srv.base_url}/index.html")
             assert r_home.status == BrowserNavigationStatus.SUCCESS
-            assert "JARVIS Offline Test Home" in (r_home.page_title or "")
+            assert "Niko Offline Test Home" in (r_home.page_title or "")
 
             r_redir = svc.navigate(f"{srv.base_url}/redirect")
             assert r_redir.status == BrowserNavigationStatus.SUCCESS

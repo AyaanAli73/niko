@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.models import RoutingDecisionStatus
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.models import RoutingDecisionStatus
+from niko.brain.router import BrainRouter
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def _router() -> BrainRouter:

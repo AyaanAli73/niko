@@ -1,9 +1,9 @@
-# JARVIS Lite — File Tool Architecture (Phase 04, Part 4.1)
+# Niko — File Tool Architecture (Phase 04, Part 4.1)
 
 ## Package Layout
 
-- `jarvis_lite/tools/files.py` — Service facade (`FileToolService`) and blueprint convenience entry points (`find`, `list_roots`, `list_directory`, `find_latest`, `get_metadata`).
-- `jarvis_lite/tools/file_control/`
+- `niko/tools/files.py` — Service facade (`FileToolService`) and blueprint convenience entry points (`find`, `list_roots`, `list_directory`, `find_latest`, `get_metadata`).
+- `niko/tools/file_control/`
   - `errors.py` — Stable Phase 04 Part 4.1 error code catalog (`FILES_ERROR_CODES`) and `FileControlError`.
   - `models.py` — Immutable dataclasses and enums (`ApprovedRoot`, `FileSearchRequest`, `FileSearchMatch`, `FileSearchSummary`, `FileSearchSnapshot`, `TerminationReason`, `MatchMode`, `SortOrder`).
   - `known_folders.py` — Win32 `SHGetKnownFolderPath` + `CoTaskMemFree` resolver with explicit `UNVERIFIED_FALLBACK` isolation.
@@ -18,7 +18,7 @@
 
 ## Integration Points
 
-- **Config (`[files]`, `[files.roots.*]`)**: Validated in `jarvis_lite/config/validator.py`, materialized into frozen `FilesConfig` / `FilesRootConfig` dataclasses.
-- **Tools (`jarvis_lite/tools/catalog.py`)**: 7 canonical `files.*` tools under `ToolCategory.FILES` with granular permissions (`files.roots_inspect`, `files.search`, `files.directory_list`, `files.metadata_inspect`, `files.context_manage`).
-- **Commands (`jarvis_lite/commands/parser.py`, `handlers/file_commands.py`)**: Scoped file parser runs prior to web search parser while preserving explicit Google/YouTube queries via web-provider disambiguation.
-- **Health (`jarvis_lite/core/health.py`)**: Reports `file_search` component readiness separately from future Parts 4.2–4.5 (`file_workflows`).
+- **Config (`[files]`, `[files.roots.*]`)**: Validated in `niko/config/validator.py`, materialized into frozen `FilesConfig` / `FilesRootConfig` dataclasses.
+- **Tools (`niko/tools/catalog.py`)**: 7 canonical `files.*` tools under `ToolCategory.FILES` with granular permissions (`files.roots_inspect`, `files.search`, `files.directory_list`, `files.metadata_inspect`, `files.context_manage`).
+- **Commands (`niko/commands/parser.py`, `handlers/file_commands.py`)**: Scoped file parser runs prior to web search parser while preserving explicit Google/YouTube queries via web-provider disambiguation.
+- **Health (`niko/core/health.py`)**: Reports `file_search` component readiness separately from future Parts 4.2–4.5 (`file_workflows`).

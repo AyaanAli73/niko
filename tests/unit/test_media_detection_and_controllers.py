@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.discovery import BrowserBackendInfo
-from jarvis_lite.tools.browser_control.media.models import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.discovery import BrowserBackendInfo
+from niko.tools.browser_control.media.models import (
     MediaOperationStatus,
     MediaPlayerKind,
     MediaVerificationLevel,
@@ -51,7 +51,7 @@ def _make_service(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     mgr = ConfigurationManager(project_root=Path(__file__).resolve().parents[2])
     mgr.load()
     monkeypatch.setattr(
-        "jarvis_lite.tools.browser.select_managed_backend",
+        "niko.tools.browser.select_managed_backend",
         lambda **_kw: (
             BrowserBackendInfo(
                 browser_id="chrome",

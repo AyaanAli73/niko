@@ -5,13 +5,13 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.normalizer import SpeechNormalizer
+from niko.core.application import NikoApplication
+from niko.voice.normalizer import SpeechNormalizer
 
 
 class TestRomanHindi(unittest.TestCase):
     def test_variants_contextual_main_and_personal_name_protection(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

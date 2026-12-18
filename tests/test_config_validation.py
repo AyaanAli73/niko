@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.validator import validate_config_dict
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.validator import validate_config_dict
 
 
 class TestConfigValidation(unittest.TestCase):

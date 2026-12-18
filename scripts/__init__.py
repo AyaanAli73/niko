@@ -1,1 +1,1 @@
-"""CLI scripts for JARVIS Lite."""
+"""CLI scripts for Niko."""

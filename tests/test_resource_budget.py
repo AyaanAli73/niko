@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.config.schema import PerformanceConfig
-from jarvis_lite.core.resource_budget import ResourceBudgetManager, ResourceSnapshot
+from niko.config.schema import PerformanceConfig
+from niko.core.resource_budget import ResourceBudgetManager, ResourceSnapshot
 
 
 def _perf(soft: int = 768, hard: int = 1280, reserve: int = 768, threads: int = 2) -> PerformanceConfig:

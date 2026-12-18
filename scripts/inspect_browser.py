@@ -6,16 +6,16 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.discovery import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.discovery import (
     discover_browser_backends,
     is_playwright_available,
 )
-from jarvis_lite.tools.browser_control.website_catalog import list_website_aliases
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.browser_control.website_catalog import list_website_aliases
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def collect_browser_inspection() -> dict:
@@ -53,7 +53,7 @@ def collect_browser_inspection() -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.inspect_browser",
-        description="Inspect JARVIS Lite browser backends, Playwright readiness, and isolated profile policy.",
+        description="Inspect Niko browser backends, Playwright readiness, and isolated profile policy.",
     )
     parser.add_argument("--json", action="store_true", help="Print JSON output only.")
     args = parser.parse_args(argv)
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     print("==============================================")
-    print("   JARVIS LITE - BROWSER INSPECTION (PART 3.1)")
+    print("   Niko LITE - BROWSER INSPECTION (PART 3.1)")
     print("==============================================")
     print(f"Browser Enabled      : {data['browser_config_enabled']}")
     print(f"Playwright Ready     : {data['playwright_ready']}")

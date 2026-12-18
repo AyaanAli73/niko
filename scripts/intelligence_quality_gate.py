@@ -17,43 +17,43 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.evaluation.corpus_loader import (  # noqa: E402
+from niko.brain.evaluation.corpus_loader import (  # noqa: E402
     load_dialogue_corpus,
     load_invalid_proposals_corpus,
     load_split_corpus,
 )
-from jarvis_lite.brain.evaluation.corpus_validator import validate_single_turn_corpus  # noqa: E402
-from jarvis_lite.brain.evaluation.dataset_split import verify_split_isolation  # noqa: E402
-from jarvis_lite.brain.evaluation.dialogue_evaluator import (  # noqa: E402
+from niko.brain.evaluation.corpus_validator import validate_single_turn_corpus  # noqa: E402
+from niko.brain.evaluation.dataset_split import verify_split_isolation  # noqa: E402
+from niko.brain.evaluation.dialogue_evaluator import (  # noqa: E402
     detect_part_5_4_context_engine,
     evaluate_dialogue_corpus,
 )
-from jarvis_lite.brain.evaluation.evaluation_runner import (  # noqa: E402
+from niko.brain.evaluation.evaluation_runner import (  # noqa: E402
     compute_source_fingerprint,
     run_evaluation_suite,
 )
-from jarvis_lite.brain.evaluation.latency_benchmark import benchmark_deterministic_router  # noqa: E402
-from jarvis_lite.brain.evaluation.models import (  # noqa: E402
+from niko.brain.evaluation.latency_benchmark import benchmark_deterministic_router  # noqa: E402
+from niko.brain.evaluation.models import (  # noqa: E402
     EvaluationScope,
     GateCheckResult,
     GateCheckStatus,
     ReadinessStatus,
 )
-from jarvis_lite.brain.evaluation.proposal_evaluator import evaluate_invalid_proposals  # noqa: E402
-from jarvis_lite.brain.evaluation.report_builder import write_evaluation_artifacts  # noqa: E402
-from jarvis_lite.brain.local_model.inference_service import LocalModelService  # noqa: E402
-from jarvis_lite.brain.models import RoutingDecisionStatus, RoutingRequest  # noqa: E402
-from jarvis_lite.brain.planning.catalog_selector import CandidateSelector  # noqa: E402
-from jarvis_lite.brain.planning.proposal_validator import ProposalValidator  # noqa: E402
-from jarvis_lite.brain.planning.structured_generation import probe_structured_generation  # noqa: E402
-from jarvis_lite.brain.planning.tool_catalog import ToolCatalogBuilder  # noqa: E402
-from jarvis_lite.brain.router import BrainRouter  # noqa: E402
-from jarvis_lite.commands.handlers import register_builtin_commands  # noqa: E402
-from jarvis_lite.commands.registry import CommandRegistry  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.brain.evaluation.proposal_evaluator import evaluate_invalid_proposals  # noqa: E402
+from niko.brain.evaluation.report_builder import write_evaluation_artifacts  # noqa: E402
+from niko.brain.local_model.inference_service import LocalModelService  # noqa: E402
+from niko.brain.models import RoutingDecisionStatus, RoutingRequest  # noqa: E402
+from niko.brain.planning.catalog_selector import CandidateSelector  # noqa: E402
+from niko.brain.planning.proposal_validator import ProposalValidator  # noqa: E402
+from niko.brain.planning.structured_generation import probe_structured_generation  # noqa: E402
+from niko.brain.planning.tool_catalog import ToolCatalogBuilder  # noqa: E402
+from niko.brain.router import BrainRouter  # noqa: E402
+from niko.commands.handlers import register_builtin_commands  # noqa: E402
+from niko.commands.registry import CommandRegistry  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 
 def evaluate_original_checkpoints(
@@ -303,7 +303,7 @@ def run_intelligence_quality_gate(
 
     payload: dict[str, Any] = {
         "schema_version": 1,
-        "project": "JARVIS Lite",
+        "project": "Niko",
         "phase": "05",
         "part": "5.5",
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -379,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(rep, indent=2, ensure_ascii=False))
     else:
         print("==============================================")
-        print("  JARVIS LITE - PHASE 05 INTELLIGENCE GATE")
+        print("  Niko LITE - PHASE 05 INTELLIGENCE GATE")
         print("==============================================")
         print(f"Overall Status  : {rep['overall_status']} (exit={rep['exit_code']})")
         print(f"Phase 05 Done   : {rep['phase_05_complete']}")

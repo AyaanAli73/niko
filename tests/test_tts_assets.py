@@ -8,14 +8,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.synthesis.asset_manager import (
+from niko.core.application import NikoApplication
+from niko.voice.synthesis.asset_manager import (
     import_offline_tts_assets,
     plan_tts_asset_preparation,
     validate_kokoro_voice_bin,
     verify_tts_assets,
 )
-from jarvis_lite.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.errors import TtsError
 
 
 def _create_fake_kokoro_dir(root: Path, *, corrupt_bin: bool = False) -> Path:
@@ -34,7 +34,7 @@ def _create_fake_kokoro_dir(root: Path, *, corrupt_bin: bool = False) -> Path:
 
 class TestTtsAssets(unittest.TestCase):
     def test_plan_discloses_licenses_and_manual_digest_approval(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             plan = plan_tts_asset_preparation(
@@ -59,7 +59,7 @@ class TestTtsAssets(unittest.TestCase):
             manifest_src = Path("models/tts/kokoro/manifest.example.json").read_text(encoding="utf-8")
             (proj / "models" / "tts" / "kokoro" / "manifest.example.json").write_text(manifest_src, encoding="utf-8")
 
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             snap = app.initialize(
                 runtime_overrides={
                     "voice": {
@@ -117,7 +117,7 @@ class TestTtsAssets(unittest.TestCase):
             manifest_src = Path("models/tts/kokoro/manifest.example.json").read_text(encoding="utf-8")
             (proj / "models" / "tts" / "kokoro" / "manifest.example.json").write_text(manifest_src, encoding="utf-8")
 
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             snap = app.initialize()
             try:
                 kcfg = snap.config.voice.tts.kokoro

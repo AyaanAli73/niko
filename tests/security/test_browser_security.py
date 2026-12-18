@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.models import BrowserNavigationStatus
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.manager import ConfigurationManager
+from niko.config.validator import validate_config_dict
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.models import BrowserNavigationStatus
 
 
 @pytest.mark.security

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import (
     CanonicalControlType,
     ControlState,
     ElementIdentityEvidence,
@@ -15,9 +15,9 @@ from jarvis_lite.vision.models import (
     UIElementObservation,
     WindowObservation,
 )
-from jarvis_lite.vision.observer import ScreenObserverService
-from jarvis_lite.vision.targeting.errors import ScreenTargetingError
-from jarvis_lite.vision.windows.foreground_resolver import ResolvedForegroundTarget
+from niko.vision.observer import ScreenObserverService
+from niko.vision.targeting.errors import ScreenTargetingError
+from niko.vision.windows.foreground_resolver import ResolvedForegroundTarget
 
 
 class _StubFg:

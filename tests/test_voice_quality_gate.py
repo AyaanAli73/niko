@@ -8,14 +8,14 @@ import sys
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.evaluation import build_phase_06_readiness_report
-from jarvis_lite.voice.stt import SpeechProviderRegistry
+from niko.core.application import NikoApplication
+from niko.voice.evaluation import build_phase_06_readiness_report
+from niko.voice.stt import SpeechProviderRegistry
 
 
 class TestVoiceQualityGate(unittest.TestCase):
     def test_missing_human_20_utterance_audio_keeps_phase_06_verification_pending(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             reg = SpeechProviderRegistry(config=snap.config, project_root=Path("."))

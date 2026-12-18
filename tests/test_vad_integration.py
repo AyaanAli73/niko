@@ -6,20 +6,20 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.contracts import TrustedInputSource
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.push_to_talk import PushToTalkController
-from jarvis_lite.voice.vad import DetectorState
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.tools.contracts import TrustedInputSource
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.push_to_talk import PushToTalkController
+from niko.voice.vad import DetectorState
 from tests.fixtures.audio.fixture_builder import build_vad_scenario, generate_noise_pcm
 
 
 class TestVadIntegration(unittest.TestCase):
     def test_push_to_talk_capture_produces_utterance_result_and_discards_cleanly(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         app.initialize()
         try:
             cfg = app.snapshot.config

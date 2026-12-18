@@ -6,8 +6,8 @@ import json
 import unittest
 from pathlib import Path
 
-from jarvis_lite.voice.recognition.models import RecognitionMetrics, TranscriptStatus
-from jarvis_lite.voice.recognition.transcript_quality import evaluate_transcript_quality
+from niko.voice.recognition.models import RecognitionMetrics, TranscriptStatus
+from niko.voice.recognition.transcript_quality import evaluate_transcript_quality
 
 
 class TestTranscriptQuality(unittest.TestCase):

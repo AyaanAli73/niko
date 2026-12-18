@@ -1,4 +1,4 @@
-# JARVIS Lite — Model Execution Security Architecture (Part 5.3)
+# Niko — Model Execution Security Architecture (Part 5.3)
 
 ## Core Trust Invariants
 1. **Model Output Is Strictly Untrusted**: The local `llama-server.exe` process runs inference only (`allow_runtime_native_tools = false`, loopback `127.0.0.1` only). It has zero direct access to Win32 APIs, Playwright, or filesystem mutations.

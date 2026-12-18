@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.search.models import SearchOutcome
-from jarvis_lite.tools.browser_control.search.providers import GOOGLE_PROVIDER, YOUTUBE_PROVIDER
-from jarvis_lite.tools.browser_control.search.search_verification import verify_search_navigation
+from niko.tools.browser_control.search.models import SearchOutcome
+from niko.tools.browser_control.search.providers import GOOGLE_PROVIDER, YOUTUBE_PROVIDER
+from niko.tools.browser_control.search.search_verification import verify_search_navigation
 
 
 @pytest.mark.unit

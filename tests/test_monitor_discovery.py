@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.window_management.monitors import MonitorDiscoveryService
-from jarvis_lite.tools.windows_native.monitor_api import NativeMonitorRecord
+from niko.tools.window_management.monitors import MonitorDiscoveryService
+from niko.tools.windows_native.monitor_api import NativeMonitorRecord
 
 
 class TestMonitorDiscovery(unittest.TestCase):

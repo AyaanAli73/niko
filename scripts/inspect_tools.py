@@ -1,15 +1,15 @@
-"""Read-only CLI for inspecting registered JARVIS tools, schemas, permissions, and availability."""
+"""Read-only CLI for inspecting registered Niko tools, schemas, permissions, and availability."""
 
 from __future__ import annotations
 
 import argparse
 import json
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.availability import evaluate_tool_availability
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.schema_export import export_catalog, export_tool_schema
+from niko.config.manager import ConfigurationManager
+from niko.tools.availability import evaluate_tool_availability
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
+from niko.tools.schema_export import export_catalog, export_tool_schema
 
 
 def _build_parser() -> argparse.ArgumentParser:

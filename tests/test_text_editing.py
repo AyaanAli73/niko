@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.file_control.editing.models import TextEditOutcome
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.editing.models import TextEditOutcome
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 
@@ -77,7 +77,7 @@ def test_replace_text_ambiguity_specific_index_and_confirmed_all(tmp_path) -> No
     )
     assert res_idx.verified is True
     txt = (sb.documents_dir / "duplicate_matches.txt").read_text(encoding="utf-8")
-    assert txt.splitlines() == ["Hello world", "Namaste JARVIS", "Hello again"]
+    assert txt.splitlines() == ["Hello world", "Namaste Niko", "Hello again"]
 
     # Bulk replace all > 1 requires confirmation
     pending = sb.service.replace_text(
@@ -101,7 +101,7 @@ def test_replace_text_ambiguity_specific_index_and_confirmed_all(tmp_path) -> No
     assert confirmed.verified is True
     assert (sb.documents_dir / "duplicate_matches.txt").read_text(encoding="utf-8").splitlines() == [
         "Hey world",
-        "Namaste JARVIS",
+        "Namaste Niko",
         "Hey again",
     ]
 

@@ -5,24 +5,24 @@ from __future__ import annotations
 import unittest
 from unittest.mock import MagicMock, patch
 
-from jarvis_lite.tools.application_registry.registry import ApplicationRegistry
-from jarvis_lite.tools.application_registry.resolver import ApplicationResolver
-from jarvis_lite.tools.window_management.confirmation import ConfirmationManager
-from jarvis_lite.tools.window_management.controller import WindowController
-from jarvis_lite.tools.window_management.discovery import WindowDiscoveryService
-from jarvis_lite.tools.window_management.models import (
+from niko.tools.application_registry.registry import ApplicationRegistry
+from niko.tools.application_registry.resolver import ApplicationResolver
+from niko.tools.window_management.confirmation import ConfirmationManager
+from niko.tools.window_management.controller import WindowController
+from niko.tools.window_management.discovery import WindowDiscoveryService
+from niko.tools.window_management.models import (
     WindowActionRequest,
     WindowActionStatus,
     WindowOperation,
 )
-from jarvis_lite.tools.window_management.monitors import MonitorDiscoveryService
-from jarvis_lite.tools.window_management.resolver import WindowTargetResolver
-from jarvis_lite.tools.window_management.verification import (
+from niko.tools.window_management.monitors import MonitorDiscoveryService
+from niko.tools.window_management.resolver import WindowTargetResolver
+from niko.tools.window_management.verification import (
     WindowActionVerifier,
     WindowVerifyOutcome,
 )
-from jarvis_lite.tools.windows_native.monitor_api import NativeMonitorRecord
-from jarvis_lite.tools.windows_native.window_api import NativeWindowRecord
+from niko.tools.windows_native.monitor_api import NativeMonitorRecord
+from niko.tools.windows_native.window_api import NativeWindowRecord
 
 
 def _make_controller(
@@ -73,20 +73,20 @@ def _make_controller(
 class TestWindowController(unittest.TestCase):
     def test_dry_run_and_already_minimized_do_not_call_win32(self) -> None:
         ctrl, _, show_fn, _ = _make_controller(minimized=False)
-        with patch("jarvis_lite.tools.window_management.controller.platform.system", return_value="Windows"):
+        with patch("niko.tools.window_management.controller.platform.system", return_value="Windows"):
             dry = ctrl.execute(WindowActionRequest(WindowOperation.MINIMIZE, "notepad", dry_run=True))
         self.assertEqual(dry.status, WindowActionStatus.DRY_RUN_COMPLETED)
         show_fn.assert_not_called()
 
         ctrl2, _, show_fn2, _ = _make_controller(minimized=True)
-        with patch("jarvis_lite.tools.window_management.controller.platform.system", return_value="Windows"):
+        with patch("niko.tools.window_management.controller.platform.system", return_value="Windows"):
             alr = ctrl2.execute(WindowActionRequest(WindowOperation.MINIMIZE, "notepad"))
         self.assertEqual(alr.status, WindowActionStatus.ALREADY_IN_REQUESTED_STATE)
         show_fn2.assert_not_called()
 
     def test_close_requires_confirmation_then_executes_once(self) -> None:
         ctrl, _, _, close_fn = _make_controller()
-        with patch("jarvis_lite.tools.window_management.controller.platform.system", return_value="Windows"):
+        with patch("niko.tools.window_management.controller.platform.system", return_value="Windows"):
             req1 = ctrl.execute(WindowActionRequest(WindowOperation.CLOSE, "notepad", session_id="s1"))
             self.assertEqual(req1.status, WindowActionStatus.REQUIRES_CONFIRMATION)
             self.assertTrue(req1.confirmation_required)
@@ -105,7 +105,7 @@ class TestWindowController(unittest.TestCase):
 
     def test_non_resizable_and_disabled_rejected(self) -> None:
         ctrl, _, _, _ = _make_controller(resizable=False, maximizable=False)
-        with patch("jarvis_lite.tools.window_management.controller.platform.system", return_value="Windows"):
+        with patch("niko.tools.window_management.controller.platform.system", return_value="Windows"):
             r_max = ctrl.execute(WindowActionRequest(WindowOperation.MAXIMIZE, "notepad"))
             r_res = ctrl.execute(WindowActionRequest(WindowOperation.RESIZE, "notepad", {"width": 500, "height": 500}))
             r_dis = ctrl.execute(WindowActionRequest(WindowOperation.FOCUS, "notepad"), window_management_enabled=False)

@@ -109,18 +109,18 @@
       "enabled": true
     },
     {
-      "term": "JARVIS",
-      "aliases": ["Jarvis"],
+      "term": "Niko",
+      "aliases": ["Niko"],
       "language": "en",
-      "spoken_text": "Jarvis",
+      "spoken_text": "Niko",
       "match_mode": "whole_token",
       "case_sensitive": false,
       "source": "reviewed_builtin",
       "enabled": true
     },
     {
-      "term": "JARVIS",
-      "aliases": ["Jarvis"],
+      "term": "Niko",
+      "aliases": ["Niko"],
       "language": "hi",
       "spoken_text": "जार्विस",
       "match_mode": "whole_token",

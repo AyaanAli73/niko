@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.synthesis.fallback_policy import FallbackPolicyCoordinator
-from jarvis_lite.voice.synthesis.provider_qualification import (
+from niko.config.manager import ConfigurationManager
+from niko.voice.synthesis.fallback_policy import FallbackPolicyCoordinator
+from niko.voice.synthesis.provider_qualification import (
     ProviderQualificationRecord,
     QualificationState,
 )

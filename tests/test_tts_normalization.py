@@ -6,13 +6,13 @@ import struct
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.normalizer import SpeechNormalizer, normalize_for_speech
-from jarvis_lite.voice.synthesis.kokoro_provider import BaseTtsProvider
-from jarvis_lite.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.waveform_validation import validate_pcm16_waveform
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.normalizer import SpeechNormalizer, normalize_for_speech
+from niko.voice.synthesis.kokoro_provider import BaseTtsProvider
+from niko.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
+from niko.voice.synthesis.waveform_validation import validate_pcm16_waveform
+from niko.voice.tts import SpeechSynthesisService
 
 
 class _CapturingFakeProvider(BaseTtsProvider):
@@ -46,7 +46,7 @@ class _CapturingFakeProvider(BaseTtsProvider):
 
 class TestTtsNormalization(unittest.TestCase):
     def test_original_text_immutable_and_combining_marks_preserved(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             src = "मैं आपकी मदद के लिए तैयार हूँ। Volume 40% hai."
@@ -60,7 +60,7 @@ class TestTtsNormalization(unittest.TestCase):
             app.shutdown()
 
     def test_speech_synthesis_service_applies_normalization_before_provider(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "provider": "kokoro_onnx"}}})
         try:
             fake = _CapturingFakeProvider()
@@ -80,7 +80,7 @@ class TestTtsNormalization(unittest.TestCase):
             app.shutdown()
 
     def test_speech_plan_metadata_safe_without_raw_text(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

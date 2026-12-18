@@ -2,7 +2,7 @@
 
 ## 1. Architecture & Four Representations
 
-Implemented under `jarvis_lite/voice/normalization/` and [`jarvis_lite/voice/transcript_normalizer.py`](../jarvis_lite/voice/transcript_normalizer.py):
+Implemented under `niko/voice/normalization/` and [`niko/voice/transcript_normalizer.py`](../niko/voice/transcript_normalizer.py):
 
 1. **Raw transcript (`raw_text`)**: Verbatim output from Whisper (`ggml-tiny.bin` + `whisper-cli.exe`). Never overwritten.
 2. **Display transcript (`display_text`)**: Optional `original`, `roman_hindi`, or `bilingual` rendering generated from a reviewed bounded command dictionary (`REVIEWED_DEVANAGARI_DISPLAY_MAP`), leaving unknown names and literal queries in their original script without online translation.

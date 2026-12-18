@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.schema import LoggingConfig
-from jarvis_lite.core.logging_setup import (
+from niko.config.schema import LoggingConfig
+from niko.core.logging_setup import (
     LOGGER_NAMESPACE,
     redact_sensitive_fields,
     sanitize_log_message,
@@ -21,7 +21,7 @@ def _log_cfg(enabled: bool = True, level: str = "INFO", console: bool = False) -
         enabled=enabled,
         level=level,
         directory="logs",
-        filename="jarvis.log",
+        filename="niko.log",
         max_file_size_mb=1,
         backup_count=2,
         console_enabled=console,
@@ -53,7 +53,7 @@ class TestLoggingSetup(unittest.TestCase):
             logger.info("Test message")
             for h in list(logger.handlers):
                 h.flush()
-            content = (logs_dir / "jarvis.log").read_text(encoding="utf-8")
+            content = (logs_dir / "niko.log").read_text(encoding="utf-8")
             self.assertEqual(content.count("Test message"), 1)
             self.tearDown()
 

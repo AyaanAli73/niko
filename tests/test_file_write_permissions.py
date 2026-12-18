@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.mutations.models import MutationOperation
-from jarvis_lite.tools.file_control.mutations.write_guard import authorize_root_mutation
-from jarvis_lite.tools.file_control.root_registry import ApprovedRootRegistry
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.mutations.models import MutationOperation
+from niko.tools.file_control.mutations.write_guard import authorize_root_mutation
+from niko.tools.file_control.root_registry import ApprovedRootRegistry
 from tests.fixtures.files.mutation_fixture_builder import (
     build_mutation_fixture,
     build_test_files_config,

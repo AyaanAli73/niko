@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from jarvis_lite.vision.models import ObservationStatus
-from jarvis_lite.vision.verification import (
+from niko.vision.models import ObservationStatus
+from niko.vision.verification import (
     ComparisonOperator,
     ComparisonStatus,
     ExpectationKind,

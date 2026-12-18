@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.models import AgentJob
-from jarvis_lite.agent.plan_schema import PlanStep, WorkflowStatus
-from jarvis_lite.agent.workflow import WorkflowExecutor
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.controller import AgentController
+from niko.agent.models import AgentJob
+from niko.agent.plan_schema import PlanStep, WorkflowStatus
+from niko.agent.workflow import WorkflowExecutor
+from niko.config import ConfigurationManager
+from niko.core.health import run_health_check
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.tools.registry import ToolRegistry
 
 
 def test_end_to_end_notepad_and_chrome_workflows_and_health() -> None:
@@ -34,14 +34,14 @@ def test_end_to_end_notepad_and_chrome_workflows_and_health() -> None:
         )
 
     res = wf.execute_instruction(
-        'Open Notepad and type "Hello Jarvis"',
+        'Open Notepad and type "Hello Niko"',
         dispatch_step_fn=_dispatch,
         confirm_fn=lambda _p, _j: True,
     )
     assert res.status == WorkflowStatus.SUCCESS
     assert dispatched == [
         ("apps.open", {"alias": "notepad"}),
-        ("text.type", {"target": "notepad", "text": "Hello Jarvis"}),
+        ("text.type", {"target": "notepad", "text": "Hello Niko"}),
     ]
     assert ctrl.active_job is None
     assert ctrl.get_status()["subsystems"]["desktop_input_ownership"] == "FREE"

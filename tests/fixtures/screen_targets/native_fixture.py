@@ -7,7 +7,7 @@ import tkinter as tk
 
 def build_native_fixture_app() -> tuple[tk.Tk, dict[str, object]]:
     root = tk.Tk()
-    root.title("JARVIS Part 8.4 Native Fixture")
+    root.title("Niko Part 8.4 Native Fixture")
     root.geometry("460x320+120+120")
 
     state: dict[str, object] = {"applied_count": 0}

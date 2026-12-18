@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.browser_control.url_validator import (
+from niko.tools.browser_control.url_validator import (
     validate_navigation_target,
     validate_redirect_url,
 )

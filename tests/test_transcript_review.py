@@ -5,14 +5,14 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.interaction.models import VoicePipelineStatus
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.core.application import NikoApplication
+from niko.voice.interaction.models import VoicePipelineStatus
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 class TestTranscriptReviewAndCorrection(unittest.TestCase):
     def test_correction_preserves_raw_text_and_invalidates_prior_confirmations(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(
             runtime_overrides={
                 "voice": {"routing": {"enabled": True, "execution_mode": "review_and_confirm"}}

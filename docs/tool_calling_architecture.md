@@ -1,4 +1,4 @@
-# JARVIS Lite — Unified Tool Calling Architecture
+# Niko — Unified Tool Calling Architecture
 
 ## Execution Pipeline
 ```

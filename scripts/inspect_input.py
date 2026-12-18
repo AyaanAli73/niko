@@ -9,20 +9,20 @@ import platform
 import sys
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.input_control.coordinates import point_in_monitors
-from jarvis_lite.tools.input_control.shortcuts import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.input_control.coordinates import point_in_monitors
+from niko.tools.input_control.shortcuts import (
     APPROVED_SHORTCUTS,
     KEY_CATALOG,
     PROHIBITED_SHORTCUTS,
 )
-from jarvis_lite.tools.input_control.target_guard import (
+from niko.tools.input_control.target_guard import (
     TERMINAL_PROCESS_NAMES,
     TERMINAL_WINDOW_CLASSES,
 )
-from jarvis_lite.tools.window_management.monitors import MonitorDiscoveryService
-from jarvis_lite.tools.windows_native.hotkey_api import ALLOWED_HOTKEYS, HotkeyListener
-from jarvis_lite.tools.windows_native.input_api import INPUT, win32_input_api
+from niko.tools.window_management.monitors import MonitorDiscoveryService
+from niko.tools.windows_native.hotkey_api import ALLOWED_HOTKEYS, HotkeyListener
+from niko.tools.windows_native.input_api import INPUT, win32_input_api
 
 
 def _build_parser() -> argparse.ArgumentParser:

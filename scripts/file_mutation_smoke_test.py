@@ -16,9 +16,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError  # noqa: E402
-from jarvis_lite.tools.file_control.mutations.models import MutationOutcome  # noqa: E402
-from jarvis_lite.tools.files import FileToolService  # noqa: E402
+from niko.tools.file_control.mutations.errors import FileMutationError  # noqa: E402
+from niko.tools.file_control.mutations.models import MutationOutcome  # noqa: E402
+from niko.tools.files import FileToolService  # noqa: E402
 from tests.fixtures.files.mutation_fixture_builder import (  # noqa: E402
     build_mutation_fixture,
     build_test_files_config,

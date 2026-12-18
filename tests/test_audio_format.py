@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.audio_format import negotiate_capture_format, validate_pcm_format
-from jarvis_lite.voice.backend import FakeAudioBackend, RawAudioDeviceRecord
-from jarvis_lite.voice.devices import enumerate_input_devices
-from jarvis_lite.voice.errors import VoiceCaptureError
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
+from niko.voice.audio_format import negotiate_capture_format, validate_pcm_format
+from niko.voice.backend import FakeAudioBackend, RawAudioDeviceRecord
+from niko.voice.devices import enumerate_input_devices
+from niko.voice.errors import VoiceCaptureError
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
 
 
 class TestAudioFormat(unittest.TestCase):

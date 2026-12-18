@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.voice.playback.sentence_chunker import chunk_text_for_speech
+from niko.voice.playback.sentence_chunker import chunk_text_for_speech
 
 
 def test_sentence_chunking_preserves_protected_tokens() -> None:

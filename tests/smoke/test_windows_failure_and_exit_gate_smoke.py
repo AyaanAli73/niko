@@ -8,14 +8,14 @@ import pytest
 
 from scripts.browser_failure_smoke_test import run_browser_failure_smoke
 
-RUN_REAL_SMOKE = os.environ.get("JARVIS_RUN_BROWSER_SMOKE", "").strip() == "1"
+RUN_REAL_SMOKE = os.environ.get("Niko_RUN_BROWSER_SMOKE", "").strip() == "1"
 
 
 @pytest.mark.smoke
 @pytest.mark.browser_automation
 @pytest.mark.skipif(
     not RUN_REAL_SMOKE,
-    reason="Set JARVIS_RUN_BROWSER_SMOKE=1 to run real Chrome Part 3.5 failure & checkpoint smoke tests.",
+    reason="Set Niko_RUN_BROWSER_SMOKE=1 to run real Chrome Part 3.5 failure & checkpoint smoke tests.",
 )
 def test_real_windows_browser_failure_and_checkpoints_smoke() -> None:
     out = run_browser_failure_smoke(headless=True)

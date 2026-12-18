@@ -5,12 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from jarvis_lite.brain.planning.catalog_selector import CandidateSelector
-from jarvis_lite.brain.planning.proposal_validator import ProposalValidator
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.planning.catalog_selector import CandidateSelector
+from niko.brain.planning.proposal_validator import ProposalValidator
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def _make_validator():

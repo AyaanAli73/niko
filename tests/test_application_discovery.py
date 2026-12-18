@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis_lite.tools.application_registry.discovery import ApplicationDiscoverer
-from jarvis_lite.tools.application_registry.models import (
+from niko.tools.application_registry.discovery import ApplicationDiscoverer
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
     DiscoveryAvailability,
@@ -47,7 +47,7 @@ class TestApplicationDiscovery(unittest.TestCase):
                 cache_ttl_seconds=60,
                 clock_fn=lambda: now,
             )
-            with patch("jarvis_lite.tools.application_registry.discovery.platform.system", return_value="Windows"):
+            with patch("niko.tools.application_registry.discovery.platform.system", return_value="Windows"):
                 r1 = disc.discover(_defn())
                 r2 = disc.discover(_defn())
                 self.assertEqual(r1.availability, DiscoveryAvailability.AVAILABLE)
@@ -64,7 +64,7 @@ class TestApplicationDiscovery(unittest.TestCase):
     def test_disabled_and_unsupported_platform(self) -> None:
         disc = ApplicationDiscoverer(registry_reader=lambda _: None)
         self.assertEqual(disc.discover(_defn(enabled=False)).availability, DiscoveryAvailability.DISABLED)
-        with patch("jarvis_lite.tools.application_registry.discovery.platform.system", return_value="Linux"):
+        with patch("niko.tools.application_registry.discovery.platform.system", return_value="Linux"):
             self.assertEqual(disc.discover(_defn()).availability, DiscoveryAvailability.UNSUPPORTED)
 
 

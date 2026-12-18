@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.verification import (
+from niko.vision.verification import (
     ComparisonOperator,
     ComparisonStatus,
     ExpectationKind,

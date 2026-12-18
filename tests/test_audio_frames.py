@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
-from jarvis_lite.voice.vad import FrameSplitter, VadError
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat
+from niko.voice.vad import FrameSplitter, VadError
 from tests.fixtures.audio.fixture_builder import generate_sine_pcm
 
 

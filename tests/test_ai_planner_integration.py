@@ -6,12 +6,12 @@ import io
 import json
 from pathlib import Path
 
-from jarvis_lite.brain.local_model.models import InferenceResult
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.interface.cli import main as cli_main
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
-from jarvis_lite.tools.executor import ToolExecutor
+from niko.brain.local_model.models import InferenceResult
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.interface.cli import main as cli_main
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.tools.executor import ToolExecutor
 
 
 def test_cli_plan_only_preserves_fast_path_and_never_executes(monkeypatch) -> None:
@@ -47,7 +47,7 @@ def test_cli_plan_only_preserves_fast_path_and_never_executes(monkeypatch) -> No
 
 
 def test_end_to_end_confirm_and_cancel_hybrid_flow_with_stubbed_model(monkeypatch) -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize(
         runtime_overrides={
             "ai": {

@@ -1,4 +1,4 @@
-# JARVIS Lite — AI Tool Calling Reference (Phase 05, Part 5.3)
+# Niko — AI Tool Calling Reference (Phase 05, Part 5.3)
 
 ## 1. Hybrid Execution Flow
 1. **Deterministic Fast Path (`BrainRouter.route`)**: Clear English, Hindi, and Hinglish commands (`Chrome kholo`, `Volume 40 kar do`, `Downloads mein PDF dhundo`, `Chrome mat kholo`) always run deterministically without loading the language model.

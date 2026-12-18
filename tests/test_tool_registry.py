@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import (
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import (
     DEFAULT_ACTION_RESULT_SCHEMA,
     ActionOutcome,
     ActionResult,
@@ -20,8 +20,8 @@ from jarvis_lite.tools.contracts import (
     ToolRiskLevel,
     VerificationPolicy,
 )
-from jarvis_lite.tools.errors import ToolRegistryError
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.errors import ToolRegistryError
+from niko.tools.registry import ToolRegistry
 
 
 def _sample_def(tool_id: str = "demo.ping", *, alias: tuple[str, ...] = ()) -> ToolDefinition:

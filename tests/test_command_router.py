@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.models import RoutingStatus
-from jarvis_lite.commands.parser import parse_command
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.commands.router import CommandRouter
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.models import RoutingStatus
+from niko.commands.parser import parse_command
+from niko.commands.registry import CommandRegistry
+from niko.commands.router import CommandRouter
 
 
 class TestCommandRouter(unittest.TestCase):

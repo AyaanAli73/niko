@@ -1,4 +1,4 @@
-# JARVIS Lite — phase_05_intelligence_benchmark
+# Niko — phase_05_intelligence_benchmark
 
 - Schema Version: `1`
 - Timestamp: ``

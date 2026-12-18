@@ -8,13 +8,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.synthesis.asset_manager import import_offline_tts_assets
-from jarvis_lite.voice.synthesis.kokoro_provider import KokoroOnnxProvider
-from jarvis_lite.voice.synthesis.models import SpeechRequest, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.onnx_session import DirectKokoroOnnxSession
-from jarvis_lite.voice.synthesis.phonemizer import DualFrontendPhonemizer
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.synthesis.asset_manager import import_offline_tts_assets
+from niko.voice.synthesis.kokoro_provider import KokoroOnnxProvider
+from niko.voice.synthesis.models import SpeechRequest, TtsSynthesisStatus
+from niko.voice.synthesis.onnx_session import DirectKokoroOnnxSession
+from niko.voice.synthesis.phonemizer import DualFrontendPhonemizer
 
 
 class _MockOnnxSession:
@@ -55,7 +55,7 @@ class TestKokoroProvider(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True}}})
             try:
                 import_offline_tts_assets(

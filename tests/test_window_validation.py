@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.window_management.errors import WindowValidationError
-from jarvis_lite.tools.window_management.models import TargetIdentitySnapshot
-from jarvis_lite.tools.window_management.validation import (
+from niko.tools.window_management.errors import WindowValidationError
+from niko.tools.window_management.models import TargetIdentitySnapshot
+from niko.tools.window_management.validation import (
     is_protected_window,
     revalidate_target_identity,
     validate_move_coordinates,

@@ -1,4 +1,4 @@
-# JARVIS Lite — Scoped File Search Reference (Phase 04, Part 4.1)
+# Niko — Scoped File Search Reference (Phase 04, Part 4.1)
 
 ## Overview
 
@@ -6,7 +6,7 @@ Phase 04 Part 4.1 introduces read-only, bounded filesystem discovery and metadat
 
 ## Public Python & Tool Interface
 
-- **Public Service Facade**: `jarvis_lite/tools/files.py` (`FileToolService`, plus `files.find(root="Downloads", extension=".pdf")`, `list_roots`, `list_directory`, `find_latest`, `get_metadata`)
+- **Public Service Facade**: `niko/tools/files.py` (`FileToolService`, plus `files.find(root="Downloads", extension=".pdf")`, `list_roots`, `list_directory`, `find_latest`, `get_metadata`)
 - **Registered Canonical Tools (`ToolRegistry`)**:
   1. `files.list_roots` — Inspect discovered Windows Known Folders and explicit approval state (`files.roots_inspect`).
   2. `files.find` — Scoped bounded search across approved roots with filename, extension, semantic `file_type`, size, date window, depth, sort, and timeout filters (`files.search`).

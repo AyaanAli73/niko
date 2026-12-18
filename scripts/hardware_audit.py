@@ -1,4 +1,4 @@
-"""CLI entry point for JARVIS Lite Hardware Audit (Phase 01, Part 1.1)."""
+"""CLI entry point for Niko Hardware Audit (Phase 01, Part 1.1)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ MAX_SAMPLE_SECONDS = 120.0
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.hardware_audit",
-        description="JARVIS Lite Hardware Audit, System Diagnostics & Profile Selector.",
+        description="Niko Hardware Audit, System Diagnostics & Profile Selector.",
     )
     parser.add_argument(
         "--sample-seconds",

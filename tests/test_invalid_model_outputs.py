@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.evaluation.corpus_loader import load_invalid_proposals_corpus
-from jarvis_lite.brain.evaluation.models import InvalidProposalCase
-from jarvis_lite.brain.evaluation.proposal_evaluator import evaluate_invalid_proposals
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.evaluation.corpus_loader import load_invalid_proposals_corpus
+from niko.brain.evaluation.models import InvalidProposalCase
+from niko.brain.evaluation.proposal_evaluator import evaluate_invalid_proposals
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_invalid_proposal_evaluator_rejects_full_corpus_and_lifecycle_attacks() -> None:

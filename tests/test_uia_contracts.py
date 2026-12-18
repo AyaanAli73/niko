@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from jarvis_lite.tools.catalog import build_builtin_tool_definitions
-from jarvis_lite.vision.models import (
+from niko.tools.catalog import build_builtin_tool_definitions
+from niko.vision.models import (
     ObservationStatus,
     PhysicalBounds,
     WindowObservation,

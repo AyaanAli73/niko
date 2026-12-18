@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.schema import VoiceTtsCacheConfig
-from jarvis_lite.voice.cache.speech_cache import SpeechCacheManager
-from jarvis_lite.voice.synthesis.models import SpeechWaveform
+from niko.config.schema import VoiceTtsCacheConfig
+from niko.voice.cache.speech_cache import SpeechCacheManager
+from niko.voice.synthesis.models import SpeechWaveform
 
 
 def _waveform(samples: int = 240) -> SpeechWaveform:

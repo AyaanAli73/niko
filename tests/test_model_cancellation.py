@@ -5,12 +5,12 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 
-from jarvis_lite.brain.local_model.cancellation import InferenceCancellationRegistry
-from jarvis_lite.brain.local_model.errors import MODEL_CANCELLED
-from jarvis_lite.brain.local_model.inference_service import LocalModelService
-from jarvis_lite.brain.local_model.models import GenerationMode, InferenceRequest
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
+from niko.brain.local_model.cancellation import InferenceCancellationRegistry
+from niko.brain.local_model.errors import MODEL_CANCELLED
+from niko.brain.local_model.inference_service import LocalModelService
+from niko.brain.local_model.models import GenerationMode, InferenceRequest
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
 
 
 def test_cancellation_registry_cancels_specific_and_all() -> None:
@@ -34,7 +34,7 @@ def test_service_generate_honors_cancelled_token_without_loading(tmp_path: Path)
     res = svc.generate(
         InferenceRequest(
             request_id="req-cancel-pre",
-            input_text="Hello JARVIS",
+            input_text="Hello Niko",
             generation_mode=GenerationMode.CHAT_PREVIEW,
             cancellation_token=ev,
         )

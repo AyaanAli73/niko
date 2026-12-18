@@ -6,14 +6,14 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.agent.planner import MultiStepPlanner
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.planner import MultiStepPlanner
+from niko.config import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Preview JARVIS Lite Part 9.2 multi-step plan (read-only).")
+    parser = argparse.ArgumentParser(description="Preview Niko Part 9.2 multi-step plan (read-only).")
     parser.add_argument("instruction", help="Natural-language command to plan.")
     parser.add_argument("--json", action="store_true", help="Emit structured JSON output.")
     args = parser.parse_args(argv)

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.window_management.models import (
+from niko.tools.window_management.models import (
     MonitorInfo,
     PlacementPreset,
     WindowBounds,
 )
-from jarvis_lite.tools.window_management.positioning import (
+from niko.tools.window_management.positioning import (
     bounds_within_tolerance,
     calculate_monitor_transfer_bounds,
     calculate_preset_bounds,

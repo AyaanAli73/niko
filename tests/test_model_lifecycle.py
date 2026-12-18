@@ -7,8 +7,8 @@ import time
 
 import pytest
 
-from jarvis_lite.brain.local_model.lifecycle import LifecycleCoordinator
-from jarvis_lite.brain.local_model.models import ModelLifecycleState
+from niko.brain.local_model.lifecycle import LifecycleCoordinator
+from niko.brain.local_model.models import ModelLifecycleState
 
 
 def test_lifecycle_valid_transitions_and_guardrails() -> None:

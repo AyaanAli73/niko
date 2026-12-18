@@ -7,9 +7,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import build_config_from_dict, deep_merge
-from jarvis_lite.config.schema import FilesConfig
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import build_config_from_dict, deep_merge
+from niko.config.schema import FilesConfig
 
 
 @dataclass(frozen=True)

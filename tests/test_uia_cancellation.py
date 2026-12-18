@@ -5,10 +5,10 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import ObservationStatus
-from jarvis_lite.vision.uia import WindowsUiaService
-from jarvis_lite.vision.windows.tree_walker import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import ObservationStatus
+from niko.vision.uia import WindowsUiaService
+from niko.vision.windows.tree_walker import (
     TraversalBudgets,
     UIAElementAdapter,
     traverse_uia_tree,
@@ -48,7 +48,7 @@ def test_pre_cancelled_observation_and_traversal_cancellation() -> None:
     assert res.status == ObservationStatus.CANCELLED
     svc.shutdown()
     live = [t.name for t in threading.enumerate() if t.is_alive()]
-    assert "jarvis-uia-com-worker" not in live
+    assert "niko-uia-com-worker" not in live
 
     trav = traverse_uia_tree(
         _LoopNode(1),

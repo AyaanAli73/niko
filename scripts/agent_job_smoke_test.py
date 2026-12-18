@@ -5,9 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.contracts import (
+from niko.agent.controller import AgentController
+from niko.config.manager import ConfigurationManager
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResult,
     ActionResultStatus,

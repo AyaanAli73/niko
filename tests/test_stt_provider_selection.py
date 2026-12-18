@@ -5,24 +5,24 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.models import RecognitionRequest
-from jarvis_lite.voice.recognition.provider import (
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.models import RecognitionRequest
+from niko.voice.recognition.provider import (
     DisabledSpeechProvider,
     FakeSpeechRecognitionProvider,
 )
-from jarvis_lite.voice.recognition.provider_policy import ProviderReadinessState
-from jarvis_lite.voice.recognition.provider_registry import SpeechProviderRegistry
-from jarvis_lite.voice.recognition.provider_selection import ProviderSelectionController
-from jarvis_lite.voice.recognition.recognition_service import SpeechRecognitionService
+from niko.voice.recognition.provider_policy import ProviderReadinessState
+from niko.voice.recognition.provider_registry import SpeechProviderRegistry
+from niko.voice.recognition.provider_selection import ProviderSelectionController
+from niko.voice.recognition.recognition_service import SpeechRecognitionService
 
 
 class TestSttProviderSelection(unittest.TestCase):
     def test_registry_reports_honest_states_and_keeps_whisper_multilingual(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             reg = SpeechProviderRegistry(config=snap.config, project_root=Path("."))
@@ -45,7 +45,7 @@ class TestSttProviderSelection(unittest.TestCase):
             app.shutdown()
 
     def test_provider_selection_enforces_approval_concurrency_and_language(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"stt": {"enabled": True}}})
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))
@@ -84,7 +84,7 @@ class TestSttProviderSelection(unittest.TestCase):
             app.shutdown()
 
     def test_service_blocks_unknown_provider_cleanly(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

@@ -9,18 +9,18 @@ import platform
 import sys
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.audio import AudioToolService
-from jarvis_lite.tools.display import DisplayToolService
-from jarvis_lite.tools.media import MediaToolService
-from jarvis_lite.tools.power import PowerToolService
-from jarvis_lite.tools.system_control.models import SystemControlOperation
-from jarvis_lite.tools.system_control.power_policy import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.audio import AudioToolService
+from niko.tools.display import DisplayToolService
+from niko.tools.media import MediaToolService
+from niko.tools.power import PowerToolService
+from niko.tools.system_control.models import SystemControlOperation
+from niko.tools.system_control.power_policy import (
     POWER_OPERATIONS,
     evaluate_power_policy,
 )
-from jarvis_lite.tools.windows_native.display_backend import WindowsDisplayBackend
-from jarvis_lite.tools.windows_native.media_backend import WindowsMediaBackend
+from niko.tools.windows_native.display_backend import WindowsDisplayBackend
+from niko.tools.windows_native.media_backend import WindowsMediaBackend
 
 
 def _build_parser() -> argparse.ArgumentParser:

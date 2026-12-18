@@ -7,9 +7,9 @@ import unittest
 import wave
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation import (
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation import (
     CANONICAL_PHASE_06_TEN_COMMANDS,
     RecordedEvaluationSample,
     compute_cer,
@@ -17,8 +17,8 @@ from jarvis_lite.voice.evaluation import (
     evaluate_provider_on_samples,
     run_idle_voice_benchmark,
 )
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 def _write_test_wav(path: Path, seconds: float = 0.5) -> None:
@@ -37,7 +37,7 @@ class TestVoiceEvaluation(unittest.TestCase):
         self.assertGreater(compute_wer("Volume chalis kar do", "Volume pachas kar do"), 0.0)
         self.assertEqual(compute_cer("Open Chrome", "Open Chrome"), 0.0)
 
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"stt": {"enabled": True}}})
         try:
             with tempfile.TemporaryDirectory() as td:
@@ -80,7 +80,7 @@ class TestVoiceEvaluation(unittest.TestCase):
             app.shutdown()
 
     def test_idle_benchmark_measures_cleanup_and_normalization(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

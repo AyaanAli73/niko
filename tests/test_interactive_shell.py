@@ -5,16 +5,16 @@ from __future__ import annotations
 import unittest
 from io import StringIO
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.interface.shell import InteractiveShell
+from niko.core.application import NikoApplication
+from niko.interface.shell import InteractiveShell
 
 
 class TestInteractiveShell(unittest.TestCase):
     def test_interactive_session_blank_lines_and_exit(self) -> None:
-        app = JarvisApplication()
+        app = NikoApplication()
         app.initialize()
         try:
-            in_stream = StringIO("\n   \nhello jarvis\nram\nplay a video\nexit\n")
+            in_stream = StringIO("\n   \nhello niko\nram\nplay a video\nexit\n")
             out_stream = StringIO()
             shell = InteractiveShell(
                 app,
@@ -33,7 +33,7 @@ class TestInteractiveShell(unittest.TestCase):
             app.shutdown()
 
     def test_eof_exits_cleanly(self) -> None:
-        app = JarvisApplication()
+        app = NikoApplication()
         app.initialize()
         try:
             shell = InteractiveShell(

@@ -8,18 +8,18 @@ import struct
 import time
 import zlib
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import PhysicalBounds
-from jarvis_lite.vision.visual.capture_admission import admit_capture_request
-from jarvis_lite.vision.visual.capture_backend import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import PhysicalBounds
+from niko.vision.visual.capture_admission import admit_capture_request
+from niko.vision.visual.capture_backend import (
     PillowScreenCaptureProvider,
     probe_capture_dependencies,
 )
-from jarvis_lite.vision.visual.errors import VisualObservationError
-from jarvis_lite.vision.visual.image_preprocessor import preprocess_image_bytes
-from jarvis_lite.vision.visual.image_validation import validate_image_budget
-from jarvis_lite.vision.visual.models import ImageTransform
-from jarvis_lite.vision.windows.foreground_resolver import (
+from niko.vision.visual.errors import VisualObservationError
+from niko.vision.visual.image_preprocessor import preprocess_image_bytes
+from niko.vision.visual.image_validation import validate_image_budget
+from niko.vision.visual.models import ImageTransform
+from niko.vision.windows.foreground_resolver import (
     ForegroundTargetResolver,
     ResolvedForegroundTarget,
 )

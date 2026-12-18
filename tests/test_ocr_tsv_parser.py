@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.vision.visual.errors import VisualObservationError
-from jarvis_lite.vision.visual.models import ImageTransform, OCRConfidenceCategory
-from jarvis_lite.vision.visual.tsv_parser import parse_tesseract_tsv
+from niko.vision.visual.errors import VisualObservationError
+from niko.vision.visual.models import ImageTransform, OCRConfidenceCategory
+from niko.vision.visual.tsv_parser import parse_tesseract_tsv
 
 
 def _tx(w: int = 400, h: int = 200) -> ImageTransform:

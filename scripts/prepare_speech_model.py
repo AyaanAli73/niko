@@ -9,14 +9,14 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.recognition.asset_manager import (
+from niko.config.manager import ConfigurationManager
+from niko.voice.recognition.asset_manager import (
     download_and_install_stt_assets,
     import_offline_stt_assets,
     plan_stt_asset_preparation,
     verify_stt_assets,
 )
-from jarvis_lite.voice.recognition.errors import SttError
+from niko.voice.recognition.errors import SttError
 
 
 def main(argv: Sequence[str] | None = None) -> int:

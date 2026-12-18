@@ -5,7 +5,7 @@
   "presets": [
     {
       "preset_id": "jarvis_classic",
-      "display_name": "JARVIS Classic (British English Male)",
+      "display_name": "Niko Classic (British English Male)",
       "provider_id": "kokoro_onnx",
       "voice_id": "bm_george",
       "language": "en-GB",
@@ -16,7 +16,7 @@
     },
     {
       "preset_id": "jarvis_hindi",
-      "display_name": "JARVIS Hindi (Hindi Male)",
+      "display_name": "Niko Hindi (Hindi Male)",
       "provider_id": "kokoro_onnx",
       "voice_id": "hm_omega",
       "language": "hi-IN",
@@ -27,7 +27,7 @@
     },
     {
       "preset_id": "jarvis_us_male",
-      "display_name": "JARVIS US English Male",
+      "display_name": "Niko US English Male",
       "provider_id": "kokoro_onnx",
       "voice_id": "am_michael",
       "language": "en-US",

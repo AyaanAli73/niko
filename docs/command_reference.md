@@ -1,16 +1,16 @@
-# JARVIS Lite Command Reference (Phase 01, Part 1.4)
+# Niko Command Reference (Phase 01, Part 1.4)
 
 ## General Commands
 - **`general.help`** (`help`, `commands`, `madad`, `मदद`, `what can you do`)
   - Usage: `help` or `help <command>`
-- **`general.greet`** (`hello`, `hi`, `hey`, `hello jarvis`, `namaste`, `kaise ho`, `कैसे हो`)
-  - Usage: `hello jarvis`
+- **`general.greet`** (`hello`, `hi`, `hey`, `hello niko`, `namaste`, `kaise ho`, `कैसे हो`)
+  - Usage: `hello niko`
 - **`general.about`** (`about`, `who are you`, `tum kaun ho`)
 - **`general.version`** (`version`, `app version`)
 - **`general.capabilities`** (`capabilities`, `features`)
 
 ## System Information Commands
-- **`system.status`** (`status`, `system status`, `jarvis status`, `system ka status batao`, `सिस्टम स्टेटस`)
+- **`system.status`** (`status`, `system status`, `niko status`, `system ka status batao`, `सिस्टम स्टेटस`)
 - **`system.hardware`** (`hardware`, `hardware info`, `system hardware`)
 - **`system.memory`** (`ram`, `memory`, `show ram`, `available ram`, `ram kitni hai`, `system ki ram batao`, `रैम बताओ`)
 - **`system.cpu`** (`cpu`, `processor`, `cpu usage`, `cpu kitna use ho raha hai`)
@@ -28,7 +28,7 @@
 ## Session Commands
 - **`session.info`** (`session`, `session info`)
 - **`session.clear`** (`clear`, `cls`) — Interactive mode only
-- **`session.exit`** (`exit`, `quit`, `bye`, `goodbye`, `jarvis band ho jao`, `assistant close karo`) — Exits JARVIS Lite only (never shuts down Windows)
+- **`session.exit`** (`exit`, `quit`, `bye`, `goodbye`, `niko band ho jao`, `assistant close karo`) — Exits Niko only (never shuts down Windows)
 
 ## Application Commands (Phase 02, Part 2.1)
 - **`apps.open`** (`open <app>`, `launch <app>`, `start <app>`, `<app> kholo`, `<app> chalu karo`, `<app> open karo`, `क्रोम खोलो`, `नोटपैड खोलो`, `कैलकुलेटर खोलो`; flag `--dry-run`)
@@ -78,14 +78,14 @@
 - **`power.lock` / `power.sleep` / `power.hibernate` / `power.shutdown` / `power.restart` / `power.confirm`** (`shutdown computer --dry-run`, `computer band karo`, `lock computer --dry-run`, `confirm shutdown`; disabled by default; `--force` blocked)
 - **`system.clarify`** (`band karo` prompts for clarification)
 
-> **Unified Execution Architecture (Part 2.5)**: Core state-changing commands (e.g., `apps.open`, `audio.set_volume`) and programmatic tool calls route through `ToolRequest` -> `ToolRegistry` -> `ToolExecutor` -> `ActionResult` via `jarvis_lite/commands/tool_adapter.py`. CLI developer tools: `scripts.inspect_tools`, `scripts.validate_tool_request`, `scripts.export_tool_schemas`, `scripts.automation_sandbox`, and `scripts.automation_quality_gate`.
+> **Unified Execution Architecture (Part 2.5)**: Core state-changing commands (e.g., `apps.open`, `audio.set_volume`) and programmatic tool calls route through `ToolRequest` -> `ToolRegistry` -> `ToolExecutor` -> `ActionResult` via `niko/commands/tool_adapter.py`. CLI developer tools: `scripts.inspect_tools`, `scripts.validate_tool_request`, `scripts.export_tool_schemas`, `scripts.automation_sandbox`, and `scripts.automation_quality_gate`.
 
 ## Browser Launch & Safe Navigation Commands (Phase 03, Part 3.1)
 - **`browser.launch`** (`launch automation browser [chrome|edge]`, `open chrome in automation mode`, `automation browser kholo`; flags `--dry-run`, `--headless`, `--persistent`, `--ephemeral`)
 - **`browser.open_url` / `browser.navigate`** (`open youtube`, `youtube kholo`, `open https://example.com`, `open google.com`, `navigate browser to <url>`, `visit url <url>`; flags `--dry-run`, `--mode default`, `--default`, `--headless`)
 - **`browser.open_external`** (`open <url> normally`, `open <url> in default browser`; unverified OS fallback)
 - **`browser.status` / `browser.current_url` / `browser.page_info`** (`browser status`, `browser backends`, `current url`, `abhi kaunsa url khula hai`, `page info`)
-- **`browser.close`** (`close automation browser`, `automation browser band karo`; closes only JARVIS-owned session)
+- **`browser.close`** (`close automation browser`, `automation browser band karo`; closes only Niko-owned session)
 
 ## Google & YouTube Search Commands (Phase 03, Part 3.2)
 - **`browser.search`** (`search Google for <query>`, `search <query> on YouTube`, `Google par <query> search karo`, `YouTube par <query> dhundo`, `गूगल पर <query> खोजो`, `यूट्यूब पर <query> सर्च करो`; flags `--dry-run`, `--default`, `--mode default`; suffixes `normally` / `in default browser`)
@@ -157,7 +157,7 @@
 - `tts status` / `voice output status` / `speaker status` → `voice.tts_status` *(read-only Part 7.1 Kokoro ONNX, phonemizers, SAPI tokens, and privacy locks)*
 - `list voices` / `list tts voices` / `available voices` → `voice.list_voices` *(read-only reviewed voice presets & installed desktop SAPI voices)*
 - `test english voice` / `test hindi voice` → `voice.test_en_voice` / `voice.test_hi_voice` *(offline verification synthesis; pass `--play` for explicit speaker output)*
-- `stop speaking` / `chup ho jao` → `voice.stop_speaking` *(stops JARVIS-owned TTS synthesis and playback immediately)*
+- `stop speaking` / `chup ho jao` → `voice.stop_speaking` *(stops Niko-owned TTS synthesis and playback immediately)*
 
 ## Planned Future Capabilities (`NOT_IMPLEMENTED`)
 - Multi-turn context & reference resolution (Phase 05, Part 5.4) — pending (voice-session context resolution for voice follow-ups implemented in Part 6.4)

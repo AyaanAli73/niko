@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.application_registry.registry import ApplicationRegistry
-from jarvis_lite.tools.application_registry.resolver import ApplicationResolver
-from jarvis_lite.tools.window_management.discovery import WindowDiscoveryService
-from jarvis_lite.tools.window_management.models import WindowOperation
-from jarvis_lite.tools.window_management.monitors import MonitorDiscoveryService
-from jarvis_lite.tools.window_management.resolver import WindowTargetResolver
-from jarvis_lite.tools.windows_native.monitor_api import NativeMonitorRecord
-from jarvis_lite.tools.windows_native.window_api import NativeWindowRecord
+from niko.tools.application_registry.registry import ApplicationRegistry
+from niko.tools.application_registry.resolver import ApplicationResolver
+from niko.tools.window_management.discovery import WindowDiscoveryService
+from niko.tools.window_management.models import WindowOperation
+from niko.tools.window_management.monitors import MonitorDiscoveryService
+from niko.tools.window_management.resolver import WindowTargetResolver
+from niko.tools.windows_native.monitor_api import NativeMonitorRecord
+from niko.tools.windows_native.window_api import NativeWindowRecord
 
 
 class TestWindowResolver(unittest.TestCase):

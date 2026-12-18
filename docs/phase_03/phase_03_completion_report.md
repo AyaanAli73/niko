@@ -7,7 +7,7 @@
 - **Phase 03 Overall Gate**: `READY_WITH_WARNINGS` (`phase_04_ready = true`, 25/25 gates evaluated).
 
 ## Prerequisite Note
-- Prior to Part 3.5, Part 3.3 (`DOM-Based Interaction` / `browser.open_video_result` / `browser.play_result`) was unimplemented in the repository. Minimal verified DOM extraction & video-result selection (`jarvis_lite/tools/browser_control/dom/`) were implemented alongside Part 3.5 so the Phase 03 original first-video and changed-layout checkpoints operate end-to-end safely.
+- Prior to Part 3.5, Part 3.3 (`DOM-Based Interaction` / `browser.open_video_result` / `browser.play_result`) was unimplemented in the repository. Minimal verified DOM extraction & video-result selection (`niko/tools/browser_control/dom/`) were implemented alongside Part 3.5 so the Phase 03 original first-video and changed-layout checkpoints operate end-to-end safely.
 
 ## Verified Blueprint Checkpoints
 1. **Search -> Unambiguous First Eligible Video -> Open -> Play (`browser.play_result(index=1)`)**: Verified on real Windows Chrome against both original (`v1`) and `changed-layout` (`v2`) loopback fixtures (`first_eligible_001`, skipping sponsored ads, duplicates, hidden links, and channel cards).

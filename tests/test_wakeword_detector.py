@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.wakeword.detector import WakeDebounceDetector
-from jarvis_lite.voice.wakeword.provider import (
+from niko.voice.wakeword.detector import WakeDebounceDetector
+from niko.voice.wakeword.provider import (
     WAKE_FRAME_BYTES,
     FakeWakeWordProvider,
     WakeFrameAssembler,

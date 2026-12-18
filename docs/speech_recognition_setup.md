@@ -1,6 +1,6 @@
 # Offline Speech Recognition Setup Guide (Phase 06, Part 6.3)
 
-JARVIS Lite uses the **multilingual** Whisper Tiny model (`ggml-tiny.bin`, NOT `ggml-tiny.en.bin`) executed strictly on CPU through a standalone verified `whisper.cpp` native runtime (`whisper-cli.exe`, release `b5907`, MIT License).
+Niko uses the **multilingual** Whisper Tiny model (`ggml-tiny.bin`, NOT `ggml-tiny.en.bin`) executed strictly on CPU through a standalone verified `whisper.cpp` native runtime (`whisper-cli.exe`, release `b5907`, MIT License).
 
 ## 1. Installed & Verified Pinned Assets
 

@@ -13,10 +13,10 @@ from typing import Any
 
 import psutil
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.vision import ObservationStatus, ScreenObserverService
-from jarvis_lite.vision.windows.tree_walker import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.vision import ObservationStatus, ScreenObserverService
+from niko.vision.windows.tree_walker import (
     TraversalBudgets,
     UIAElementAdapter,
     traverse_uia_tree,
@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
                 t0 = time.perf_counter()
                 cand = svc.inspect_active_window(session_id="bench_real")
                 dt = (time.perf_counter() - t0) * 1000.0
-                if cand.status in {ObservationStatus.OBSERVED, ObservationStatus.PARTIALLY_OBSERVED} and "JARVIS UIA Test Fixture" in cand.safe_window_title:
+                if cand.status in {ObservationStatus.OBSERVED, ObservationStatus.PARTIALLY_OBSERVED} and "Niko UIA Test Fixture" in cand.safe_window_title:
                     latencies_real.append(dt)
                     last_obs = cand
                     if len(latencies_real) >= max(3, int(args.iterations)):

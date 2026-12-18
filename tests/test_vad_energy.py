@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import unittest
 
-from jarvis_lite.voice.vad import VAD_DBFS_FLOOR, AudioFrame, VadError, compute_frame_features
+from niko.voice.vad import VAD_DBFS_FLOOR, AudioFrame, VadError, compute_frame_features
 from tests.fixtures.audio.fixture_builder import (
     generate_clipped_pcm,
     generate_silence_pcm,

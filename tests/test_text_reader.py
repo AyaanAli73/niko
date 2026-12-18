@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.editing.errors import TextControlError
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 
@@ -71,10 +71,10 @@ def test_read_blocks_binary_source_when_disabled_secrets_and_symlinks(tmp_path) 
 
 def test_read_blocks_reparse_attribute_unconditionally(tmp_path, monkeypatch) -> None:
     sb = build_text_sandbox(tmp_path)
-    from jarvis_lite.tools.file_control.reparse_guard import EntrySafetyReport
+    from niko.tools.file_control.reparse_guard import EntrySafetyReport
 
     monkeypatch.setattr(
-        "jarvis_lite.tools.file_control.editing.eligibility.inspect_stat_safety",
+        "niko.tools.file_control.editing.eligibility.inspect_stat_safety",
         lambda st, exists=True: EntrySafetyReport(
             exists=True,
             is_symlink=False,

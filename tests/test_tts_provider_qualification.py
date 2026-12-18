@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.voice.synthesis.provider_qualification import (
+from niko.config.manager import ConfigurationManager
+from niko.voice.synthesis.provider_qualification import (
     ProviderQualificationRegistry,
     QualificationState,
     compute_tts_evidence_fingerprint,

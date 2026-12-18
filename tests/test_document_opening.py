@@ -8,16 +8,16 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.tools.application_registry.models import ProcessRecord, WindowObservation
-from jarvis_lite.tools.document_control.associations import RegisteredHandlerInfo
-from jarvis_lite.tools.document_control.document_launcher import (
+from niko.tools.application_registry.models import ProcessRecord, WindowObservation
+from niko.tools.document_control.associations import RegisteredHandlerInfo
+from niko.tools.document_control.document_launcher import (
     RawLaunchResult,
     SafeDocumentLauncher,
 )
-from jarvis_lite.tools.document_control.errors import DocumentControlError
-from jarvis_lite.tools.document_control.models import DocumentLaunchOutcome, DocumentOpenOutcome
-from jarvis_lite.tools.document_control.verification import verify_document_launch
-from jarvis_lite.tools.document_control.viewer_registry import DocumentViewerRegistry
+from niko.tools.document_control.errors import DocumentControlError
+from niko.tools.document_control.models import DocumentLaunchOutcome, DocumentOpenOutcome
+from niko.tools.document_control.verification import verify_document_launch
+from niko.tools.document_control.viewer_registry import DocumentViewerRegistry
 from tests.fixtures.documents.fixture_builder import build_document_sandbox
 from tests.test_document_associations import _StubAppRegistry
 

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.tools.confirmation import ToolConfirmationCoordinator
-from jarvis_lite.tools.contracts import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.tools.confirmation import ToolConfirmationCoordinator
+from niko.tools.contracts import (
     DEFAULT_ACTION_RESULT_SCHEMA,
     ActionOutcome,
     ActionResult,
@@ -22,8 +22,8 @@ from jarvis_lite.tools.contracts import (
     TrustedInputSource,
     VerificationPolicy,
 )
-from jarvis_lite.tools.errors import ToolPermissionError
-from jarvis_lite.tools.permissions import ToolPermissionService
+from niko.tools.errors import ToolPermissionError
+from niko.tools.permissions import ToolPermissionService
 
 
 def _defn(*, risk=ToolRiskLevel.REVERSIBLE, perms=("audio.modify",), confirm=False) -> ToolDefinition:

@@ -7,16 +7,16 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.contracts import TrustedInputSource
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.diagnostics import collect_voice_capture_diagnostics
-from jarvis_lite.voice.errors import VoiceCaptureError
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.loader import build_config_from_dict
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
+from niko.tools.contracts import TrustedInputSource
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.diagnostics import collect_voice_capture_diagnostics
+from niko.voice.errors import VoiceCaptureError
 
 
 class TestAudioPrivacy(unittest.TestCase):
@@ -91,7 +91,7 @@ class TestAudioPrivacy(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             # Verify normal application init + shutdown runs cleanly without activating audio hardware
             root = Path(tmpdir)
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             snap = app.initialize()
             self.assertIsNotNone(snap)
             app.shutdown()

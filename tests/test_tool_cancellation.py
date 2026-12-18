@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResultStatus,
     ToolRequest,
     TrustedInputSource,
 )
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 
 
 def test_pre_cancelled_tool_request_and_independent_emergency_stop() -> None:

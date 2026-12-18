@@ -1,18 +1,18 @@
-# JARVIS Lite — System Controls Reference (Phase 02, Part 2.4)
+# Niko — System Controls Reference (Phase 02, Part 2.4)
 
 ## 1. Overview
 Part 2.4 implements bounded, offline, read-back-verified Windows audio endpoint controls via `pycaw` (`20260927`) and `comtypes` (`1.5.0`), read-only battery/power diagnostics via `psutil` and Win32 `GetSystemPowerStatus`, hardware-dependent display brightness (`WMI` / `DXVA2`), optional media transport controls (disabled by default), and default-disabled restricted power policies.
 
-## 2. Public Facades (`jarvis_lite/tools/`)
-- **`AudioToolService`** (`jarvis_lite/tools/audio.py`):
+## 2. Public Facades (`niko/tools/`)
+- **`AudioToolService`** (`niko/tools/audio.py`):
   - `get_volume()` / `set_volume(percent)` / `increase_volume(percent=None)` / `decrease_volume(percent=None)`
   - `get_mute_state()` / `mute()` / `unmute()`
   - `list_devices()` / `get_default_device()`
-- **`DisplayToolService`** (`jarvis_lite/tools/display.py`):
+- **`DisplayToolService`** (`niko/tools/display.py`):
   - `list_displays()`, `get_brightness()`, `set_brightness()`, `increase_brightness()`, `decrease_brightness()`
-- **`BatteryService` / `PowerToolService`** (`jarvis_lite/tools/power.py`):
+- **`BatteryService` / `PowerToolService`** (`niko/tools/power.py`):
   - `battery_status()`, `power_status()`, and confirmation/policy-gated power operations (`lock`, `sleep`, `hibernate`, `shutdown`, `restart`, `sign_out` — disabled by default).
-- **`MediaToolService`** (`jarvis_lite/tools/media.py`):
+- **`MediaToolService`** (`niko/tools/media.py`):
   - `status()`, `play()`, `pause()`, `next()`, `previous()` (disabled by default).
 
 ## 3. Verification States

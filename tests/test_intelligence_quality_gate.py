@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from jarvis_lite.brain.evaluation.models import GateCheckStatus, ReadinessStatus
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.health import run_health_check
+from niko.brain.evaluation.models import GateCheckStatus, ReadinessStatus
+from niko.config.paths import resolve_project_root
+from niko.core.health import run_health_check
 from scripts.intelligence_quality_gate import run_intelligence_quality_gate
 
 

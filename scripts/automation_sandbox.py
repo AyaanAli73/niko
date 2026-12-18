@@ -32,16 +32,16 @@ class AutomationSandboxWindow:
     """Disposable test-owned window exposing editor, click counter, scroll, drag, and stop state."""
 
     EXPECTED_SAMPLES = (
-        "Hello JARVIS Lite",
+        "Hello Niko",
         "नमस्ते दुनिया",
-        "Hello sir, JARVIS ready hai.",
+        "Hello sir, Niko ready hai.",
         "Test: 123 @ # % &",
     )
 
     def __init__(self, *, session_nonce: str | None = None) -> None:
         self.session_nonce = session_nonce or uuid.uuid4().hex[:12]
         self.root = tk.Tk()
-        self.root.title(f"JARVIS Lite Automation Sandbox [{self.session_nonce}]")
+        self.root.title(f"Niko Automation Sandbox [{self.session_nonce}]")
         self.root.geometry("640x520+180+140")
 
         self.click_count = 0
@@ -165,7 +165,7 @@ def run_sandbox_dry_check() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="JARVIS Lite Phase 02 Automation Testing Sandbox.")
+    parser = argparse.ArgumentParser(description="Niko Phase 02 Automation Testing Sandbox.")
     parser.add_argument("--dry-run", action="store_true", help="Run non-mutating identity & widget self-check and exit.")
     args = parser.parse_args(argv)
     if args.dry_run:

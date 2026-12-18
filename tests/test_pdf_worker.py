@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.schema import DocumentsPdfConfig
-from jarvis_lite.tools.document_control.errors import DocumentControlError
-from jarvis_lite.tools.document_control.pdf.resource_limits import WindowsJobObject
-from jarvis_lite.tools.document_control.pdf.worker_manager import PdfWorkerManager
+from niko.config.schema import DocumentsPdfConfig
+from niko.tools.document_control.errors import DocumentControlError
+from niko.tools.document_control.pdf.resource_limits import WindowsJobObject
+from niko.tools.document_control.pdf.worker_manager import PdfWorkerManager
 from tests.fixtures.documents.fixture_builder import build_document_sandbox
 
 

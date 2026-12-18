@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.responses import ResponseContext, ResponseKind, ResponseService
-from jarvis_lite.tools.contracts import (
+from niko.core.application import NikoApplication
+from niko.responses import ResponseContext, ResponseKind, ResponseService
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResult,
     ActionResultStatus,
@@ -17,7 +17,7 @@ from jarvis_lite.tools.contracts import (
 
 class TestResultStatusMapping(unittest.TestCase):
     def test_all_core_outcomes_preserve_honest_presentation(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             svc = ResponseService(config=snap.config, project_root=Path("."))

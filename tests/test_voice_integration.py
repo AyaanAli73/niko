@@ -6,18 +6,18 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.brain.models import RoutingDecisionStatus
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
+from niko.brain.models import RoutingDecisionStatus
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
 from tests.fixtures.audio.fixture_builder import generate_sine_pcm
 
 
 class TestVoiceIntegration(unittest.TestCase):
     def test_command_pipeline_list_select_test_discard_and_future_stt_preserved(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         app.initialize()
         try:
             svc = app.command_service
@@ -84,7 +84,7 @@ class TestVoiceIntegration(unittest.TestCase):
         )
 
     def test_routing_status_for_voice_commands(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         app.initialize()
         try:
             dec = app.command_service.route_only("list microphones")

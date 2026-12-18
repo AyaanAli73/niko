@@ -9,10 +9,10 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from jarvis_lite.config.errors import ConfigurationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation import (
+from niko.config.errors import ConfigurationError
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation import (
     CANONICAL_PHASE_06_TEN_COMMANDS,
     build_phase_06_readiness_report,
     evaluate_provider_on_samples,
@@ -20,10 +20,10 @@ from jarvis_lite.voice.evaluation import (
     run_idle_voice_benchmark,
     save_readiness_report,
 )
-from jarvis_lite.voice.interaction.command_bridge import VoiceCommandBridge
-from jarvis_lite.voice.recognition.provider_selection import ProviderSelectionController
-from jarvis_lite.voice.stt import SpeechProviderRegistry
-from jarvis_lite.voice.wakeword import collect_wakeword_diagnostics
+from niko.voice.interaction.command_bridge import VoiceCommandBridge
+from niko.voice.recognition.provider_selection import ProviderSelectionController
+from niko.voice.stt import SpeechProviderRegistry
+from niko.voice.wakeword import collect_wakeword_diagnostics
 
 
 def _run_pytest_group(root: Path, files: list[str]) -> tuple[bool, str]:
@@ -110,9 +110,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     }
 
     if args.audio_manifest and (root / args.audio_manifest).is_file():
-        from jarvis_lite.core.application import JarvisApplication
+        from niko.core.application import NikoApplication
 
-        app = JarvisApplication(project_root=root)
+        app = NikoApplication(project_root=root)
         app.initialize()
         try:
             bridge = VoiceCommandBridge(command_service=app.command_service, config=snap.config)

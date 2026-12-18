@@ -6,12 +6,12 @@ import platform
 
 import pytest
 
-from jarvis_lite.tools.document_control.associations import (
+from niko.tools.document_control.associations import (
     probe_windows_registered_handler,
     verify_registered_handler_policy,
 )
-from jarvis_lite.tools.document_control.models import DocumentType
-from jarvis_lite.tools.document_control.pdf.resource_limits import probe_job_object_support
+from niko.tools.document_control.models import DocumentType
+from niko.tools.document_control.pdf.resource_limits import probe_job_object_support
 from scripts.document_smoke_test import run_document_smoke
 from scripts.pdf_extraction_smoke_test import run_pdf_extraction_smoke
 

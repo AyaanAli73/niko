@@ -14,22 +14,22 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.tools.application_registry.models import ProcessRecord  # noqa: E402
-from jarvis_lite.tools.document_control.document_launcher import (  # noqa: E402
+from niko.tools.application_registry.models import ProcessRecord  # noqa: E402
+from niko.tools.document_control.document_launcher import (  # noqa: E402
     RawLaunchResult,
     SafeDocumentLauncher,
 )
-from jarvis_lite.tools.document_control.errors import DocumentControlError  # noqa: E402
-from jarvis_lite.tools.document_control.models import (  # noqa: E402
+from niko.tools.document_control.errors import DocumentControlError  # noqa: E402
+from niko.tools.document_control.models import (  # noqa: E402
     DocumentLaunchOutcome,
     DocumentOpenOutcome,
 )
-from jarvis_lite.tools.document_control.viewer_registry import DocumentViewerRegistry  # noqa: E402
+from niko.tools.document_control.viewer_registry import DocumentViewerRegistry  # noqa: E402
 from tests.fixtures.documents.fixture_builder import build_document_sandbox  # noqa: E402
 
 
 def run_document_smoke(*, run_live: bool = False) -> dict[str, Any]:
-    live_opt_in = run_live or (os.environ.get("JARVIS_RUN_DOCUMENT_SMOKE", "").strip() == "1")
+    live_opt_in = run_live or (os.environ.get("Niko_RUN_DOCUMENT_SMOKE", "").strip() == "1")
     with tempfile.TemporaryDirectory(prefix="jarvis_doc_smoke_") as tmp:
         tmp_path = Path(tmp)
         launched_records: list[dict[str, str]] = []

@@ -9,8 +9,8 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.visual.tesseract_assets import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.visual.tesseract_assets import (
     probe_tesseract_runtime,
     resolve_tessdata_dir,
     verify_tessdata_assets,

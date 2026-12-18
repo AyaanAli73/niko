@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.input_control.errors import InputValidationError
-from jarvis_lite.tools.input_control.shortcuts import (
+from niko.tools.input_control.errors import InputValidationError
+from niko.tools.input_control.shortcuts import (
     VK_CONTROL,
     VK_SHIFT,
     resolve_approved_shortcut,

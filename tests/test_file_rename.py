@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.mutations.models import MutationOutcome
-from jarvis_lite.tools.files import FileToolService
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.mutations.models import MutationOutcome
+from niko.tools.files import FileToolService
 from tests.fixtures.files.mutation_fixture_builder import (
     build_mutation_fixture,
     build_test_files_config,

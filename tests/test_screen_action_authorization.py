@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import (
     CanonicalControlType,
     ControlState,
     ElementIdentityEvidence,
@@ -15,9 +15,9 @@ from jarvis_lite.vision.models import (
     UIElementObservation,
     WindowObservation,
 )
-from jarvis_lite.vision.observer import ScreenObserverService
-from jarvis_lite.vision.targeting.models import TargetCandidate, TargetRiskTier
-from jarvis_lite.vision.targeting.target_policy import classify_target_risk
+from niko.vision.observer import ScreenObserverService
+from niko.vision.targeting.models import TargetCandidate, TargetRiskTier
+from niko.vision.targeting.target_policy import classify_target_risk
 
 
 def test_observation_only_blocks_click_and_confirmation_is_single_use() -> None:

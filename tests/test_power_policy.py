@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.tools.power import PowerToolService
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.power import PowerToolService
+from niko.tools.system_control.models import (
     SystemControlOperation,
     SystemControlRequest,
     SystemControlStatus,
 )
-from jarvis_lite.tools.system_control.power_controller import PowerController
-from jarvis_lite.tools.system_control.power_policy import PowerConfirmationManager
+from niko.tools.system_control.power_controller import PowerController
+from niko.tools.system_control.power_policy import PowerConfirmationManager
 
 
 class _RecordingPowerBackend:

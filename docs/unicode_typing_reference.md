@@ -1,7 +1,7 @@
-# JARVIS Lite — Unicode GUI Typing Reference (Phase 04, Part 4.3)
+# Niko — Unicode GUI Typing Reference (Phase 04, Part 4.3)
 
 ## 1. Scope & Safety Design
-`GuiTypingService` (`jarvis_lite/tools/text_control/typing_service.py`) exposes `text.type` and `text.inspect_target` for typing English, Hindi (Devanagari), Hinglish, and astral Unicode/emoji into verified GUI editor controls—completely separate from local file editing (`files.*`).
+`GuiTypingService` (`niko/tools/text_control/typing_service.py`) exposes `text.type` and `text.inspect_target` for typing English, Hindi (Devanagari), Hinglish, and astral Unicode/emoji into verified GUI editor controls—completely separate from local file editing (`files.*`).
 
 ## 2. Target Guard & Control Classification (`target_guard.py`)
 Before injecting any keystroke, `GuiTextTargetGuard`:

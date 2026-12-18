@@ -1,9 +1,9 @@
-# JARVIS Lite Testing Strategy
+# Niko Testing Strategy
 
 ## Layered Test Architecture
 - **Unit Tests** (`tests/test_*.py`): Isolated function, contract, and deterministic rule verification using mocks/temp dirs.
 - **Integration Tests** (`tests/integration/`): Real multi-component foundation interactions (config + profiles, command service + handlers, logging + privacy, lifecycle).
-- **End-to-End CLI Tests** (`tests/e2e/`): Controlled subprocess execution of `python -m jarvis_lite`.
+- **End-to-End CLI Tests** (`tests/e2e/`): Controlled subprocess execution of `python -m niko`.
 - **Security & Privacy Tests** (`tests/security/`): Command execution boundaries, configuration security policies, log redaction, and Python-level offline socket denial.
 - **Windows Smoke Tests** (`tests/smoke/`): Real Windows 10/11 x64 hardware invariants and Tkinter root window smoke checks.
 

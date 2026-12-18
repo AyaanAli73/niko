@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     DEFAULT_ACTION_RESULT_SCHEMA,
     ActionOutcome,
     ActionResult,
@@ -17,8 +17,8 @@ from jarvis_lite.tools.contracts import (
     ToolRiskLevel,
     VerificationPolicy,
 )
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 
 
 def test_deadline_bounded_by_hard_max_and_timeout_triggers_cleanly() -> None:

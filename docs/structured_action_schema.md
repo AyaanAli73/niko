@@ -1,4 +1,4 @@
-# JARVIS Lite — Structured Action Schema Specification (`AIProposal` v1)
+# Niko — Structured Action Schema Specification (`AIProposal` v1)
 
 ## 1. Proposal Envelope Variants
 Every structured planner response must be **strictly one UTF-8 JSON object** (`<= 8192` bytes, depth `<= 12`) matching `schema_version = 1` and one of four mutually exclusive kinds:

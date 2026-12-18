@@ -5,13 +5,13 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.normalizer import SpeechNormalizer
+from niko.core.application import NikoApplication
+from niko.voice.normalizer import SpeechNormalizer
 
 
 class TestUnitExpansion(unittest.TestCase):
     def test_english_and_hindi_units_preserve_value_and_distinct_units(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             norm = SpeechNormalizer(config=snap.config, project_root=Path("."))

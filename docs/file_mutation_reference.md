@@ -1,4 +1,4 @@
-# JARVIS Lite — File & Folder Creation and Renaming Reference (Phase 04, Part 4.2)
+# Niko — File & Folder Creation and Renaming Reference (Phase 04, Part 4.2)
 
 ## Overview
 

@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from jarvis_lite.vision.evaluation import evaluate_screen_understanding
+from niko.vision.evaluation import evaluate_screen_understanding
 
 
 def main(argv: list[str] | None = None) -> int:

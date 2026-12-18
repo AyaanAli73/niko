@@ -12,11 +12,11 @@ from typing import Sequence
 
 import psutil
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.normalization.literal_spans import extract_protected_literal_spans
-from jarvis_lite.voice.normalization.number_parser import VoiceNumericParser
-from jarvis_lite.voice.normalization.tokenizer import tokenize_transcript
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.core.application import NikoApplication
+from niko.voice.normalization.literal_spans import extract_protected_literal_spans
+from niko.voice.normalization.number_parser import VoiceNumericParser
+from niko.voice.normalization.tokenizer import tokenize_transcript
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 def _pct95(vals: list[float]) -> float:
@@ -36,7 +36,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     root = Path(".").resolve()
     t_app0 = time.perf_counter()
-    app = JarvisApplication(project_root=root)
+    app = NikoApplication(project_root=root)
     snap = app.initialize()
     t_init0 = time.perf_counter()
     bridge = VoiceCommandBridge(command_service=app.command_service, config=snap.config)
@@ -44,7 +44,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     _ = t_app0
 
     samples = (
-        "Jarvis, browser khol do.",
+        "Niko, browser khol do.",
         "वॉल्यूम चालीस कर दो।",
         "YouTube par Blender animation tutorial search karo.",
         "Chrome mat kholo.",

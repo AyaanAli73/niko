@@ -1,6 +1,6 @@
 # Phase 04, Part 4.1 — Scoped File Search & Secure File Intelligence
 
-- **Task ID**: `JARVIS-P04-001`
+- **Task ID**: `Niko-P04-001`
 - **Status**: Implemented & Verified (Read-only bounded file search strictly within approved roots; Parts 4.2–4.5 file creation, renaming, editing, and document content operations remain deferred)
 - **Runtime Baseline**: Python 3.14.4 x64 (`.venv\Scripts\python.exe`), zero new runtime dependencies.
 

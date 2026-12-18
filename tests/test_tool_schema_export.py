@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import json
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import ToolCategory
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.schema_export import export_catalog, export_tool_schema
+from niko.config.manager import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import ToolCategory
+from niko.tools.registry import ToolRegistry
+from niko.tools.schema_export import export_catalog, export_tool_schema
 
 
 def test_schema_export_full_filtered_and_compact_json_serializable() -> None:

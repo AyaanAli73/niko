@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from jarvis_lite.tools.browser_control.backend import (
+from niko.tools.browser_control.backend import (
     BackendHistoryOutput,
     BackendLaunchOutput,
     BackendMediaActionOutput,
@@ -15,20 +15,20 @@ from jarvis_lite.tools.browser_control.backend import (
     BackendTabOperationOutput,
     BackendTabRecord,
 )
-from jarvis_lite.tools.browser_control.errors import BrowserBlockedTargetError, BrowserSessionError
-from jarvis_lite.tools.browser_control.models import (
+from niko.tools.browser_control.errors import BrowserBlockedTargetError, BrowserSessionError
+from niko.tools.browser_control.models import (
     BrowserBackendInfo,
     BrowserBackendType,
     BrowserPageInfo,
     BrowserProfileSpec,
 )
-from jarvis_lite.tools.browser_control.tabs.errors import (
+from niko.tools.browser_control.tabs.errors import (
     TabClosedError,
     TabError,
     TabLimitError,
     TabNotFoundError,
 )
-from jarvis_lite.tools.browser_control.url_validator import validate_redirect_url
+from niko.tools.browser_control.url_validator import validate_redirect_url
 
 
 @dataclass

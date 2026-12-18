@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.windows.bounds_validator import validate_physical_bounds
+from niko.vision.windows.bounds_validator import validate_physical_bounds
 
 
 def test_bounds_validator_handles_multi_monitor_negative_and_rejects_invalid() -> None:

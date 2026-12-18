@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.errors import FileControlError
-from jarvis_lite.tools.file_control.path_validator import (
+from niko.tools.file_control.errors import FileControlError
+from niko.tools.file_control.path_validator import (
     is_within_root,
     validate_approved_subpath,
     validate_custom_root_candidate,
     validate_raw_path_syntax,
 )
-from jarvis_lite.tools.file_control.protected_paths import is_drive_root, is_protected_path
+from niko.tools.file_control.protected_paths import is_drive_root, is_protected_path
 
 
 @pytest.mark.parametrize(

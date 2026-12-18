@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.state import AgentState
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.contracts import (
+from niko.agent.controller import AgentController
+from niko.agent.state import AgentState
+from niko.config.manager import ConfigurationManager
+from niko.core.health import run_health_check
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResult,
     ActionResultStatus,

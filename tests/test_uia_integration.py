@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
 
 
 def test_vision_commands_and_doctor_screen_observation(tmp_path: Path) -> None:
     root = Path(__file__).resolve().parents[1]
-    app = JarvisApplication(project_root=root)
+    app = NikoApplication(project_root=root)
     app.initialize()
     try:
         res_st = app.command_service.process_text(

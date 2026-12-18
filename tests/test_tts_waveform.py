@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.voice.synthesis.errors import TtsError
-from jarvis_lite.voice.synthesis.waveform_validation import (
+from niko.voice.synthesis.errors import TtsError
+from niko.voice.synthesis.waveform_validation import (
     export_tts_wav,
     validate_and_pack_waveform,
 )

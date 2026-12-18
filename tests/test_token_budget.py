@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.brain.local_model.errors import CONTEXT_LIMIT_EXCEEDED, LocalModelError
-from jarvis_lite.brain.local_model.token_budget import TokenBudgetManager
+from niko.brain.local_model.errors import CONTEXT_LIMIT_EXCEEDED, LocalModelError
+from niko.brain.local_model.token_budget import TokenBudgetManager
 
 
 class _FakeClient:
@@ -22,7 +22,7 @@ class _FakeClient:
 def test_token_budget_passes_when_within_context() -> None:
     mgr = TokenBudgetManager()
     chk = mgr.check_budget(
-        messages=[{"role": "system", "content": "Be brief."}, {"role": "user", "content": "Hello JARVIS"}],
+        messages=[{"role": "system", "content": "Be brief."}, {"role": "user", "content": "Hello Niko"}],
         reserved_output_tokens=64,
         effective_context_tokens=512,
     )

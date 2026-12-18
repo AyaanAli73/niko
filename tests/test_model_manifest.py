@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.brain.local_model.errors import MODEL_MANIFEST_INVALID, LocalModelError
-from jarvis_lite.brain.local_model.manifest import load_manifest, validate_manifest_dict
-from jarvis_lite.config.paths import resolve_project_root
+from niko.brain.local_model.errors import MODEL_MANIFEST_INVALID, LocalModelError
+from niko.brain.local_model.manifest import load_manifest, validate_manifest_dict
+from niko.config.paths import resolve_project_root
 
 
 def test_repo_manifest_example_loads_cleanly_with_pinned_hashes() -> None:

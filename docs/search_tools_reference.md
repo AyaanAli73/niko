@@ -1,4 +1,4 @@
-# JARVIS Lite — Google & YouTube Search Tools Reference (Phase 03, Part 3.2)
+# Niko — Google & YouTube Search Tools Reference (Phase 03, Part 3.2)
 
 ## Supported Providers
 - **Google (`google`)**: `https://www.google.com/search?q=<encoded_query>` (aliases: `google`, `google search`, `गूगल`). Default provider (`[search].default_provider = "google"`).
@@ -12,7 +12,7 @@
 - **Session Context & Repeat**: `last search`, `last YouTube search`, `maine abhi kya search kiya`, `repeat last search`, `search again`, `clear search context`.
 
 ## Browser Modes & Limitations
-- **`managed` (Default)**: Reuses JARVIS Playwright browser session, observes final URL and HTTP status, verifies destination host/path and decoded query match (`SEARCH_NAVIGATION_VERIFIED`). Does **not** inspect, rank, click, or play search result items (`result_content_verified = false`, scheduled for Part 3.3/3.4).
+- **`managed` (Default)**: Reuses Niko Playwright browser session, observes final URL and HTTP status, verifies destination host/path and decoded query match (`SEARCH_NAVIGATION_VERIFIED`). Does **not** inspect, rank, click, or play search result items (`result_content_verified = false`, scheduled for Part 3.3/3.4).
 - **`default` (Normal OS Browser)**: Dispatches verified search URL via stdlib `webbrowser` (`SEARCH_NAVIGATION_REQUESTED` / `INPUT_SUBMITTED`, `navigation_verified = false`).
 
 ## Error Codes

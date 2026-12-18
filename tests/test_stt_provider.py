@@ -9,15 +9,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT
-from jarvis_lite.voice.recognition.models import (
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.models import TARGET_CAPTURE_FORMAT
+from niko.voice.recognition.models import (
     RecognitionRequest,
     SttLifecycleState,
     TranscriptStatus,
 )
-from jarvis_lite.voice.recognition.provider import (
+from niko.voice.recognition.provider import (
     DisabledSpeechProvider,
     FakeSpeechRecognitionProvider,
     WhisperCppProvider,

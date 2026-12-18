@@ -1,6 +1,6 @@
 # Phase 06, Part 6.1 — Offline Voice Input & Microphone Capture Foundation
 
-- **Prompt ID**: `JARVIS-P06-001`
+- **Prompt ID**: `Niko-P06-001`
 - **Status**: `COMPLETED` (`20/20` quality gate checks `PASS`, real Windows PortAudio smoke test verified)
 - **Scope Boundary**: Microphone discovery, device selection, format negotiation, push-to-talk bounded PCM capture, pure-Python anti-aliased normalization (`16 kHz / mono / int16`), signal metrics, emergency cancellation, privacy locks, optional diagnostic WAV export, Tkinter Hold-to-Talk panel, CLI scripts, and `doctor` integration.
 - **Explicitly Deferred (Not Implemented in Part 6.1)**:
@@ -8,9 +8,9 @@
   - Part 6.3+: Offline Speech-to-Text (`whisper.cpp` / `Vosk`). `future.voice.stt` (`"listen to my voice"`) and `doctor`'s `speech_recognition` remain honestly reported as `NOT_IMPLEMENTED`.
 
 ## Implemented Components
-- **Package**: `jarvis_lite/voice/` (`errors.py`, `models.py`, `backend.py`, `sounddevice_backend.py`, `devices.py`, `device_selection.py`, `audio_format.py`, `audio_buffer.py`, `resampler.py`, `signal_metrics.py`, `permissions.py`, `lifecycle.py`, `capture_session.py`, `recording_indicator.py`, `capture.py`, `push_to_talk.py`, `wav_export.py`, `diagnostics.py`, `__init__.py`).
-- **Configuration**: `[voice.capture]` (`VoiceCaptureConfig`) and `[voice.capture.diagnostics]` (`VoiceCaptureDiagnosticsConfig`) validated in `jarvis_lite/config/validator.py`.
-- **UI & Commands**: `jarvis_lite/interface/voice_capture_panel.py`, `jarvis_lite/commands/handlers/voice_commands.py`, `jarvis_lite/brain/rules/voice.py`, intents in `jarvis_lite/brain/intent_catalog.py`, shutdown hook in `jarvis_lite/core/application.py`, and read-only health check in `jarvis_lite/core/health.py`.
+- **Package**: `niko/voice/` (`errors.py`, `models.py`, `backend.py`, `sounddevice_backend.py`, `devices.py`, `device_selection.py`, `audio_format.py`, `audio_buffer.py`, `resampler.py`, `signal_metrics.py`, `permissions.py`, `lifecycle.py`, `capture_session.py`, `recording_indicator.py`, `capture.py`, `push_to_talk.py`, `wav_export.py`, `diagnostics.py`, `__init__.py`).
+- **Configuration**: `[voice.capture]` (`VoiceCaptureConfig`) and `[voice.capture.diagnostics]` (`VoiceCaptureDiagnosticsConfig`) validated in `niko/config/validator.py`.
+- **UI & Commands**: `niko/interface/voice_capture_panel.py`, `niko/commands/handlers/voice_commands.py`, `niko/brain/rules/voice.py`, intents in `niko/brain/intent_catalog.py`, shutdown hook in `niko/core/application.py`, and read-only health check in `niko/core/health.py`.
 - **CLIs & Fixtures**: `scripts/inspect_microphones.py`, `scripts/microphone_smoke_test.py`, `scripts/benchmark_audio_capture.py`, `scripts/voice_capture_quality_gate.py`, and `tests/fixtures/audio/fixture_builder.py`.
 
 ## Observed Hardware & Benchmark Results (Windows 11 x64, Python 3.14.4)

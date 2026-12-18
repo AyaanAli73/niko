@@ -7,18 +7,18 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.voice.interaction.command_bridge import _validate_qwen_against_grounded_transcript
-from jarvis_lite.voice.interaction.models import VoicePipelineStatus
-from jarvis_lite.voice.recognition.models import TranscriptResult, TranscriptStatus
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.voice.interaction.command_bridge import _validate_qwen_against_grounded_transcript
+from niko.voice.interaction.models import VoicePipelineStatus
+from niko.voice.recognition.models import TranscriptResult, TranscriptStatus
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 class TestVoiceExecutionSecurity(unittest.TestCase):
     def setUp(self) -> None:
-        self._app = JarvisApplication(project_root=Path("."))
+        self._app = NikoApplication(project_root=Path("."))
         self._snap = self._app.initialize()
 
     def tearDown(self) -> None:
@@ -37,7 +37,7 @@ class TestVoiceExecutionSecurity(unittest.TestCase):
 
         # Enable review_and_confirm to verify downstream security enforcement
         self._app.shutdown()
-        self._app = JarvisApplication(project_root=Path("."))
+        self._app = NikoApplication(project_root=Path("."))
         snap_rw = self._app.initialize(
             runtime_overrides={"voice": {"routing": {"enabled": True, "execution_mode": "review_and_confirm"}}}
         )
@@ -100,7 +100,7 @@ class TestVoiceExecutionSecurity(unittest.TestCase):
 
     def test_security_boundaries_11_to_20_expiry_context_permissions_cancel_privacy_and_cli(self) -> None:
         self._app.shutdown()
-        self._app = JarvisApplication(project_root=Path("."))
+        self._app = NikoApplication(project_root=Path("."))
         snap_rw = self._app.initialize(
             runtime_overrides={"voice": {"routing": {"enabled": True, "execution_mode": "review_and_confirm"}}}
         )

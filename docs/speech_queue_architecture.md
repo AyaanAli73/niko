@@ -1,7 +1,7 @@
 # Asynchronous Speech Queue Architecture (Phase 07, Part 7.4)
 
 ## Overview
-Part 7.4 upgrades JARVIS Lite's single-utterance TTS pipeline (`jarvis_lite/voice/tts.py`) with a bounded, priority-aware, single-synthesis / single-playback asynchronous scheduler (`jarvis_lite/voice/playback/speech_scheduler.py`).
+Part 7.4 upgrades Niko's single-utterance TTS pipeline (`niko/voice/tts.py`) with a bounded, priority-aware, single-synthesis / single-playback asynchronous scheduler (`niko/voice/playback/speech_scheduler.py`).
 
 ## Pipeline Stages
 1. **Sentence & Clause Chunking (`sentence_chunker.py`)**:

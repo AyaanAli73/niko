@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.tools.workflow_control.errors import WorkflowControlError
-from jarvis_lite.tools.workflow_control.models import UndoEligibilityCategory, WorkflowStatus
-from jarvis_lite.tools.workflow_control.schema import parse_and_validate_workflow_dict
+from niko.tools.workflow_control.errors import WorkflowControlError
+from niko.tools.workflow_control.models import UndoEligibilityCategory, WorkflowStatus
+from niko.tools.workflow_control.schema import parse_and_validate_workflow_dict
 from tests.fixtures.workflows.fixture_builder import build_workflow_sandbox
 
 

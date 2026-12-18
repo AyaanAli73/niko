@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.diagnostics import collect_vision_diagnostics
-from jarvis_lite.vision.visual.tesseract_assets import verify_tessdata_assets
+from niko.config.manager import ConfigurationManager
+from niko.vision.diagnostics import collect_vision_diagnostics
+from niko.vision.visual.tesseract_assets import verify_tessdata_assets
 from scripts.benchmark_ocr import run_synthetic_benchmark
 from scripts.ocr_smoke_test import run_fixture_smoke
 from scripts.screenshot_smoke_test import run_synthetic_smoke

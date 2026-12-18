@@ -6,15 +6,15 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.evaluation import run_idle_voice_benchmark
-from jarvis_lite.voice.wakeword import OpenWakeWordProvider
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.evaluation import run_idle_voice_benchmark
+from niko.voice.wakeword import OpenWakeWordProvider
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Benchmark JARVIS Lite idle & wake-word CPU/RAM impact.")
+    parser = argparse.ArgumentParser(description="Benchmark Niko idle & wake-word CPU/RAM impact.")
     parser.add_argument("--frames", type=int, default=60, help="Number of 80ms wake frames to measure.")
     parser.add_argument("--real-wake", action="store_true", help="Benchmark real OpenWakeWord ONNX if installed.")
     parser.add_argument("--save-report", action="store_true", help="Save docs/reports/voice_idle_benchmark_latest.json.")

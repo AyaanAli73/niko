@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.models import AgentJob
-from jarvis_lite.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep, PlanStepStatus, WorkflowStatus
-from jarvis_lite.agent.plan_validator import PlanValidator
-from jarvis_lite.agent.planner import ComplexityClass, PlanningResult
-from jarvis_lite.agent.workflow import WorkflowExecutor
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.controller import AgentController
+from niko.agent.models import AgentJob
+from niko.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep, PlanStepStatus, WorkflowStatus
+from niko.agent.plan_validator import PlanValidator
+from niko.agent.planner import ComplexityClass, PlanningResult
+from niko.agent.workflow import WorkflowExecutor
+from niko.config import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.tools.registry import ToolRegistry
 
 
 def test_rejects_self_and_forward_dependencies() -> None:

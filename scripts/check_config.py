@@ -7,15 +7,15 @@ import json
 import sys
 from typing import Any
 
-from jarvis_lite.config.errors import ConfigurationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
+from niko.config.errors import ConfigurationError
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.check_config",
-        description="Validate, initialize, and inspect JARVIS Lite configuration.",
+        description="Validate, initialize, and inspect Niko configuration.",
     )
     parser.add_argument("--validate", action="store_true", help="Validate configuration files.")
     parser.add_argument("--show-effective", action="store_true", help="Display effective merged configuration.")
@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         print("==============================================")
-        print("     JARVIS LITE - CONFIGURATION CHECK")
+        print("     Niko LITE - CONFIGURATION CHECK")
         print("==============================================")
         print(f"Status              : VALID (schema v{snapshot.config.schema_version})")
         print(f"Requested Profile   : {snapshot.requested_profile}")

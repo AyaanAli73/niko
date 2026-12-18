@@ -14,10 +14,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.tools.document_control.errors import DocumentControlError  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.dependency import inspect_pdf_dependency  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.reader import validate_pdf_header_bytes  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.resource_limits import probe_job_object_support  # noqa: E402
+from niko.tools.document_control.errors import DocumentControlError  # noqa: E402
+from niko.tools.document_control.pdf.dependency import inspect_pdf_dependency  # noqa: E402
+from niko.tools.document_control.pdf.reader import validate_pdf_header_bytes  # noqa: E402
+from niko.tools.document_control.pdf.resource_limits import probe_job_object_support  # noqa: E402
 from tests.fixtures.documents.fixture_builder import build_document_sandbox  # noqa: E402
 
 

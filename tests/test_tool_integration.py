@@ -4,26 +4,26 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.application_registry.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.application_registry.models import (
     ApplicationLaunchResult,
     ApplicationLaunchStatus,
 )
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResultStatus,
     ToolRequest,
     TrustedInputSource,
 )
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.system_control.models import (
     SystemControlOperation,
     SystemControlResult,
     SystemControlStatus,
     SystemVerificationLevel,
 )
-from jarvis_lite.tools.window_management.models import (
+from niko.tools.window_management.models import (
     WindowActionResult,
     WindowActionStatus,
     WindowOperation,
@@ -31,7 +31,7 @@ from jarvis_lite.tools.window_management.models import (
 
 
 def test_registry_derived_contract_validation_and_dry_run_safety() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         reg = app.tool_registry
@@ -58,7 +58,7 @@ def test_registry_derived_contract_validation_and_dry_run_safety() -> None:
 
 
 def test_command_to_tool_executor_end_to_end_flows() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         # Integration A: chrome kholo -> apps.open -> ToolExecutor -> ApplicationToolService.open
@@ -69,7 +69,7 @@ def test_command_to_tool_executor_end_to_end_flows() -> None:
             status=ApplicationLaunchStatus.LAUNCHED_VERIFIED,
             message="Chrome launched.",
         )
-        with patch("jarvis_lite.tools.apps.ApplicationToolService.open", return_value=fake_app) as mock_open:
+        with patch("niko.tools.apps.ApplicationToolService.open", return_value=fake_app) as mock_open:
             r_cmd = app.command_service.process_text("chrome kholo")
         mock_open.assert_called_once()
         assert r_cmd.status == CommandResultStatus.SUCCESS
@@ -87,7 +87,7 @@ def test_command_to_tool_executor_end_to_end_flows() -> None:
             observed_value_after=40,
             safe_message="Volume set to 40%.",
         )
-        with patch("jarvis_lite.tools.system_control.audio_controller.AudioController.execute", return_value=fake_audio):
+        with patch("niko.tools.system_control.audio_controller.AudioController.execute", return_value=fake_audio):
             r_vol = app.command_service.process_text("volume 40 kar do")
         assert r_vol.status == CommandResultStatus.SUCCESS
         assert r_vol.data["verification"]["verified"] is True
@@ -107,7 +107,7 @@ def test_command_to_tool_executor_end_to_end_flows() -> None:
             status=WindowActionStatus.SUCCESS_VERIFIED,
             message="Focused Notepad.",
         )
-        with patch("jarvis_lite.tools.windows.WindowToolService.focus", return_value=fake_focus):
+        with patch("niko.tools.windows.WindowToolService.focus", return_value=fake_focus):
             r_foc = app.tool_executor.execute(ToolRequest(tool_id="windows.focus", arguments={"window_id": "W1"}), ctx)
         assert r_foc.status == ActionResultStatus.OK
         assert r_foc.outcome == ActionOutcome.VERIFIED
@@ -121,7 +121,7 @@ def test_command_to_tool_executor_end_to_end_flows() -> None:
             confirmation_id="c-123",
             message="Confirm close?",
         )
-        with patch("jarvis_lite.tools.windows.WindowToolService.close", return_value=fake_close_conf):
+        with patch("niko.tools.windows.WindowToolService.close", return_value=fake_close_conf):
             r_cls = app.tool_executor.execute(ToolRequest(tool_id="windows.close", arguments={"window_id": "W1"}), ctx)
         assert r_cls.status == ActionResultStatus.NEEDS_CONFIRMATION
         assert r_cls.confirmation_reference == "c-123"

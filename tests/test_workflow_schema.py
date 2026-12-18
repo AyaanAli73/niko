@@ -6,11 +6,11 @@ from copy import deepcopy
 
 import pytest
 
-from jarvis_lite.config.schema import WorkflowsConfig
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.workflow_control.errors import WorkflowControlError
-from jarvis_lite.tools.workflow_control.schema import (
+from niko.config.schema import WorkflowsConfig
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
+from niko.tools.workflow_control.errors import WorkflowControlError
+from niko.tools.workflow_control.schema import (
     parse_and_validate_workflow_dict,
     parse_workflow_json_bytes,
 )

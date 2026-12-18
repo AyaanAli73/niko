@@ -7,11 +7,11 @@ from dataclasses import dataclass
 
 import pytest
 
-from jarvis_lite.tools.input_control.errors import InputTargetError
-from jarvis_lite.tools.input_control.target_guard import InputTargetGuard
-from jarvis_lite.tools.window_management.models import WindowBounds, WindowInfo, WindowState
-from jarvis_lite.tools.window_management.resolver import WindowResolution
-from jarvis_lite.tools.windows_native.window_api import NativeWindowRecord
+from niko.tools.input_control.errors import InputTargetError
+from niko.tools.input_control.target_guard import InputTargetGuard
+from niko.tools.window_management.models import WindowBounds, WindowInfo, WindowState
+from niko.tools.window_management.resolver import WindowResolution
+from niko.tools.windows_native.window_api import NativeWindowRecord
 
 
 @dataclass

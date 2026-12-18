@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.editing.errors import TextControlError
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.audio_buffer import BoundedAudioBuffer
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT
+from niko.voice.audio_buffer import BoundedAudioBuffer
+from niko.voice.models import TARGET_CAPTURE_FORMAT
 
 
 class TestAudioBuffer(unittest.TestCase):

@@ -7,26 +7,26 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.tools.browser_control.models import (
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.tools.browser_control.models import (
     BrowserBackendInfo,
     BrowserCloseResult,
     BrowserNavigationStatus,
     BrowserSession,
     BrowserSessionStatus,
 )
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import (
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import (
     ActionOutcome,
     ActionResultStatus,
     ToolRequest,
     TrustedInputSource,
 )
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.schema_export import export_catalog
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
+from niko.tools.schema_export import export_catalog
 
 
 @pytest.mark.integration
@@ -51,7 +51,7 @@ def test_browser_tools_registered_with_clean_schemas_and_health(tmp_path: Path) 
     exported = export_catalog(reg)
     assert any(t["tool_id"] == "browser.navigate" for t in exported["tools"])
 
-    app = JarvisApplication(project_root=tmp_path)
+    app = NikoApplication(project_root=tmp_path)
     snap = app.initialize()
     try:
         report = run_health_check(project_root=tmp_path, config_manager=app._config_manager)
@@ -66,7 +66,7 @@ def test_browser_tools_registered_with_clean_schemas_and_health(tmp_path: Path) 
 
 @pytest.mark.integration
 def test_tool_executor_runs_browser_tools_and_app_shutdown_closes_owned_browser(tmp_path: Path) -> None:
-    app = JarvisApplication(project_root=tmp_path)
+    app = NikoApplication(project_root=tmp_path)
     app.initialize(
         runtime_overrides={
             "automation": {"enabled": True, "browser_enabled": True},

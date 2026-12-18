@@ -1,12 +1,12 @@
 # Phase 05, Part 5.1 — Rule-Based Fast Command Router
 
-- **Prompt ID**: `JARVIS-P05-001`
+- **Prompt ID**: `Niko-P05-001`
 - **Status**: Completed & Verified (`part_5_2_ready = true`, `local_ai_ready = false`)
 - **Runtime**: Python `3.14.4` x64 (`.venv`), zero additional runtime dependencies, zero AI model downloads, zero paid APIs.
 
 ## Implemented Scope
 
-1. **Core Brain Package (`jarvis_lite/brain/`)**:
+1. **Core Brain Package (`niko/brain/`)**:
    - `models.py`, `literal_parser.py`, `tokenizer.py`, `normalizer.py`, `number_parser.py`, `aliases.py`, `negation.py`, `clarification.py`, `ambiguity.py`, `fallback.py`, `schemas.py`, `validation.py`, `diagnostics.py`, `intent_catalog.py`, `rule_registry.py`, `rule_matcher.py`, `router.py`, and domain rule modules (`rules/general.py`, `applications.py`, `windows.py`, `audio.py`, `browser.py`, `files.py`, `documents.py`, `text.py`, `workflows.py`).
 2. **CLI, Service, Config & Health Integration**:
    - Added `[brain.router]` and `[brain.planner]` (`enabled = false`, `provider = "none"`) with mandatory immutable security checks.

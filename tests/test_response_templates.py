@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.responses.template_registry import (
+from niko.responses.template_registry import (
     ResponseVariationSelector,
     TemplateRegistry,
     render_safe_template,
@@ -57,7 +57,7 @@ class TestResponseTemplates(unittest.TestCase):
 
     def test_bounded_variation_avoids_immediate_repetition(self) -> None:
         reg = TemplateRegistry(templates_dir=Path("config/responses"))
-        from jarvis_lite.responses.models import ResponseKind
+        from niko.responses.models import ResponseKind
 
         tmpl = reg.select_template(
             response_kind=ResponseKind.ACKNOWLEDGEMENT,

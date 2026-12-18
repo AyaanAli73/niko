@@ -6,10 +6,10 @@ import argparse
 import json
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser_control.reliability.errors import RELIABILITY_ERROR_CODES
-from jarvis_lite.tools.browser_control.reliability.models import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser_control.reliability.errors import RELIABILITY_ERROR_CODES
+from niko.tools.browser_control.reliability.models import (
     FailureCategory,
     OperationStage,
     PageStateClassification,
@@ -45,7 +45,7 @@ def collect_failure_catalog() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS Lite browser failure classification & policies.")
+    parser = argparse.ArgumentParser(description="Inspect Niko browser failure classification & policies.")
     parser.add_argument("--codes", action="store_true", help="List Part 3.5 reliability error codes.")
     parser.add_argument("--categories", action="store_true", help="List failure categories.")
     parser.add_argument("--recovery-policies", action="store_true", help="Show active recovery policies.")
@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(rep, indent=2))
         return 0
-    print("JARVIS Lite — Browser Failure & Recovery Reference")
+    print("Niko — Browser Failure & Recovery Reference")
     if args.categories or not (args.codes or args.recovery_policies):
         print(f"Categories ({len(rep['categories'])}): {', '.join(rep['categories'])}")
     if args.codes or not (args.categories or args.recovery_policies):

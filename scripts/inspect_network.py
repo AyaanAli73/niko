@@ -6,12 +6,12 @@ import argparse
 import json
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser_control.reliability.connectivity_probe import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser_control.reliability.connectivity_probe import (
     NetworkDiagnosticsService,
 )
-from jarvis_lite.tools.browser_control.reliability.network_state import inspect_local_interfaces
+from niko.tools.browser_control.reliability.network_state import inspect_local_interfaces
 
 
 def collect_network_report(*, authorize_probe: bool = False, provider: str | None = None) -> dict[str, Any]:
@@ -55,7 +55,7 @@ def collect_network_report(*, authorize_probe: bool = False, provider: str | Non
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS Lite local network state and policies.")
+    parser = argparse.ArgumentParser(description="Inspect Niko local network state and policies.")
     parser.add_argument("--status", action="store_true", help="Show local interface observation (default).")
     parser.add_argument("--policies", action="store_true", help="Show configured [network] policies.")
     parser.add_argument("--capabilities", action="store_true", help="Show diagnostic capability boundaries.")
@@ -69,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(rep, indent=2))
         return 0
     obs = rep["local_observation"]
-    print("JARVIS Lite — Network Diagnostics (Part 3.5)")
+    print("Niko — Network Diagnostics (Part 3.5)")
     print(f"Interface Availability : {obs['interface_availability']} (active={obs['active_interface_count']}, non_loopback={obs['has_non_loopback']})")
     print(f"Classification         : {obs['connectivity_classification']} (confidence={obs['confidence']})")
     if args.policies or not (args.status or args.capabilities):

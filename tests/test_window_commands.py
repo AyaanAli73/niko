@@ -6,9 +6,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.window_management.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.window_management.models import (
     WindowActionResult,
     WindowActionStatus,
     WindowOperation,
@@ -17,7 +17,7 @@ from jarvis_lite.tools.window_management.models import (
 
 class TestWindowCommands(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = JarvisApplication()
+        self.app = NikoApplication()
         self.app.initialize()
 
     def tearDown(self) -> None:
@@ -48,7 +48,7 @@ class TestWindowCommands(unittest.TestCase):
                 status=WindowActionStatus.DRY_RUN_COMPLETED,
                 message="Dry-run ok.",
             )
-            with patch("jarvis_lite.tools.windows.WindowToolService._run_action", return_value=fake):
+            with patch("niko.tools.windows.WindowToolService._run_action", return_value=fake):
                 res = self.app.command_service.process_text(phrase)
             self.assertEqual(res.command_id, expected_cmd, f"Failed for: {phrase}")
             self.assertEqual(res.status, CommandResultStatus.SUCCESS)

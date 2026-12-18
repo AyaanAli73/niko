@@ -6,18 +6,18 @@ import threading
 
 import pytest
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.input_control.unicode_input import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.input_control.unicode_input import (
     chunk_utf16_units_safely,
     validate_and_encode_text,
 )
-from jarvis_lite.tools.text_control.models import GuiTextOutcome
-from jarvis_lite.tools.text_control.target_guard import FocusedControlDetails, GuiTextTargetGuard
-from jarvis_lite.tools.text_control.typing_service import GuiTypingService
-from jarvis_lite.tools.window_management.models import WindowBounds, WindowInfo, WindowState
-from jarvis_lite.tools.windows_native.input_api import SendInputOutcome
+from niko.tools.text_control.models import GuiTextOutcome
+from niko.tools.text_control.target_guard import FocusedControlDetails, GuiTextTargetGuard
+from niko.tools.text_control.typing_service import GuiTypingService
+from niko.tools.window_management.models import WindowBounds, WindowInfo, WindowState
+from niko.tools.windows_native.input_api import SendInputOutcome
 
 
 def _fake_win(*, hwnd: int = 101, app_id: str = "notepad", wcls: str = "Notepad", title: str = "Untitled - Notepad") -> WindowInfo:

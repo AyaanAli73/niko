@@ -7,12 +7,12 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from jarvis_lite.brain.local_model.resource_policy import HeavyWorkerCoordinator
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.resource_policy import acquire_stt_worker_resources
-from jarvis_lite.voice.recognition.vosk_asset_manager import (
+from niko.brain.local_model.resource_policy import HeavyWorkerCoordinator
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.resource_policy import acquire_stt_worker_resources
+from niko.voice.recognition.vosk_asset_manager import (
     import_offline_vosk_model,
     plan_vosk_model_preparation,
 )
@@ -20,7 +20,7 @@ from jarvis_lite.voice.recognition.vosk_asset_manager import (
 
 class TestVoskResources(unittest.TestCase):
     def test_unhashed_approval_and_zip_traversal_blocked(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             vcfg = snap.config.voice.vosk
@@ -54,7 +54,7 @@ class TestVoskResources(unittest.TestCase):
             app.shutdown()
 
     def test_heavy_worker_mutual_exclusion_blocks_concurrent_whisper_and_vosk(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

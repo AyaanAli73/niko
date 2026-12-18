@@ -8,9 +8,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.models import (
+from niko.config.manager import ConfigurationManager
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.models import (
     BrowserBackendType,
     BrowserLaunchResult,
     BrowserMode,
@@ -20,9 +20,9 @@ from jarvis_lite.tools.browser_control.models import (
     BrowserSessionStatus,
     BrowserVerificationLevel,
 )
-from jarvis_lite.tools.browser_control.search.errors import SearchContextError
-from jarvis_lite.tools.browser_control.search.models import SearchOutcome, SearchRequest
-from jarvis_lite.tools.browser_control.search.search_service import SearchToolService
+from niko.tools.browser_control.search.errors import SearchContextError
+from niko.tools.browser_control.search.models import SearchOutcome, SearchRequest
+from niko.tools.browser_control.search.search_service import SearchToolService
 
 
 def _fast_cfg(tmp_path: Path, **search_overrides) -> ConfigurationManager:

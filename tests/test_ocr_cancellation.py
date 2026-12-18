@@ -6,13 +6,13 @@ import sys
 import threading
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import ToolRiskLevel
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.vision.models import ObservationStatus
-from jarvis_lite.vision.ocr import OcrObservationService
-from jarvis_lite.vision.visual.models import ImageTransform
+from niko.config.manager import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import ToolRiskLevel
+from niko.tools.registry import ToolRegistry
+from niko.vision.models import ObservationStatus
+from niko.vision.ocr import OcrObservationService
+from niko.vision.visual.models import ImageTransform
 
 
 def test_cancel_event_stops_ocr_before_execution() -> None:

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.encoding import (
+from niko.tools.file_control.editing.encoding import (
     detect_and_decode_bytes,
     encode_text_bytes,
     validate_text_payload_unicode,
 )
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.file_control.editing.models import NewlineStyle
-from jarvis_lite.tools.file_control.editing.newline_policy import (
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.editing.models import NewlineStyle
+from niko.tools.file_control.editing.newline_policy import (
     detect_newline_style,
     normalize_inserted_fragment,
 )

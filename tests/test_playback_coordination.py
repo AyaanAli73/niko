@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.schema import VoiceAudioCoordinationConfig
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.tools.contracts import TrustedInputSource
-from jarvis_lite.voice.playback.microphone_coordinator import MicrophoneCoordinator
-from jarvis_lite.voice.speaker import SpeakerController
-from jarvis_lite.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.schema import VoiceAudioCoordinationConfig
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.tools.contracts import TrustedInputSource
+from niko.voice.playback.microphone_coordinator import MicrophoneCoordinator
+from niko.voice.speaker import SpeakerController
+from niko.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
+from niko.voice.tts import SpeechSynthesisService
 
 
 class _FakeWakeController:

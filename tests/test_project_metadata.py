@@ -6,13 +6,13 @@ import tomllib
 import unittest
 from pathlib import Path
 
-from jarvis_lite import project_info
+from niko import project_info
 
 
 class TestProjectMetadata(unittest.TestCase):
     def test_valid_metadata(self) -> None:
-        self.assertEqual(project_info.APP_NAME, "JARVIS Lite")
-        self.assertEqual(project_info.PROJECT_ID, "jarvis-lite")
+        self.assertEqual(project_info.APP_NAME, "Niko")
+        self.assertEqual(project_info.PROJECT_ID, "niko")
         self.assertEqual(project_info.REQUIRED_PYTHON, (3, 14))
 
     def test_version_matches_pyproject(self) -> None:

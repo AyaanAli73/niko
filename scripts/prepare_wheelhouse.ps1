@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Download compatible binary wheels for offline installation of JARVIS Lite.
+    Download compatible binary wheels for offline installation of Niko.
 #>
 [CmdletBinding()]
 param(

@@ -4,12 +4,12 @@
 Implement verified Windows document opening, approved handler/viewer inspection, basic OS document metadata, session-scoped document context tracking, and isolated, Win32 Job-Object-bounded offline PDF inspection, text extraction, and search.
 
 ## 2. Implemented Components
-- **Package (`jarvis_lite/tools/document_control/`)**:
+- **Package (`niko/tools/document_control/`)**:
   - `models.py`, `errors.py`, `document_types.py`, `eligibility.py`, `document_context.py`, `target_resolver.py`, `metadata.py`, `associations.py`, `viewer_registry.py`, `document_launcher.py`, `verification.py`, `tool_handlers.py`, `document_command_parser.py`
-- **Isolated PDF Worker (`jarvis_lite/tools/document_control/pdf/`)**:
+- **Isolated PDF Worker (`niko/tools/document_control/pdf/`)**:
   - `dependency.py`, `resource_limits.py`, `reader.py`, `page_ranges.py`, `metadata.py`, `extraction.py`, `text_search.py`, `worker.py`, `worker_manager.py`
 - **Facade, Tools, Commands, Health, & Fixtures**:
-  - `jarvis_lite/tools/documents.py`, `jarvis_lite/commands/handlers/document_commands.py`, `ToolRegistry` (`9` `documents.*` tools), `core/health.py` (`document_operations`, `pdf_extraction`)
+  - `niko/tools/documents.py`, `niko/commands/handlers/document_commands.py`, `ToolRegistry` (`9` `documents.*` tools), `core/health.py` (`document_operations`, `pdf_extraction`)
   - `requirements/documents.txt` (optional `pypdf==7.3.1`), `tests/fixtures/documents/` (`6` static `.pdf` binary fixtures + `fixture_builder.py`), `scripts/` CLIs (`inspect_document_tools.py`, `document_smoke_test.py`, `pdf_extraction_smoke_test.py`, `document_operations_quality_gate.py`)
 
 ## 3. Environment & Verification Notes

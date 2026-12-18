@@ -55,7 +55,7 @@ class TestFoundationQualityGate(unittest.TestCase):
     def test_collision_safe_report_saving(self) -> None:
         report = QualityReport(
             schema_version=1,
-            project="JARVIS Lite",
+            project="Niko",
             phase="01",
             part="1.5",
             timestamp="2026-12-10T10:00:00+00:00",

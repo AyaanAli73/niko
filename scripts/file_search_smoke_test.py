@@ -12,9 +12,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT  # noqa: E402
-from jarvis_lite.config.loader import build_config_from_dict, deep_merge  # noqa: E402
-from jarvis_lite.tools.files import FileToolService  # noqa: E402
+from niko.config.defaults import DEFAULT_CONFIG_DICT  # noqa: E402
+from niko.config.loader import build_config_from_dict, deep_merge  # noqa: E402
+from niko.tools.files import FileToolService  # noqa: E402
 from tests.fixtures.files.fixture_builder import build_synthetic_file_workspace  # noqa: E402
 
 

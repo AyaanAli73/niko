@@ -5,11 +5,11 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.playback.models import SpeechLifecycleState
-from jarvis_lite.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.playback.models import SpeechLifecycleState
+from niko.voice.synthesis import SpeechResult, SpeechWaveform, TtsSynthesisStatus
+from niko.voice.tts import SpeechSynthesisService
 
 
 def _fake_waveform() -> SpeechWaveform:
@@ -66,4 +66,4 @@ def test_shutdown_stops_active_workers_and_rejects_new_jobs(tmp_path: Path) -> N
     assert after.status == SpeechLifecycleState.SHUTTING_DOWN
 
     live_names = [t.name for t in threading.enumerate() if t.is_alive()]
-    assert not any(n.startswith("jarvis-tts-") for n in live_names)
+    assert not any(n.startswith("niko-tts-") for n in live_names)

@@ -1,4 +1,4 @@
-# JARVIS Lite — Clipboard Preservation & Safety Reference (Phase 04, Part 4.3)
+# Niko — Clipboard Preservation & Safety Reference (Phase 04, Part 4.3)
 
 ## 1. Policy Defaults
 Clipboard paste fallback (`text.type(..., use_clipboard_fallback=True)`) is **disabled by default**:

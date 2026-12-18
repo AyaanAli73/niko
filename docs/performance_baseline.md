@@ -1,4 +1,4 @@
-# JARVIS Lite Foundation Performance Baseline
+# Niko Foundation Performance Baseline
 
 ## Test Environment
 - **Runtime**: Python 3.14.4 (64-bit, `.venv`)
@@ -19,7 +19,7 @@
 | Shutdown cleanup | `0.31 ms` | — | Clean handler flush/close |
 
 ## Storage Footprint (Measured)
-- `jarvis_lite/`: `0.34 MiB`
+- `niko/`: `0.34 MiB`
 - `diagnostics/`: `0.13 MiB`
 - `tests/`: `0.22 MiB`
 - `docs/`: `0.02 MiB`

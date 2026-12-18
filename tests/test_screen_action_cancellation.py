@@ -5,8 +5,8 @@ from __future__ import annotations
 import threading
 from dataclasses import replace
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import (
     CanonicalControlType,
     ControlState,
     ElementIdentityEvidence,
@@ -16,7 +16,7 @@ from jarvis_lite.vision.models import (
     UIElementObservation,
     WindowObservation,
 )
-from jarvis_lite.vision.observer import ScreenObserverService
+from niko.vision.observer import ScreenObserverService
 
 
 def test_cancel_event_prevents_discovery_and_execution() -> None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from jarvis_lite.vision.verification import (
+from niko.vision.verification import (
     ComparisonOperator,
     ComparisonStatus,
     ExpectationKind,

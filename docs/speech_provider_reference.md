@@ -1,7 +1,7 @@
 # Speech Recognition Provider Registry & Fallback Policies (Phase 06, Part 6.5)
 
 ## 1. Registered Providers
-Managed through `SpeechProviderRegistry` (`jarvis_lite/voice/recognition/provider_registry.py`):
+Managed through `SpeechProviderRegistry` (`niko/voice/recognition/provider_registry.py`):
 - `whisper_cpp` (Default): Multilingual (`auto`, `en`, `hi`), Hinglish code-switching supported, standalone CPU `whisper-cli.exe` (`MIT`).
 - `vosk_hi`: Optional single-language Hindi (`hi`), no Hinglish guarantee (`Apache-2.0`).
 - `vosk_en_us`: Optional single-language US English (`en-us`), partial preview isolation (`Apache-2.0`).

@@ -8,10 +8,10 @@ import sys
 import unittest
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.synthesis.models import SpeechResult, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.waveform_validation import validate_and_pack_waveform
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.voice.synthesis.models import SpeechResult, TtsSynthesisStatus
+from niko.voice.synthesis.waveform_validation import validate_and_pack_waveform
 
 
 class TestTtsPrivacyAndIntegration(unittest.TestCase):
@@ -30,7 +30,7 @@ class TestTtsPrivacyAndIntegration(unittest.TestCase):
             {"voice": {"tts": {"playback": {"modify_system_volume": True}}}},
         ]
         for ov in unsafe:
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             with self.assertRaises(Exception, msg=f"Expected config lock rejection for {ov}"):
                 app.initialize(runtime_overrides=ov)
 
@@ -52,7 +52,7 @@ class TestTtsPrivacyAndIntegration(unittest.TestCase):
         self.assertNotIn("waveform", safe)
         self.assertNotIn("pcm16_bytes", safe)
 
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         app.initialize()
         try:
             st = app.command_service.process_text("tts status")

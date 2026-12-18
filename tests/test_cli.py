@@ -1,4 +1,4 @@
-"""Tests for CLI entry point (`python -m jarvis_lite` and `scripts.jarvis_cli`)."""
+"""Tests for CLI entry point (`python -m niko` and `scripts.niko_cli`)."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import json
 import unittest
 from io import StringIO
 
-from jarvis_lite.interface.cli import main as cli_main
-from jarvis_lite.project_info import VERSION
+from niko.interface.cli import main as cli_main
+from niko.project_info import VERSION
 
 
 class TestCLI(unittest.TestCase):

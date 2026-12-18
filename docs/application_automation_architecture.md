@@ -1,7 +1,7 @@
 # Application Automation Architecture (Phase 02, Part 2.1)
 
 ## Pipeline
-`User Input` → `CommandService` (normalize, parse, route, validate) → `apps.open` / `apps.list` / `apps.info` / `apps.status` → `ApplicationToolService` (`jarvis_lite/tools/apps.py`) → `ApplicationResolver` → `ApplicationRegistry` & `ApplicationDiscoverer` → `validate_executable_target` → `ApplicationLauncher` → `LaunchVerifier` (`psutil` + `ctypes` Win32 `EnumWindows`).
+`User Input` → `CommandService` (normalize, parse, route, validate) → `apps.open` / `apps.list` / `apps.info` / `apps.status` → `ApplicationToolService` (`niko/tools/apps.py`) → `ApplicationResolver` → `ApplicationRegistry` & `ApplicationDiscoverer` → `validate_executable_target` → `ApplicationLauncher` → `LaunchVerifier` (`psutil` + `ctypes` Win32 `EnumWindows`).
 
 ## Security Boundaries
 - User text never reaches `shell=True`, `cmd.exe`, or `powershell.exe`.

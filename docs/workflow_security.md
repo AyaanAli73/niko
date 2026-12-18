@@ -1,4 +1,4 @@
-# JARVIS Lite — Workflow Security Boundaries (Phase 04, Part 4.5)
+# Niko — Workflow Security Boundaries (Phase 04, Part 4.5)
 
 ## 1. Trusted Definition & Template Governance
 - **Trusted Sources (`loader.py`)**: Built-in definitions load strictly from `config/workflows/*.json`; optional custom definitions stay disabled (`custom_workflows_enabled = false`) and refuse `downloads`, `temp`, `..`, or arbitrary filesystem paths.
@@ -21,4 +21,4 @@ Permanently refuses disabling or weakening:
 ## 3. Execution & Privilege Isolation
 - Inner step `ExecutionContext` always carries `TrustedInputSource.WORKFLOW` (`permissions.py` forces confirmation on `DISRUPTIVE` operations and maintains every per-root and per-tool permission gate).
 - Confirmation challenges (`wfconf_*`) bind strictly to `(session_id, workflow_id, workflow_version, plan_hash, parameter_hash, ttl)` and fail with `WORKFLOW_PLAN_STALE` if definitions or parameters change after preview.
-- Workflow logs (`jarvis_lite.workflows`) record run/step IDs, tool IDs, outcomes, and timings only — omitting private project names, full absolute paths, and template/source contents.
+- Workflow logs (`niko.workflows`) record run/step IDs, tool IDs, outcomes, and timings only — omitting private project names, full absolute paths, and template/source contents.

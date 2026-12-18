@@ -6,8 +6,8 @@
 {"case_id": "norm_006", "locale": "en", "raw_transcript": "Open VS Code.", "execution_allowed": false, "expected_tool_id": "apps.open"}
 {"case_id": "norm_007", "locale": "en", "raw_transcript": "Open Paint.", "execution_allowed": false, "expected_tool_id": "apps.open"}
 {"case_id": "norm_008", "locale": "en", "raw_transcript": "Open Task Manager.", "execution_allowed": false, "expected_tool_id": "apps.open"}
-{"case_id": "norm_009", "locale": "hinglish", "raw_transcript": "Jarvis, Chrome open karo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
-{"case_id": "norm_010", "locale": "hinglish", "raw_transcript": "Jarvis, browser khol do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_009", "locale": "hinglish", "raw_transcript": "Niko, Chrome open karo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_010", "locale": "hinglish", "raw_transcript": "Niko, browser khol do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
 {"case_id": "norm_011", "locale": "hinglish", "raw_transcript": "Notepad kholo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
 {"case_id": "norm_012", "locale": "hinglish", "raw_transcript": "Calculator open kar do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
 {"case_id": "norm_013", "locale": "hinglish", "raw_transcript": "Edge chalu karo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
@@ -93,7 +93,7 @@
 {"case_id": "norm_093", "locale": "en", "raw_transcript": "Search YouTube for Python tutorial", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Python tutorial"}
 {"case_id": "norm_094", "locale": "en", "raw_transcript": "Search YouTube for Blender geometry nodes", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Blender geometry nodes"}
 {"case_id": "norm_095", "locale": "hinglish", "raw_transcript": "YouTube par Blender animation tutorial search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Blender animation tutorial"}
-{"case_id": "norm_096", "locale": "hinglish", "raw_transcript": "YouTube par Jarvis AI tutorial search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Jarvis AI tutorial"}
+{"case_id": "norm_096", "locale": "hinglish", "raw_transcript": "YouTube par Niko AI tutorial search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Niko AI tutorial"}
 {"case_id": "norm_097", "locale": "hinglish", "raw_transcript": "YouTube par lofi study music search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "lofi study music"}
 {"case_id": "norm_098", "locale": "hinglish", "raw_transcript": "Google par Ayan Sharma portfolio search karo", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "Ayan Sharma portfolio"}
 {"case_id": "norm_099", "locale": "hinglish", "raw_transcript": "Google par open Chrome error fix search karo", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "open Chrome error fix"}

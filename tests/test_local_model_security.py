@@ -8,22 +8,22 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.brain.local_model.asset_manager import (
+from niko.brain.local_model.asset_manager import (
     download_verified_file,
     prepare_and_install_assets,
 )
-from jarvis_lite.brain.local_model.diagnostics import log_model_event
-from jarvis_lite.brain.local_model.errors import (
+from niko.brain.local_model.diagnostics import log_model_event
+from niko.brain.local_model.errors import (
     MODEL_DOWNLOAD_NOT_AUTHORIZED,
     MODEL_INVALID_DOWNLOAD_SOURCE,
     MODEL_RESPONSE_INVALID,
     LocalModelError,
 )
-from jarvis_lite.brain.local_model.manifest import load_manifest
-from jarvis_lite.brain.local_model.response_parser import parse_chat_completion_response
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
+from niko.brain.local_model.manifest import load_manifest
+from niko.brain.local_model.response_parser import parse_chat_completion_response
+from niko.config.errors import ConfigurationValidationError
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
 
 
 def test_download_requires_explicit_authorization_and_https_official_host(tmp_path: Path) -> None:

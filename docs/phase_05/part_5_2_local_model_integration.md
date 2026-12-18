@@ -1,10 +1,10 @@
 # Phase 05, Part 5.2 — Qwen2.5-0.5B-Instruct GGUF & llama.cpp CPU Integration
 
-**Task ID:** `JARVIS-P05-002`
+**Task ID:** `Niko-P05-002`
 **Status:** Implemented and operationally verified on Windows 11 x64 CPU (`AVX2`).
 
 ## 1. Delivered Modules & Capabilities
-- **Local Model Package (`jarvis_lite/brain/local_model/`)**:
+- **Local Model Package (`niko/brain/local_model/`)**:
   - `models.py`, `errors.py`: Typed `ModelManifest`, `LocalAssetReceipt`, `AssetVerificationReport`, `CpuCompatibilityReport`, `RuntimeInspection`, `CpuProfileSettings`, `InferenceRequest`, `InferenceResult`, `ModelLifecycleState`, `GenerationMode`, and standardized `MODEL_*` error codes.
   - `manifest.py`: Validates pinned `models/manifest.example.json` (official HTTPS URLs, 64-hex SHA-256 digests, commit SHA pinning, relative-path confinement, forbidden keys).
   - `integrity.py`: Uses non-following `os.lstat` / `reparse_guard.py`, streaming 1 MiB SHA-256 hashing, GGUF magic header (`GGUF` v2/v3) checks, and `.part`/`.tmp` blocking.
@@ -15,11 +15,11 @@
   - `local_client.py`: Standard-library `http.client` client exclusively targeting `127.0.0.1` (`/health`, `/v1/models`, `/tokenize`, `/v1/chat/completions`), blocking redirects and oversized payloads.
   - `prompt_builder.py`, `token_budget.py`, `response_parser.py`, `cancellation.py`, `lifecycle.py`, `diagnostics.py`, `inference_service.py`: Role-separated prompt messages, Devanagari/Latin UTF-8 token budgeting, `tool_calls` rejection, cooperative cancellation, idle timer unloading, and prompt-free logging.
 - **Hybrid Integration**:
-  - `jarvis_lite/brain/model_provider.py` (`LlamaCppLocalProvider`) & `jarvis_lite/brain/planner.py` (`create_planner_provider`) wired into `BrainRouter`.
-  - Trusted lifecycle commands (`model status`, `model load`, `model unload`, `local ai band karo`, `model test`) in `jarvis_lite/commands/handlers/model_commands.py`.
-  - `--model-preview` preview-only CLI flag in `jarvis_lite/interface/cli.py`.
-  - Clean `planner_provider.shutdown()` during `JarvisApplication.shutdown()`.
-  - Non-loading `local_ai` evaluation in `jarvis_lite/core/health.py` (`doctor`).
+  - `niko/brain/model_provider.py` (`LlamaCppLocalProvider`) & `niko/brain/planner.py` (`create_planner_provider`) wired into `BrainRouter`.
+  - Trusted lifecycle commands (`model status`, `model load`, `model unload`, `local ai band karo`, `model test`) in `niko/commands/handlers/model_commands.py`.
+  - `--model-preview` preview-only CLI flag in `niko/interface/cli.py`.
+  - Clean `planner_provider.shutdown()` during `NikoApplication.shutdown()`.
+  - Non-loading `local_ai` evaluation in `niko/core/health.py` (`doctor`).
 - **Diagnostics, Preparation, Smoke, Benchmark & Gate Scripts**:
   - `scripts/inspect_local_model.py`, `scripts/prepare_local_model.py`, `scripts/local_model_smoke_test.py`, `scripts/benchmark_local_model.py`, `scripts/local_model_quality_gate.py`.
 

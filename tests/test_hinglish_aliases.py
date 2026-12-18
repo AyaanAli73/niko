@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.normalization.models import NormalizationStatus
-from jarvis_lite.voice.transcript_normalizer import VoiceTranscriptNormalizer
+from niko.voice.normalization.models import NormalizationStatus
+from niko.voice.transcript_normalizer import VoiceTranscriptNormalizer
 
 
 class TestHinglishAliases(unittest.TestCase):
@@ -21,7 +21,7 @@ class TestHinglishAliases(unittest.TestCase):
             ("कैलकुलेटर खोलो।", "calculator", True),
             ("एज खोलो।", "microsoft_edge", True),
             ("फाइल एक्सप्लोरर खोलो।", "file_explorer", True),
-            ("Jarvis, browser khol do.", "google_chrome", True),
+            ("Niko, browser khol do.", "google_chrome", True),
             ("ब्लेंडर खोलो।", "blender", False),
         )
         for text, canon_id, is_reg in expected_apps:

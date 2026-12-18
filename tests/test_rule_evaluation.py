@@ -4,19 +4,19 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.brain.evaluation.corpus_loader import load_split_corpus
-from jarvis_lite.brain.evaluation.evaluation_runner import select_scope_records
-from jarvis_lite.brain.evaluation.metrics import compute_suite_metrics
-from jarvis_lite.brain.evaluation.models import EvaluationScope
-from jarvis_lite.brain.evaluation.rule_evaluator import evaluate_rules_only
-from jarvis_lite.brain.models import RoutingDecisionStatus, RoutingRequest
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.evaluation.corpus_loader import load_split_corpus
+from niko.brain.evaluation.evaluation_runner import select_scope_records
+from niko.brain.evaluation.metrics import compute_suite_metrics
+from niko.brain.evaluation.models import EvaluationScope
+from niko.brain.evaluation.rule_evaluator import evaluate_rules_only
+from niko.brain.models import RoutingDecisionStatus, RoutingRequest
+from niko.brain.router import BrainRouter
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.registry import CommandRegistry
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def _make_router() -> BrainRouter:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.text_normalization.hindi_numbers import (
+from niko.voice.text_normalization.hindi_numbers import (
     HINDI_0_TO_100,
     int_to_hindi_words,
     numeric_string_to_hindi,

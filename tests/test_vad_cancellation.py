@@ -7,12 +7,12 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.models import CaptureRequest
-from jarvis_lite.voice.vad import DetectorState, StopReason, VoiceActivityService
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.models import CaptureRequest
+from niko.voice.vad import DetectorState, StopReason, VoiceActivityService
 from tests.fixtures.audio.fixture_builder import build_vad_scenario, generate_sine_pcm
 
 

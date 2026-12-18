@@ -1,8 +1,8 @@
 # Phase 01, Part 1.3 — Configuration, Resource Budgets, Logging & Diagnostics
 
 ## Implemented Components
-- `jarvis_lite/config/`: `errors.py`, `schema.py`, `defaults.py`, `profiles.py`, `paths.py`, `loader.py`, `validator.py`, `manager.py`.
-- `jarvis_lite/core/`: `logging_setup.py`, `resource_budget.py`, `health.py`.
+- `niko/config/`: `errors.py`, `schema.py`, `defaults.py`, `profiles.py`, `paths.py`, `loader.py`, `validator.py`, `manager.py`.
+- `niko/core/`: `logging_setup.py`, `resource_budget.py`, `health.py`.
 - `config/`: `config.example.toml`, `config.toml`.
 - `scripts/`: `check_config.py`, `doctor.py`.
 

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from jarvis_lite.agent.plan_schema import PlanStep
-from jarvis_lite.agent.retry_policy import evaluate_retry_eligibility
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.plan_schema import PlanStep
+from niko.agent.retry_policy import evaluate_retry_eligibility
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.contracts import ActionOutcome, ActionResult, ActionResultStatus
+from niko.tools.registry import ToolRegistry
 
 
 def test_read_only_allows_one_retry_and_side_effect_never_retries() -> None:

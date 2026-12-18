@@ -5,16 +5,16 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.synthesis.kokoro_provider import BaseTtsProvider
-from jarvis_lite.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
-from jarvis_lite.voice.synthesis.sapi_provider import (
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.synthesis.kokoro_provider import BaseTtsProvider
+from niko.voice.synthesis.models import SpeechRequest, SpeechResult, TtsSynthesisStatus
+from niko.voice.synthesis.sapi_provider import (
     SapiVoiceInfo,
     WindowsSapiProvider,
     probe_sapi_availability,
 )
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.voice.tts import SpeechSynthesisService
 
 
 class _UnavailableKokoroStub(BaseTtsProvider):
@@ -42,7 +42,7 @@ class TestSapiProvider(unittest.TestCase):
         self.assertTrue(ok)
         self.assertGreaterEqual(len(voices), 1)
         # Host Windows typically lacks Hindi desktop SAPI voice; confirm honest handling either way
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "provider": "windows_sapi"}}})
         try:
             sapi = WindowsSapiProvider(config=snap.config)
@@ -64,7 +64,7 @@ class TestSapiProvider(unittest.TestCase):
             app.shutdown()
 
     def test_missing_hindi_sapi_falls_back_to_text_only_in_auto_mode(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "provider": "auto"}}})
         try:
             en_only_sapi = WindowsSapiProvider(

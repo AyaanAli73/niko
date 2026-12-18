@@ -1,7 +1,7 @@
 # Voice Activity Detection (Phase 06, Part 6.2)
 
 ## Overview
-`jarvis_lite/voice/vad.py` (`jarvis_lite/voice/activity/`) implements lightweight, CPU-only adaptive voice activity detection (VAD) and segmentation without NumPy, `audioop`, PyTorch, or downloaded neural VAD models.
+`niko/voice/vad.py` (`niko/voice/activity/`) implements lightweight, CPU-only adaptive voice activity detection (VAD) and segmentation without NumPy, `audioop`, PyTorch, or downloaded neural VAD models.
 
 ## Signal Processing Pipeline
 1. **Canonical Input Contract**: Expects `16000 Hz / 1 channel / little-endian int16` PCM (reusing Part 6.1's verified downmixer & anti-aliased windowed-sinc resampler when native devices capture at `44.1 kHz` or `48 kHz`).

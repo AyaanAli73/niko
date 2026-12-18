@@ -18,11 +18,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.resource_budget import MIB  # noqa: E402
-from jarvis_lite.voice.activity.endpoint_detector import EndpointDetector  # noqa: E402
-from jarvis_lite.voice.activity.frame_splitter import FrameSplitter  # noqa: E402
-from jarvis_lite.voice.vad import VoiceActivityService  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.resource_budget import MIB  # noqa: E402
+from niko.voice.activity.endpoint_detector import EndpointDetector  # noqa: E402
+from niko.voice.activity.frame_splitter import FrameSplitter  # noqa: E402
+from niko.voice.vad import VoiceActivityService  # noqa: E402
 from tests.fixtures.audio.fixture_builder import build_vad_scenario  # noqa: E402
 
 
@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
         res = rep["resources"]
         ev = rep["synthetic_evaluation"]
         print("=" * 68)
-        print("  JARVIS LITE - VOICE ACTIVITY DETECTION BENCHMARK (PART 6.2)")
+        print("  Niko LITE - VOICE ACTIVITY DETECTION BENCHMARK (PART 6.2)")
         print("=" * 68)
         print(f"Frame Median / P95 : {lat['frame_median_ms']} ms / {lat['frame_p95_ms']} ms (budget {lat['frame_interval_budget_ms']} ms)")
         print(f"Utterance / RTF    : {lat['utterance_median_ms']} ms / {lat['real_time_factor']} RTF")

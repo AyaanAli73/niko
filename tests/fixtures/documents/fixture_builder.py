@@ -6,11 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.config.schema import DocumentsConfig, FilesConfig, PerformanceConfig
-from jarvis_lite.tools.documents import DocumentToolService
-from jarvis_lite.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.config.schema import DocumentsConfig, FilesConfig, PerformanceConfig
+from niko.tools.documents import DocumentToolService
+from niko.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS
 
 
 def _pdf_escape(text: str) -> str:
@@ -152,9 +152,9 @@ def populate_document_fixtures(target_dir: Path) -> dict[str, Path]:
         "sample_text",
         "sample_text.pdf",
         build_minimal_pdf_bytes(
-            ["Hello JARVIS Lite PDF test document.\nPython desktop automation offline."],
+            ["Hello Niko PDF test document.\nPython desktop automation offline."],
             title="Sample Text PDF",
-            author="JARVIS Test Fixture",
+            author="Niko Test Fixture",
             subject="Single page offline test",
         ),
     )
@@ -163,7 +163,7 @@ def populate_document_fixtures(target_dir: Path) -> dict[str, Path]:
         "sample_multipage.pdf",
         build_minimal_pdf_bytes(
             [
-                "Page 1: Introduction to JARVIS Lite.\nOffline architecture overview.",
+                "Page 1: Introduction to Niko.\nOffline architecture overview.",
                 "Page 2: Python integration and Windows controls.\nSecond page target text.",
                 "Page 3: Conclusion and Python search test.\nEnd of multipage fixture.",
             ],
@@ -208,7 +208,7 @@ def populate_document_fixtures(target_dir: Path) -> dict[str, Path]:
             title="Untrusted Prompt Text",
         ),
     )
-    _w("notes_txt", "notes.txt", b"Local plain-text notes document.\r\nHello JARVIS.\r\n")
+    _w("notes_txt", "notes.txt", b"Local plain-text notes document.\r\nHello Niko.\r\n")
     _w("readme_md", "readme.md", b"# Local Markdown\r\nRead-only viewer fixture.\r\n")
     _w("script_py", "helper.py", b"print('source file')\n")
     return files

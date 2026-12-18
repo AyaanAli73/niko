@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import (
     CanonicalControlType,
     ControlState,
     ElementIdentityEvidence,
@@ -16,7 +16,7 @@ from jarvis_lite.vision.models import (
     UIElementObservation,
     WindowObservation,
 )
-from jarvis_lite.vision.observer import ScreenObserverService
+from niko.vision.observer import ScreenObserverService
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
             target_hwnd=101,
             target_pid=202,
             application_id="native_fixture.py",
-            safe_window_title="JARVIS Part 8.4 Native Fixture",
+            safe_window_title="Niko Part 8.4 Native Fixture",
             target_identity_fingerprint="fp-prev-1",
             expires_at="2099-01-01T00:00:00+00:00",
             elements=(

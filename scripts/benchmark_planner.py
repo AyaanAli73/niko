@@ -15,15 +15,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.local_model.inference_service import LocalModelService  # noqa: E402
-from jarvis_lite.brain.planning import StructuredPlannerOrchestrator  # noqa: E402
-from jarvis_lite.brain.planning.catalog_selector import CandidateSelector  # noqa: E402
-from jarvis_lite.brain.planning.prompt_builder import PlannerPromptBuilder  # noqa: E402
-from jarvis_lite.brain.planning.proposal_validator import ProposalValidator  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.brain.local_model.inference_service import LocalModelService  # noqa: E402
+from niko.brain.planning import StructuredPlannerOrchestrator  # noqa: E402
+from niko.brain.planning.catalog_selector import CandidateSelector  # noqa: E402
+from niko.brain.planning.prompt_builder import PlannerPromptBuilder  # noqa: E402
+from niko.brain.planning.proposal_validator import ProposalValidator  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 
 def run_benchmark(*, quick: bool = False, save_report: bool = False) -> dict[str, Any]:
@@ -193,7 +193,7 @@ def run_benchmark(*, quick: bool = False, save_report: bool = False) -> dict[str
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Benchmark JARVIS Lite Part 5.3 structured planner.")
+    parser = argparse.ArgumentParser(description="Benchmark Niko Part 5.3 structured planner.")
     parser.add_argument("--quick", action="store_true", help="Evaluate first 6 planner cases quickly.")
     parser.add_argument("--json", action="store_true", help="Output JSON.")
     parser.add_argument("--save-report", action="store_true", help="Save JSON report to data/diagnostics/planner_benchmark.json.")

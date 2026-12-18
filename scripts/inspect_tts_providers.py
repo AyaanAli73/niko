@@ -6,9 +6,9 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.synthesis import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.synthesis import (
     FallbackPolicyCoordinator,
     ProviderQualificationRegistry,
     TtsProviderRegistry,
@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(payload, indent=2))
         return 0
 
-    print("JARVIS Lite — TTS Provider Qualification (Part 7.5)")
+    print("Niko — TTS Provider Qualification (Part 7.5)")
     for pid, rec in records.items():
         print(
             f"  {pid:14s} | status={rec.qualification_status.value:26s} | "

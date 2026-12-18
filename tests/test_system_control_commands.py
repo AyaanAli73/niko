@@ -6,9 +6,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.system_control.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.system_control.models import (
     SystemControlOperation,
     SystemControlResult,
     SystemControlStatus,
@@ -18,7 +18,7 @@ from jarvis_lite.tools.system_control.models import (
 
 class TestSystemControlCommands(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = JarvisApplication()
+        self.app = NikoApplication()
         self.app.initialize()
 
     def tearDown(self) -> None:
@@ -56,7 +56,7 @@ class TestSystemControlCommands(unittest.TestCase):
                 safe_message="Mocked audio result.",
             )
             with patch(
-                "jarvis_lite.tools.system_control.audio_controller.AudioController.execute",
+                "niko.tools.system_control.audio_controller.AudioController.execute",
                 return_value=fake,
             ):
                 res = self.app.command_service.process_text(phrase)
@@ -91,7 +91,7 @@ class TestSystemControlCommands(unittest.TestCase):
         self.assertEqual(r_bare.status, CommandResultStatus.INVALID_INPUT)
 
         # Part 2.3 literal text payload must NOT execute audio.set_volume
-        with patch("jarvis_lite.tools.audio.AudioToolService.set_volume") as mock_vol:
+        with patch("niko.tools.audio.AudioToolService.set_volume") as mock_vol:
             r_type = self.app.command_service.process_text('type "volume 40" into notepad --dry-run')
             self.assertEqual(r_type.command_id, "keyboard.type_text")
             mock_vol.assert_not_called()

@@ -1,4 +1,4 @@
-# JARVIS Lite — System Controls Architecture
+# Niko — System Controls Architecture
 
 ## Layered Flow
 ```

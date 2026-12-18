@@ -15,10 +15,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.local_model.inference_service import LocalModelService  # noqa: E402
-from jarvis_lite.brain.local_model.models import GenerationMode, InferenceRequest  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
+from niko.brain.local_model.inference_service import LocalModelService  # noqa: E402
+from niko.brain.local_model.models import GenerationMode, InferenceRequest  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
 
 
 def _find_managed_server_pids(runtime_dir: Path) -> list[int]:

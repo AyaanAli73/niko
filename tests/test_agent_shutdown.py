@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.errors import AgentError
-from jarvis_lite.agent.state import AgentState
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
+from niko.agent.controller import AgentController
+from niko.agent.errors import AgentError
+from niko.agent.state import AgentState
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
 
 
 def test_shutdown_rejects_new_jobs_and_application_wires_agent(tmp_path) -> None:
@@ -39,7 +39,7 @@ def test_shutdown_rejects_new_jobs_and_application_wires_agent(tmp_path) -> None
 
 
 def test_jarvis_application_initializes_and_shuts_down_agent_controller() -> None:
-    app = JarvisApplication()
+    app = NikoApplication()
     app.initialize()
     try:
         assert app.agent_controller.state == AgentState.IDLE

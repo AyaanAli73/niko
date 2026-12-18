@@ -6,12 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.tools.application_registry.errors import ExecutableValidationError
-from jarvis_lite.tools.application_registry.models import (
+from niko.tools.application_registry.errors import ExecutableValidationError
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
 )
-from jarvis_lite.tools.application_registry.validation import (
+from niko.tools.application_registry.validation import (
     validate_executable_target,
     validate_fixed_arguments,
 )

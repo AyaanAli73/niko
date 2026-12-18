@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.responses import (
+from niko.core.application import NikoApplication
+from niko.responses import (
     PersonalityRegistry,
     resolve_address_tokens,
     validate_custom_address,
@@ -40,10 +40,10 @@ class TestPersonalityRegistry(unittest.TestCase):
         self.assertEqual(comma, ", Boss")
 
         # Switching personality/address never changes security/tool permissions
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap_before = app.initialize()
         try:
-            app2 = JarvisApplication(project_root=Path("."))
+            app2 = NikoApplication(project_root=Path("."))
             snap_after = app2.initialize(
                 runtime_overrides={"personality": {"preset": "friendly", "addressing_style": "none"}}
             )

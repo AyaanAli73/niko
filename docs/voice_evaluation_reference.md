@@ -1,9 +1,9 @@
 # Multilingual Voice Evaluation & Idle Resource Benchmarks (Phase 06, Part 6.5)
 
 ## 1. Canonical 10-Command Quiet & Noise Corpus
-Defined in `jarvis_lite/voice/evaluation/corpus_loader.py` (`CANONICAL_PHASE_06_TEN_COMMANDS`):
+Defined in `niko/voice/evaluation/corpus_loader.py` (`CANONICAL_PHASE_06_TEN_COMMANDS`):
 1. `Open Chrome.`
-2. `Jarvis, browser khol do.`
+2. `Niko, browser khol do.`
 3. `Volume chalis kar do.`
 4. `Volume pachas kar do.`
 5. `Chrome mat kholo.`

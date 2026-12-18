@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import threading
 
-from jarvis_lite.tools.display import DisplayToolService
-from jarvis_lite.tools.system_control.brightness_controller import BrightnessController
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.display import DisplayToolService
+from niko.tools.system_control.brightness_controller import BrightnessController
+from niko.tools.system_control.models import (
     SystemControlOperation,
     SystemControlRequest,
     SystemControlStatus,
     SystemVerificationLevel,
 )
-from jarvis_lite.tools.windows_native.display_backend import RawDisplayBrightness
+from niko.tools.windows_native.display_backend import RawDisplayBrightness
 
 
 class _MockDisplayBackend:

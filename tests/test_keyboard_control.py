@@ -4,22 +4,22 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.input_control.emergency_stop import EmergencyStopController
-from jarvis_lite.tools.input_control.errors import InputTargetError, InputValidationError
-from jarvis_lite.tools.input_control.input_state import InputStateTracker
-from jarvis_lite.tools.input_control.keyboard import KeyboardController
-from jarvis_lite.tools.input_control.models import (
+from niko.tools.input_control.emergency_stop import EmergencyStopController
+from niko.tools.input_control.errors import InputTargetError, InputValidationError
+from niko.tools.input_control.input_state import InputStateTracker
+from niko.tools.input_control.keyboard import KeyboardController
+from niko.tools.input_control.models import (
     InputActionRequest,
     InputActionStatus,
     InputOperation,
 )
-from jarvis_lite.tools.window_management.models import (
+from niko.tools.window_management.models import (
     MonitorInfo,
     WindowBounds,
     WindowInfo,
     WindowState,
 )
-from jarvis_lite.tools.windows_native.input_api import SendInputOutcome
+from niko.tools.windows_native.input_api import SendInputOutcome
 
 
 class _FakeMonitors:

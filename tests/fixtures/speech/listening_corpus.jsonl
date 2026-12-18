@@ -1,4 +1,4 @@
-{"case_id": "en_01", "source_text": "Good morning, sir. Jarvis is ready.", "locale": "en", "response_kind": "GREETING", "expected_semantic_facts": ["jarvis", "ready"], "evaluation_split": "tuning"}
+{"case_id": "en_01", "source_text": "Good morning, sir. Niko is ready.", "locale": "en", "response_kind": "GREETING", "expected_semantic_facts": ["niko", "ready"], "evaluation_split": "tuning"}
 {"case_id": "en_02", "source_text": "Sure, I can do that.", "locale": "en", "response_kind": "ACKNOWLEDGEMENT", "expected_semantic_facts": ["sure"], "evaluation_split": "tuning"}
 {"case_id": "en_03", "source_text": "Google Chrome is open.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["chrome", "open"], "evaluation_split": "eval"}
 {"case_id": "en_04", "source_text": "Visual Studio Code is ready.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["visual studio code", "ready"], "evaluation_split": "eval"}

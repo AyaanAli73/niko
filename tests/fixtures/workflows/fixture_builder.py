@@ -6,10 +6,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.loader import build_config_from_dict
-from jarvis_lite.config.schema import EffectiveConfigSnapshot
-from jarvis_lite.tools.application_registry.models import (
+from niko.config.defaults import get_default_config_dict
+from niko.config.loader import build_config_from_dict
+from niko.config.schema import EffectiveConfigSnapshot
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
     ApplicationDiscoveryResult,
@@ -20,24 +20,24 @@ from jarvis_lite.tools.application_registry.models import (
     ProcessRecord,
     WindowObservation,
 )
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.confirmation import ToolConfirmationCoordinator
-from jarvis_lite.tools.context import ExecutionContext, create_trusted_context
-from jarvis_lite.tools.document_control.associations import RegisteredHandlerInfo
-from jarvis_lite.tools.document_control.document_launcher import (
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.confirmation import ToolConfirmationCoordinator
+from niko.tools.context import ExecutionContext, create_trusted_context
+from niko.tools.document_control.associations import RegisteredHandlerInfo
+from niko.tools.document_control.document_launcher import (
     RawLaunchResult,
     SafeDocumentLauncher,
 )
-from jarvis_lite.tools.document_control.models import DocumentLaunchOutcome
-from jarvis_lite.tools.document_control.verification import verify_document_launch
-from jarvis_lite.tools.document_control.viewer_registry import DocumentViewerRegistry
-from jarvis_lite.tools.documents import DocumentToolService
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS
-from jarvis_lite.tools.files import FileToolService
-from jarvis_lite.tools.registry import ToolRegistry
-from jarvis_lite.tools.text import TextToolService
-from jarvis_lite.tools.workflows import WorkflowToolService
+from niko.tools.document_control.models import DocumentLaunchOutcome
+from niko.tools.document_control.verification import verify_document_launch
+from niko.tools.document_control.viewer_registry import DocumentViewerRegistry
+from niko.tools.documents import DocumentToolService
+from niko.tools.executor import ToolExecutor
+from niko.tools.file_control.known_folders import KNOWN_FOLDER_GUIDS
+from niko.tools.files import FileToolService
+from niko.tools.registry import ToolRegistry
+from niko.tools.text import TextToolService
+from niko.tools.workflows import WorkflowToolService
 from tests.fixtures.documents.fixture_builder import build_minimal_pdf_bytes
 
 
@@ -224,7 +224,7 @@ def build_workflow_sandbox(
     existing_bytes = b'print("Preserve existing project intact!")\r\n'
     (ap_proj / "ExistingProject" / "main.py").write_bytes(existing_bytes)
 
-    pdf_bytes = build_minimal_pdf_bytes(["JARVIS Phase 04 Exit Gate PDF Fixture"])
+    pdf_bytes = build_minimal_pdf_bytes(["Niko Phase 04 Exit Gate PDF Fixture"])
     sample_pdf = ap_dl / "sample_document.pdf"
     sample_pdf.write_bytes(pdf_bytes)
 

@@ -6,10 +6,10 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.tts import SpeechSynthesisService
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(payload, indent=2))
             return 0
 
-        print("JARVIS Lite — Asynchronous Speech Queue Diagnostics (Part 7.4)")
+        print("Niko — Asynchronous Speech Queue Diagnostics (Part 7.4)")
         print(f"Scheduler      : enabled={q_cfg.enabled} | async={q_cfg.asynchronous} | mode={c_cfg.mode} | gen={payload['status']['active_generation']}")
         if args.status or not (args.limits or args.policies):
             print(f"Queue Status   : {payload['status']}")

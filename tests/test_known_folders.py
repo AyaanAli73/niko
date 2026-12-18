@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.tools.file_control.known_folders import (
+from niko.tools.file_control.known_folders import (
     discover_all_known_folders,
     discover_known_folder,
 )
-from jarvis_lite.tools.file_control.models import RootSource
+from niko.tools.file_control.models import RootSource
 
 
 def test_known_folder_discovery_uses_resolver_and_never_auto_creates(tmp_path) -> None:

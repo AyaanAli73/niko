@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.diagnostics import collect_vision_diagnostics
+from niko.config.manager import ConfigurationManager
+from niko.vision.diagnostics import collect_vision_diagnostics
 
 
 def main(argv: list[str] | None = None) -> int:

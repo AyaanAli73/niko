@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.normalization.models import NormalizationStatus
-from jarvis_lite.voice.transcript_normalizer import VoiceTranscriptNormalizer
+from niko.voice.normalization.models import NormalizationStatus
+from niko.voice.transcript_normalizer import VoiceTranscriptNormalizer
 
 
 class TestVoiceNegation(unittest.TestCase):

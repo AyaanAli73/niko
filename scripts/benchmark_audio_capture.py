@@ -20,16 +20,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.core.resource_budget import MIB  # noqa: E402
-from jarvis_lite.tools.contracts import TrustedInputSource  # noqa: E402
-from jarvis_lite.voice.audio_buffer import BoundedAudioBuffer  # noqa: E402
-from jarvis_lite.voice.capture import VoiceCaptureManager  # noqa: E402
-from jarvis_lite.voice.devices import enumerate_input_devices  # noqa: E402
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat  # noqa: E402
-from jarvis_lite.voice.resampler import normalize_pcm_to_target  # noqa: E402
-from jarvis_lite.voice.signal_metrics import compute_signal_metrics  # noqa: E402
-from jarvis_lite.voice.sounddevice_backend import SoundDeviceAudioBackend  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.core.resource_budget import MIB  # noqa: E402
+from niko.tools.contracts import TrustedInputSource  # noqa: E402
+from niko.voice.audio_buffer import BoundedAudioBuffer  # noqa: E402
+from niko.voice.capture import VoiceCaptureManager  # noqa: E402
+from niko.voice.devices import enumerate_input_devices  # noqa: E402
+from niko.voice.models import TARGET_CAPTURE_FORMAT, AudioFormat  # noqa: E402
+from niko.voice.resampler import normalize_pcm_to_target  # noqa: E402
+from niko.voice.signal_metrics import compute_signal_metrics  # noqa: E402
+from niko.voice.sounddevice_backend import SoundDeviceAudioBackend  # noqa: E402
 
 
 def _make_stereo_tone(sample_rate: int, seconds: float, freq_hz: float = 440.0) -> bytes:
@@ -197,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(rep, indent=2))
     else:
         print("=" * 68)
-        print("  JARVIS LITE - VOICE CAPTURE BENCHMARK (PART 6.1)")
+        print("  Niko LITE - VOICE CAPTURE BENCHMARK (PART 6.1)")
         print("=" * 68)
         print(
             f"Discovery Time     : {rep['discovery_ms']} ms (inputs={rep['total_enumerated_inputs']})"

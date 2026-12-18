@@ -49,7 +49,7 @@ class HardwareAuditReport:
     warnings: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     schema_version: str = SCHEMA_VERSION
-    project: str = "JARVIS Lite"
+    project: str = "Niko"
     phase: str = "01"
     part: str = "1.1"
 
@@ -103,7 +103,7 @@ def format_text_report(report: HardwareAuditReport) -> str:
 
     lines: list[str] = [
         "==============================================",
-        "       JARVIS LITE - HARDWARE AUDIT",
+        "       Niko LITE - HARDWARE AUDIT",
         f"        Phase {data['phase']} | Part {data['part']} | v0.1",
         "==============================================",
         f"Timestamp : {data['timestamp']}",

@@ -4,17 +4,17 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.brain.planning.action_schema import (
+from niko.brain.planning.action_schema import (
     AIProposal,
     AIProposalKind,
     build_proposal_json_schema,
 )
-from jarvis_lite.brain.planning.errors import (
+from niko.brain.planning.errors import (
     AI_PROPOSAL_KIND_INVALID,
     AI_SCHEMA_INVALID,
     AIPlannerError,
 )
-from jarvis_lite.brain.planning.proposal_parser import parse_ai_proposal
+from niko.brain.planning.proposal_parser import parse_ai_proposal
 
 
 def test_parse_valid_all_four_proposal_variants() -> None:

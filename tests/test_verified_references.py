@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.agent.errors import AgentError
-from jarvis_lite.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep
-from jarvis_lite.agent.plan_validator import PlanValidator
-from jarvis_lite.agent.references import EphemeralWorkflowResultStore
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.errors import AgentError
+from niko.agent.plan_schema import PlanOutputType, PlanProposal, PlanStep
+from niko.agent.plan_validator import PlanValidator
+from niko.agent.references import EphemeralWorkflowResultStore
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def test_verified_ref_resolves_and_unverified_or_unsafe_blocked() -> None:

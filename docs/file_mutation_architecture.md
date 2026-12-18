@@ -1,4 +1,4 @@
-# JARVIS Lite — File Mutation Architecture (Phase 04, Part 4.2)
+# Niko — File Mutation Architecture (Phase 04, Part 4.2)
 
 ## Execution Pipeline
 

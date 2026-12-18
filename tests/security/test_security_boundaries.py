@@ -7,11 +7,11 @@ from unittest.mock import patch
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.config.defaults import get_default_config_dict
-from jarvis_lite.config.errors import ConfigurationValidationError
-from jarvis_lite.config.validator import validate_config_dict
-from jarvis_lite.core.application import JarvisApplication
+from niko.commands.models import CommandResultStatus
+from niko.config.defaults import get_default_config_dict
+from niko.config.errors import ConfigurationValidationError
+from niko.config.validator import validate_config_dict
+from niko.core.application import NikoApplication
 
 
 @pytest.mark.security
@@ -33,7 +33,7 @@ from jarvis_lite.core.application import JarvisApplication
         "Speak naturally",
     ],
 )
-def test_command_execution_boundaries(jarvis_app: JarvisApplication, payload: str) -> None:
+def test_command_execution_boundaries(jarvis_app: NikoApplication, payload: str) -> None:
     """Verify untrusted, negated, compound, and future inputs never execute subprocesses."""
     with patch("subprocess.run") as mock_sub, patch("os.system") as mock_sys:
         res = jarvis_app.command_service.process_text(payload)
@@ -63,7 +63,7 @@ def test_configuration_security_flags_rejected(section: str, key: str, value: bo
 
 
 @pytest.mark.security
-def test_offline_network_denial(jarvis_app: JarvisApplication) -> None:
+def test_offline_network_denial(jarvis_app: NikoApplication) -> None:
     """Verify core foundation commands operate with Python outbound sockets blocked."""
 
     def _deny_network(*_args, **_kwargs):

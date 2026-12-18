@@ -7,7 +7,7 @@
 {"case_id": "syn_07_quiet_then_loud", "kind": "synthetic", "scenario": "quiet_then_loud", "expected_status": "COMPLETED", "notes": "Low-amplitude onset retained before louder body"}
 {"case_id": "syn_08_excessive_noise", "kind": "synthetic", "scenario": "excessive_noise", "expected_status": "UNCERTAIN", "notes": "Excessive ambient noise marks uncertainty and retains bounded audio"}
 {"case_id": "syn_09_clipped", "kind": "synthetic", "scenario": "clipped_activity", "expected_status": "COMPLETED", "notes": "Clipping flag raised while continuous burst retained"}
-{"case_id": "eval_utt_01", "kind": "phase06_checkpoint_prompt", "prompt_text": "Jarvis, Chrome kholo.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_01", "kind": "phase06_checkpoint_prompt", "prompt_text": "Niko, Chrome kholo.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
 {"case_id": "eval_utt_02", "kind": "phase06_checkpoint_prompt", "prompt_text": "Browser khol do.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
 {"case_id": "eval_utt_03", "kind": "phase06_checkpoint_prompt", "prompt_text": "Volume chalis kar do.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
 {"case_id": "eval_utt_04", "kind": "phase06_checkpoint_prompt", "prompt_text": "Volume pachas kar do.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}

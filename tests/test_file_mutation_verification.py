@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.mutations.models import MutationOutcome
-from jarvis_lite.tools.file_control.mutations.verification import MutationVerificationReport
-from jarvis_lite.tools.files import FileToolService
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.mutations.models import MutationOutcome
+from niko.tools.file_control.mutations.verification import MutationVerificationReport
+from niko.tools.files import FileToolService
 from tests.fixtures.files.mutation_fixture_builder import (
     build_mutation_fixture,
     build_test_files_config,
@@ -27,7 +27,7 @@ def test_partial_or_unverified_mutation_reported_accurately_without_retry(tmp_pa
 
     # Simulate verification returning UNVERIFIED after exclusive creation submitted
     monkeypatch.setattr(
-        "jarvis_lite.tools.file_control.mutations.file_creator.verify_created_empty_file",
+        "niko.tools.file_control.mutations.file_creator.verify_created_empty_file",
         lambda **_: MutationVerificationReport(
             verified=False,
             verification_status="UNVERIFIED",
@@ -62,7 +62,7 @@ def test_parent_identity_change_aborts_before_mutation(tmp_path, monkeypatch) ->
         home_dir=ws.home_dir,
     )
 
-    from jarvis_lite.tools.file_control.mutations import destination_resolver
+    from niko.tools.file_control.mutations import destination_resolver
 
     real_inspect = destination_resolver.inspect_object_identity
     calls = {"n": 0}
@@ -76,7 +76,7 @@ def test_parent_identity_change_aborts_before_mutation(tmp_path, monkeypatch) ->
             ident = replace(ident, file_index=(ident.file_index or 100) + 999999)
         return ident, st
 
-    monkeypatch.setattr("jarvis_lite.tools.file_control.mutations.folder_creator.inspect_object_identity", _changed_parent)
+    monkeypatch.setattr("niko.tools.file_control.mutations.folder_creator.inspect_object_identity", _changed_parent)
     with pytest.raises(FileMutationError) as ei:
         svc.create_folder(root="desktop", name="AbortOnParentSwap")
     assert ei.value.error_code == "PARENT_IDENTITY_CHANGED"

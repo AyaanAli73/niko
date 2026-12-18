@@ -1,10 +1,10 @@
-"""Unit tests for JARVIS-owned input state tracking and LIFO cleanup."""
+"""Unit tests for Niko-owned input state tracking and LIFO cleanup."""
 
 from __future__ import annotations
 
-from jarvis_lite.tools.input_control.input_state import InputStateTracker
-from jarvis_lite.tools.input_control.models import CleanupStatus, MouseButton
-from jarvis_lite.tools.windows_native.input_api import SendInputOutcome
+from niko.tools.input_control.input_state import InputStateTracker
+from niko.tools.input_control.models import CleanupStatus, MouseButton
+from niko.tools.windows_native.input_api import SendInputOutcome
 
 
 def test_cleanup_not_needed_when_nothing_owned() -> None:

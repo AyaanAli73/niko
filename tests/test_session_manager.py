@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.session.manager import SessionManager
+from niko.session.manager import SessionManager
 
 
 class TestSessionManager(unittest.TestCase):

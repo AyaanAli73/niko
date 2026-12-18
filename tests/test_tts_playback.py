@@ -5,11 +5,11 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.speaker import SpeakerController, enumerate_output_devices
-from jarvis_lite.voice.synthesis.waveform_validation import validate_and_pack_waveform
-from jarvis_lite.voice.wakeword import (
+from niko.core.application import NikoApplication
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.speaker import SpeakerController, enumerate_output_devices
+from niko.voice.synthesis.waveform_validation import validate_and_pack_waveform
+from niko.voice.wakeword import (
     FakeWakeWordProvider,
     WakeActivationController,
     WakewordLifecycleState,
@@ -27,7 +27,7 @@ class TestTtsPlayback(unittest.TestCase):
         self.assertIsInstance(devs, list)
 
     def test_playback_suspends_and_resumes_wake_and_refuses_active_mic(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "playback": {"post_playback_cooldown_ms": 50}}}})
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))
@@ -66,7 +66,7 @@ class TestTtsPlayback(unittest.TestCase):
             app.shutdown()
 
     def test_playback_does_not_auto_resume_wake_after_emergency_stop(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(runtime_overrides={"voice": {"tts": {"enabled": True, "playback": {"post_playback_cooldown_ms": 50}}}})
         try:
             budget = ResourceBudgetManager(snap.config.performance, target_dir=Path("."))

@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.application_registry.errors import (
+from niko.tools.application_registry.errors import (
     AmbiguousApplicationAliasError,
     DuplicateApplicationError,
 )
-from jarvis_lite.tools.application_registry.models import (
+from niko.tools.application_registry.models import (
     ApplicationCategory,
     ApplicationDefinition,
 )
-from jarvis_lite.tools.application_registry.registry import ApplicationRegistry
-from jarvis_lite.tools.application_registry.resolver import ApplicationResolver
+from niko.tools.application_registry.registry import ApplicationRegistry
+from niko.tools.application_registry.resolver import ApplicationResolver
 
 
 class TestApplicationRegistry(unittest.TestCase):

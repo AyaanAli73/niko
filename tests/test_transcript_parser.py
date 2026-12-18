@@ -9,8 +9,8 @@ import time
 import unittest
 from pathlib import Path
 
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.transcript_parser import parse_whisper_json_output
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.transcript_parser import parse_whisper_json_output
 
 
 class TestTranscriptParser(unittest.TestCase):

@@ -1,9 +1,9 @@
 # Phase 06, Part 6.3 — Whisper Tiny Multilingual & whisper.cpp Integration Report
 
 ## Implemented Components
-- **Package**: `jarvis_lite/voice/recognition/` (`15` modules) + facade [`jarvis_lite/voice/stt.py`](../../jarvis_lite/voice/stt.py)
+- **Package**: `niko/voice/recognition/` (`15` modules) + facade [`niko/voice/stt.py`](../../niko/voice/stt.py)
 - **Configuration**: `[voice.stt]`, `[voice.stt.privacy]`, and `[voice.stt.quality]` in `config/config.toml` & `config/config.example.toml` (`schema.py`, `defaults.py`, `loader.py`, `validator.py`)
-- **UI & Commands**: Extended `VoiceCapturePanel` (`jarvis_lite/interface/voice_capture_panel.py`) with language selector, verbatim raw transcript preview, isolated user-correction input, retry, discard, and cancel controls; registered `voice.stt_status` and preview-only `voice.transcribe`; integrated read-only `doctor` `speech_recognition` check and `JarvisApplication.shutdown()` teardown.
+- **UI & Commands**: Extended `VoiceCapturePanel` (`niko/interface/voice_capture_panel.py`) with language selector, verbatim raw transcript preview, isolated user-correction input, retry, discard, and cancel controls; registered `voice.stt_status` and preview-only `voice.transcribe`; integrated read-only `doctor` `speech_recognition` check and `NikoApplication.shutdown()` teardown.
 - **CLIs & Fixtures**: `scripts/prepare_speech_model.py`, `scripts/inspect_stt.py`, `scripts/stt_smoke_test.py`, `scripts/benchmark_stt.py`, `scripts/stt_quality_gate.py`, and bilingual evaluation fixtures (`tests/fixtures/transcripts/corpus.jsonl`).
 
 ## Verified Results on Windows 11 x64 (Python 3.14.4, 2 Threads CPU)

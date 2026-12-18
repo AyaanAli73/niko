@@ -7,10 +7,10 @@ import json
 import time
 from pathlib import Path
 
-from jarvis_lite.agent.controller import AgentController
-from jarvis_lite.agent.models import AgentEventType
-from jarvis_lite.agent.state import AgentState
-from jarvis_lite.config.manager import ConfigurationManager
+from niko.agent.controller import AgentController
+from niko.agent.models import AgentEventType
+from niko.agent.state import AgentState
+from niko.config.manager import ConfigurationManager
 
 
 def run_benchmark(iterations: int = 30) -> dict[str, object]:

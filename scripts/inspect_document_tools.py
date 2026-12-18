@@ -12,15 +12,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.dependency import inspect_pdf_dependency  # noqa: E402
-from jarvis_lite.tools.document_control.pdf.resource_limits import (  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.document_control.pdf.dependency import inspect_pdf_dependency  # noqa: E402
+from niko.tools.document_control.pdf.resource_limits import (  # noqa: E402
     probe_job_object_support,
     resolve_effective_pdf_limits,
 )
-from jarvis_lite.tools.document_control.viewer_registry import DocumentViewerRegistry  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.tools.document_control.viewer_registry import DocumentViewerRegistry  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 PART44_TOOL_IDS = (
     "documents.open",
@@ -91,7 +91,7 @@ def collect_document_tools_report() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS Lite Part 4.4 document tools & viewers.")
+    parser = argparse.ArgumentParser(description="Inspect Niko Part 4.4 document tools & viewers.")
     parser.add_argument("--capabilities", action="store_true")
     parser.add_argument("--viewers", action="store_true")
     parser.add_argument("--pdf-dependency", action="store_true")

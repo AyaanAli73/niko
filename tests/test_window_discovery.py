@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.tools.application_registry.registry import ApplicationRegistry
-from jarvis_lite.tools.window_management.discovery import WindowDiscoveryService
-from jarvis_lite.tools.window_management.models import WindowState
-from jarvis_lite.tools.window_management.monitors import MonitorDiscoveryService
-from jarvis_lite.tools.windows_native.monitor_api import NativeMonitorRecord
-from jarvis_lite.tools.windows_native.window_api import NativeWindowRecord
+from niko.tools.application_registry.registry import ApplicationRegistry
+from niko.tools.window_management.discovery import WindowDiscoveryService
+from niko.tools.window_management.models import WindowState
+from niko.tools.window_management.monitors import MonitorDiscoveryService
+from niko.tools.windows_native.monitor_api import NativeMonitorRecord
+from niko.tools.windows_native.window_api import NativeWindowRecord
 
 
 def _mon() -> NativeMonitorRecord:

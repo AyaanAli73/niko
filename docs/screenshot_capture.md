@@ -1,7 +1,7 @@
 # Screenshot Capture Architecture (Phase 08, Part 8.3)
 
 ## Overview
-JARVIS Lite Part 8.3 provides **explicitly authorized, foreground-window-scoped, memory-only** screenshot capture via `PillowScreenCaptureProvider` (`jarvis_lite/vision/visual/capture_backend.py`) and `admit_capture_request` (`jarvis_lite/vision/visual/capture_admission.py`).
+Niko Part 8.3 provides **explicitly authorized, foreground-window-scoped, memory-only** screenshot capture via `PillowScreenCaptureProvider` (`niko/vision/visual/capture_backend.py`) and `admit_capture_request` (`niko/vision/visual/capture_admission.py`).
 
 ## Security & Scope Rules
 - Disabled by default (`[screen.capture].enabled = false`).

@@ -1,4 +1,4 @@
-# JARVIS Lite — Safe Text File Editing Reference (Phase 04, Part 4.3)
+# Niko — Safe Text File Editing Reference (Phase 04, Part 4.3)
 
 ## 1. Overview
 Part 4.3 extends approved-root filesystem capabilities with bounded plain-text reading, exclusive content creation, empty-file initialization, atomic append, disambiguated snippet replacement, and confirmed full-content replacement—strictly separated from GUI text typing (`text.type`).
@@ -16,7 +16,7 @@ Read approval (`approved = true`, `allow_content_read = true`) never grants cont
 ## 3. Eligible Files & Hard Boundaries
 - Default plain-text extensions: `.txt`, `.md` (`[files.mutations].allowed_text_extensions`).
 - Optional source extensions (`.py`, `.js`, `.ts`, `.html`, `.css`, `.json`, `.java`): allowed **only** when `[files.text].allow_source_file_editing = true`.
-- Blocked unconditionally: secrets (`.env`, `.pem`, `.key`, `credentials.json`, etc.), binaries / NUL-containing payloads, symlinks/junctions/cloud placeholders (`REPARSE_POINT_REJECTED`), hard-linked files (`nlink > 1`), `READONLY`, NTFS encrypted, and NTFS compressed files (`TEXT_METADATA_UNSUPPORTED`), plus protected system/JARVIS directories (`PROTECTED_PATH`).
+- Blocked unconditionally: secrets (`.env`, `.pem`, `.key`, `credentials.json`, etc.), binaries / NUL-containing payloads, symlinks/junctions/cloud placeholders (`REPARSE_POINT_REJECTED`), hard-linked files (`nlink > 1`), `READONLY`, NTFS encrypted, and NTFS compressed files (`TEXT_METADATA_UNSUPPORTED`), plus protected system/Niko directories (`PROTECTED_PATH`).
 - Hard byte bounds: `max_read_bytes = 1 MiB`, `max_edit_bytes = 1 MiB`, `max_result_bytes = 2 MiB`, `max_payload_bytes = 64 KiB`.
 - Strict decoding/encoding: UTF-8, UTF-8 BOM (`utf-8-sig`), UTF-16 LE BOM, UTF-16 BE BOM; malformed byte streams fail with `TEXT_ENCODING_UNSUPPORTED` without silent character replacement.
 - Line endings (`CRLF` / `LF` / `CR` / `MIXED` / `NONE`) are detected from existing content and preserved for inserted fragments.

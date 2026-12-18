@@ -12,15 +12,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.evaluation.dialogue_evaluator import detect_part_5_4_context_engine  # noqa: E402
-from jarvis_lite.brain.evaluation.reliability_policy import evaluate_reliability_policies  # noqa: E402
-from jarvis_lite.brain.evaluation.report_builder import load_latest_quality_report  # noqa: E402
-from jarvis_lite.config.manager import ConfigurationManager  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
+from niko.brain.evaluation.dialogue_evaluator import detect_part_5_4_context_engine  # noqa: E402
+from niko.brain.evaluation.reliability_policy import evaluate_reliability_policies  # noqa: E402
+from niko.brain.evaluation.report_builder import load_latest_quality_report  # noqa: E402
+from niko.config.manager import ConfigurationManager  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect JARVIS Lite Phase 05 capability reliability policies.")
+    parser = argparse.ArgumentParser(description="Inspect Niko Phase 05 capability reliability policies.")
     parser.add_argument("--status", action="store_true", help="Show summary status and latest report.")
     parser.add_argument("--policies", action="store_true", help="Show evaluated domain/locale policy rules.")
     parser.add_argument("--disabled-paths", action="store_true", help="List disabled/restricted model paths.")

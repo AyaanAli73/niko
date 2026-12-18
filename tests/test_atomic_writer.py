@@ -7,12 +7,12 @@ import threading
 
 import pytest
 
-from jarvis_lite.tools.file_control.editing.atomic_writer import AtomicTextWriter
-from jarvis_lite.tools.file_control.editing.edit_planner import plan_text_edit
-from jarvis_lite.tools.file_control.editing.errors import TextControlError
-from jarvis_lite.tools.file_control.editing.models import TextOperation
-from jarvis_lite.tools.file_control.mutations.errors import FileMutationError
-from jarvis_lite.tools.file_control.reparse_guard import FILE_ATTRIBUTE_READONLY
+from niko.tools.file_control.editing.atomic_writer import AtomicTextWriter
+from niko.tools.file_control.editing.edit_planner import plan_text_edit
+from niko.tools.file_control.editing.errors import TextControlError
+from niko.tools.file_control.editing.models import TextOperation
+from niko.tools.file_control.mutations.errors import FileMutationError
+from niko.tools.file_control.reparse_guard import FILE_ATTRIBUTE_READONLY
 from tests.fixtures.text.fixture_builder import build_text_sandbox
 
 
@@ -43,7 +43,7 @@ def test_atomic_writer_failures_preserve_original_and_clean_temp(tmp_path) -> No
     writer_bad_hash._verify_staged_hook = None  # ensure normal stage, test post-write verify failure cleanly
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(
-            "jarvis_lite.tools.file_control.editing.atomic_writer.verify_staged_file",
+            "niko.tools.file_control.editing.atomic_writer.verify_staged_file",
             lambda **kw: (_ for _ in ()).throw(TextControlError("STAGED_CONTENT_VERIFICATION_FAILED", "Corrupt stage")),
         )
         with pytest.raises(TextControlError) as exc:
@@ -56,7 +56,7 @@ def test_atomic_writer_failures_preserve_original_and_clean_temp(tmp_path) -> No
     plan2 = _make_append_plan(sb)
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(
-            "jarvis_lite.tools.file_control.editing.atomic_writer.revalidate_expected_version",
+            "niko.tools.file_control.editing.atomic_writer.revalidate_expected_version",
             lambda **kw: (_ for _ in ()).throw(TextControlError("TEXT_CONTENT_CONFLICT", "External edit")),
         )
         with pytest.raises(TextControlError) as exc2:
@@ -69,7 +69,7 @@ def test_atomic_writer_failures_preserve_original_and_clean_temp(tmp_path) -> No
     plan3 = _make_append_plan(sb)
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(
-            "jarvis_lite.tools.file_control.editing.atomic_writer.publish_staged_file",
+            "niko.tools.file_control.editing.atomic_writer.publish_staged_file",
             lambda **kw: (_ for _ in ()).throw(FileMutationError("FILE_SHARING_VIOLATION", "Locked by editor")),
         )
         with pytest.raises(TextControlError) as exc3:
@@ -94,14 +94,14 @@ def test_cancellation_before_staging_and_after_commit(tmp_path) -> None:
     # Cancel triggered right as commit completes is reported honestly via cancelled_after_commit=True
     plan2 = _make_append_plan(sb, txt="committed_then_cancelled")
     tok2 = threading.Event()
-    orig_pub = __import__("jarvis_lite.tools.file_control.editing.atomic_writer", fromlist=["publish_staged_file"]).publish_staged_file
+    orig_pub = __import__("niko.tools.file_control.editing.atomic_writer", fromlist=["publish_staged_file"]).publish_staged_file
 
     def _pub_then_cancel(**kw):
         orig_pub(**kw)
         tok2.set()
 
     with pytest.MonkeyPatch.context() as mp:
-        mp.setattr("jarvis_lite.tools.file_control.editing.atomic_writer.publish_staged_file", _pub_then_cancel)
+        mp.setattr("niko.tools.file_control.editing.atomic_writer.publish_staged_file", _pub_then_cancel)
         out = AtomicTextWriter().execute_commit(plan=plan2, max_edit_bytes=1_048_576, deadline_monotonic=9e18, cancel_token=tok2)
         assert out.committed is True
         assert out.cancelled_after_commit is True

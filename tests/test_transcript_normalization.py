@@ -6,8 +6,8 @@ import json
 import unittest
 from pathlib import Path
 
-from jarvis_lite.voice.normalization.models import DisplayMode, NormalizationStatus
-from jarvis_lite.voice.transcript_normalizer import VoiceTranscriptNormalizer
+from niko.voice.normalization.models import DisplayMode, NormalizationStatus
+from niko.voice.transcript_normalizer import VoiceTranscriptNormalizer
 
 
 class TestTranscriptNormalization(unittest.TestCase):
@@ -17,7 +17,7 @@ class TestTranscriptNormalization(unittest.TestCase):
     def test_english_devanagari_hinglish_and_raw_immutability(self) -> None:
         cases = (
             ("Open Chrome.", "latin", "open chrome"),
-            ("Jarvis, browser khol do.", "latin", "browser"),
+            ("Niko, browser khol do.", "latin", "browser"),
             ("जार्विस, क्रोम खोलो।", "devanagari", "chrome"),
             ("यूट्यूब पर Blender animation tutorial सर्च करो।", "mixed", "Blender animation tutorial"),
         )

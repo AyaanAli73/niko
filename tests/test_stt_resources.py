@@ -7,15 +7,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_lite.brain.local_model.models import ModelLifecycleState
-from jarvis_lite.brain.local_model.resource_policy import HeavyWorkerCoordinator
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.recognition.errors import SttError
-from jarvis_lite.voice.recognition.models import TranscriptStatus
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.recognition.recognition_service import SpeechRecognitionService
-from jarvis_lite.voice.recognition.resource_policy import acquire_stt_worker_resources
+from niko.brain.local_model.models import ModelLifecycleState
+from niko.brain.local_model.resource_policy import HeavyWorkerCoordinator
+from niko.config.manager import ConfigurationManager
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.recognition.errors import SttError
+from niko.voice.recognition.models import TranscriptStatus
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.recognition.recognition_service import SpeechRecognitionService
+from niko.voice.recognition.resource_policy import acquire_stt_worker_resources
 
 
 class _DummyQwen:

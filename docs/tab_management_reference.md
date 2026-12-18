@@ -1,7 +1,7 @@
 # Managed Browser Tabs & Navigation History Reference (Phase 03, Part 3.4)
 
 ## Overview
-Managed tab and history operations (`jarvis_lite/tools/browser_control/tabs/`) operate exclusively inside the single JARVIS-owned Playwright `BrowserContext` worker thread.
+Managed tab and history operations (`niko/tools/browser_control/tabs/`) operate exclusively inside the single Niko-owned Playwright `BrowserContext` worker thread.
 
 ## Tab Identity & Lifecycle
 - Stable per-session IDs (`P1`, `P2`, ...) are tracked across open pages alongside 1-based open-tab indices (`1..N`) and per-tab `navigation_generation` counters.

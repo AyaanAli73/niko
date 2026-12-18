@@ -7,15 +7,15 @@ import json
 import time
 from pathlib import Path
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.ocr import OcrObservationService
-from jarvis_lite.vision.visual.image_preprocessor import preprocess_image_bytes
-from jarvis_lite.vision.visual.models import ImageTransform
-from jarvis_lite.vision.visual.tesseract_assets import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.ocr import OcrObservationService
+from niko.vision.visual.image_preprocessor import preprocess_image_bytes
+from niko.vision.visual.models import ImageTransform
+from niko.vision.visual.tesseract_assets import (
     probe_tesseract_runtime,
     verify_tessdata_assets,
 )
-from jarvis_lite.vision.visual.tsv_parser import parse_tesseract_tsv
+from niko.vision.visual.tsv_parser import parse_tesseract_tsv
 
 
 def run_synthetic_benchmark() -> dict[str, object]:

@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.discovery import BrowserBackendInfo
-from jarvis_lite.tools.browser_control.dom.dom_service import filter_extracted_candidates
-from jarvis_lite.tools.context import create_trusted_context
-from jarvis_lite.tools.contracts import ToolRequest
+from niko.config.manager import ConfigurationManager
+from niko.core.application import NikoApplication
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.discovery import BrowserBackendInfo
+from niko.tools.browser_control.dom.dom_service import filter_extracted_candidates
+from niko.tools.context import create_trusted_context
+from niko.tools.contracts import ToolRequest
 from tests.fakes_browser_media import FakeMultiTabMediaBackend
 
 
@@ -41,7 +41,7 @@ def test_play_result_partial_execution_and_offline_local_commands_stay_healthy(
     mgr = ConfigurationManager(project_root=repo_root)
     snap = mgr.load()
     monkeypatch.setattr(
-        "jarvis_lite.tools.browser.select_managed_backend",
+        "niko.tools.browser.select_managed_backend",
         lambda **_kw: (
             BrowserBackendInfo(
                 browser_id="chrome",
@@ -95,7 +95,7 @@ def test_play_result_partial_execution_and_offline_local_commands_stay_healthy(
 
         def navigate(self, *, url: str, timeout_ms: int, allow_local_network: bool, allow_test_fixture_loopback: bool, cancellation_token=None):
             if self.simulate_offline:
-                from jarvis_lite.tools.browser_control.errors import BrowserNavigationError
+                from niko.tools.browser_control.errors import BrowserNavigationError
 
                 raise BrowserNavigationError("net::ERR_INTERNET_DISCONNECTED", error_code="INTERNET_UNAVAILABLE_LIKELY")
             res = super().navigate(
@@ -141,7 +141,7 @@ def test_play_result_partial_execution_and_offline_local_commands_stay_healthy(
     bsvc.navigate("https://www.youtube.com/results?search_query=python", auto_launch=False)
 
     # play_result opens destination cleanly & preserves destination_verified=True when playback stalls!
-    app = JarvisApplication(project_root=repo_root, config_manager=mgr)
+    app = NikoApplication(project_root=repo_root, config_manager=mgr)
     app.initialize()
     try:
         ctx = create_trusted_context(

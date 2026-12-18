@@ -1,6 +1,6 @@
 # Phase 04, Part 4.2 — Safe File & Folder Creation and Renaming
 
-- **Task ID**: `JARVIS-P04-002`
+- **Task ID**: `Niko-P04-002`
 - **Status**: Implemented & Verified against isolated Windows fixtures (parts 4.3–4.5 text editing, PDF operations, and multi-step workflows remain deferred)
 - **Runtime Baseline**: Python 3.14.4 x64 (`.venv\Scripts\python.exe`), zero new runtime dependencies.
 

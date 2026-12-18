@@ -8,20 +8,20 @@ import struct
 import unittest
 from pathlib import Path
 
-from jarvis_lite.brain.models import RoutingDecisionStatus
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.core.health import run_health_check
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.backend import FakeAudioBackend
-from jarvis_lite.voice.capture import VoiceCaptureManager
-from jarvis_lite.voice.recognition.provider import FakeSpeechRecognitionProvider
-from jarvis_lite.voice.recognition.recognition_service import SpeechRecognitionService
+from niko.brain.models import RoutingDecisionStatus
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.core.health import run_health_check
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.backend import FakeAudioBackend
+from niko.voice.capture import VoiceCaptureManager
+from niko.voice.recognition.provider import FakeSpeechRecognitionProvider
+from niko.voice.recognition.recognition_service import SpeechRecognitionService
 
 
 class TestSttIntegration(unittest.TestCase):
     def test_stt_status_and_preview_only_transcribe_never_auto_executes(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         app.initialize()
         try:
             svc = app.command_service

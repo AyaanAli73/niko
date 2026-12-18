@@ -9,8 +9,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from jarvis_lite.config.schema import VoiceSttConfig
-from jarvis_lite.voice.recognition.asset_manager import (
+from niko.config.schema import VoiceSttConfig
+from niko.voice.recognition.asset_manager import (
     _is_approved_host,
     import_offline_stt_assets,
     load_speech_manifest,
@@ -18,7 +18,7 @@ from jarvis_lite.voice.recognition.asset_manager import (
     validate_ggml_model_header,
     verify_stt_assets,
 )
-from jarvis_lite.voice.recognition.errors import SttError
+from niko.voice.recognition.errors import SttError
 
 
 def _write_fake_manifest(
@@ -129,7 +129,7 @@ class TestSttAssets(unittest.TestCase):
             )
             self.assertTrue(rep_imp.verified)
             self.assertTrue(rep_imp.receipt_present)
-            from jarvis_lite.voice.recognition.manifest import load_stt_local_receipt
+            from niko.voice.recognition.manifest import load_stt_local_receipt
 
             rec = load_stt_local_receipt(root / cfg.local_receipt_path)
             self.assertIsNotNone(rec)

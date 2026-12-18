@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.commands.models import CommandResultStatus, InputSource
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.commands.models import CommandResultStatus, InputSource
+from niko.core.application import NikoApplication
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 class TestWakewordPrivacyAndSecurity(unittest.TestCase):
@@ -23,12 +23,12 @@ class TestWakewordPrivacyAndSecurity(unittest.TestCase):
             {"voice": {"vosk": {"partial_execution_forbidden": False}}},
         ]
         for ov in unsafe_cases:
-            app = JarvisApplication(project_root=Path("."))
+            app = NikoApplication(project_root=Path("."))
             with self.assertRaises(Exception, msg=f"Expected rejection for {ov}"):
                 app.initialize(runtime_overrides=ov)
 
     def test_ai_cannot_authorize_wake_listening_and_wake_cannot_execute_or_bypass_confirm(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize(
             runtime_overrides={
                 "voice": {

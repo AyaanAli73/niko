@@ -1,9 +1,9 @@
-# JARVIS Lite — Filesystem Security Architecture (Phase 04, Parts 4.1–4.3)
+# Niko — Filesystem Security Architecture (Phase 04, Parts 4.1–4.3)
 
 ## Core Security Invariants (Part 4.1 Read Discovery)
 
 1. **Discovery Is Not Authorization**:
-   - `jarvis_lite/tools/file_control/known_folders.py` resolves Windows `Desktop`, `Documents`, and `Downloads` via `SHGetKnownFolderPath` (`KF_FLAG_DONT_VERIFY = 0x00004000`) + `CoTaskMemFree` so missing folders are never silently created.
+   - `niko/tools/file_control/known_folders.py` resolves Windows `Desktop`, `Documents`, and `Downloads` via `SHGetKnownFolderPath` (`KF_FLAG_DONT_VERIFY = 0x00004000`) + `CoTaskMemFree` so missing folders are never silently created.
    - Discovered folders default to `approved = false` (`RootApprovalState.UNAPPROVED`) in `config/defaults.py` and `config/config.toml` until explicitly approved by the user.
 2. **Strict Windows Path Validation (`path_validator.py`)**:
    - Rejects empty paths, inputs exceeding 1024 chars, control/null characters, UNC paths (`\\server\share`), device namespaces (`\\?\`, `\\.\`), drive-relative syntax (`C:foo.txt`), NTFS alternate data streams (`file.txt:stream`), `..` traversal, wildcards, trailing dots/spaces, and reserved DOS device names (`CON`, `NUL`, `COM1`, `LPT1`, etc.).
@@ -12,7 +12,7 @@
    - All filesystem stat checks use `os.lstat` or `os.DirEntry.stat(follow_symlinks=False)`.
    - Entries or ancestor segments carrying `S_ISLNK`, `FILE_ATTRIBUTE_REPARSE_POINT` (`0x0400`), or OneDrive/cloud recall flags (`FILE_ATTRIBUTE_OFFLINE`, `FILE_ATTRIBUTE_RECALL_ON_OPEN`, `FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS`, cloud tag `0x9000*`) are skipped by default (`allow_reparse_point_traversal = false`, `allow_cloud_placeholder_hydration = false`) so directory junctions cannot escape roots and cloud files are never downloaded during search.
 4. **Protected Paths Exclusion (`protected_paths.py`)**:
-   - Blocks OS directories (`C:\Windows`, `C:\Program Files`, `C:\Program Files (x86)`, `C:\ProgramData`), drive roots, raw `C:\Users` / `%USERPROFILE%`, `.ssh`, `.gnupg`, `.aws`, `.azure`, `.kube`, `.docker`, `.git`, `AppData` (outside OS temp isolation), browser profile stores (`Chrome/User Data`, `Edge/User Data`, `Firefox/Profiles`), and JARVIS-private internals (`config`, `data`, `logs`, `.venv`).
+   - Blocks OS directories (`C:\Windows`, `C:\Program Files`, `C:\Program Files (x86)`, `C:\ProgramData`), drive roots, raw `C:\Users` / `%USERPROFILE%`, `.ssh`, `.gnupg`, `.aws`, `.azure`, `.kube`, `.docker`, `.git`, `AppData` (outside OS temp isolation), browser profile stores (`Chrome/User Data`, `Edge/User Data`, `Firefox/Profiles`), and Niko-private internals (`config`, `data`, `logs`, `.venv`).
 5. **Bounded Scanning & TOCTOU Awareness (`directory_scanner.py`, `verification.py`)**:
    - Hard caps enforced by `[files]` config validation: `default_max_depth=4`, `hard_max_depth=8`, `max_scanned_entries=10000`, `max_scanned_directories=1000`, `default_result_limit=20`, `max_result_limit=100`, `default_timeout_seconds=5`, `max_timeout_seconds=15`, `snapshot_ttl_seconds=300`.
    - Containment and `os.lstat` are rechecked immediately prior to metadata inspection; TOCTOU changes between snapshot capture and follow-up lookup raise `FILE_REFERENCE_STALE`.

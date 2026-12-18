@@ -81,7 +81,7 @@ class MediaAndTabsFixtureServer:
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
         self._thread = threading.Thread(
             target=self._server.serve_forever,
-            name="jarvis-media-fixture-server",
+            name="niko-media-fixture-server",
             daemon=True,
         )
         self._thread.start()

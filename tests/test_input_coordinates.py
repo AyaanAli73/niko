@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from jarvis_lite.tools.input_control.coordinates import (
+from niko.tools.input_control.coordinates import (
     is_in_failsafe_corner,
     point_in_monitors,
     validate_desktop_point,
     window_client_to_screen,
 )
-from jarvis_lite.tools.input_control.errors import InputValidationError
-from jarvis_lite.tools.window_management.models import MonitorInfo, WindowBounds
+from niko.tools.input_control.errors import InputValidationError
+from niko.tools.window_management.models import MonitorInfo, WindowBounds
 
 
 def _monitors() -> list[MonitorInfo]:

@@ -7,18 +7,18 @@ from pathlib import Path
 
 import pytest
 
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.commands.parser import parse_command
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.commands.service import CommandService
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.session.manager import SessionManager
-from jarvis_lite.tools.browser import BrowserToolService
-from jarvis_lite.tools.browser_control.discovery import BrowserBackendInfo
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.executor import ToolExecutor
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.models import CommandResultStatus
+from niko.commands.parser import parse_command
+from niko.commands.registry import CommandRegistry
+from niko.commands.service import CommandService
+from niko.config.manager import ConfigurationManager
+from niko.session.manager import SessionManager
+from niko.tools.browser import BrowserToolService
+from niko.tools.browser_control.discovery import BrowserBackendInfo
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.executor import ToolExecutor
+from niko.tools.registry import ToolRegistry
 from tests.fakes_browser_media import FakeMultiTabMediaBackend
 
 
@@ -99,7 +99,7 @@ def test_command_pipeline_executes_media_tab_and_history_tools(
     mgr = ConfigurationManager(project_root=Path(__file__).resolve().parents[2])
     mgr.load()
     monkeypatch.setattr(
-        "jarvis_lite.tools.browser.select_managed_backend",
+        "niko.tools.browser.select_managed_backend",
         lambda **_kw: (
             BrowserBackendInfo(
                 browser_id="chrome",
@@ -161,7 +161,7 @@ def test_command_pipeline_executes_media_tab_and_history_tools(
         registry=cmd_reg,
         config_manager=mgr,
         session_manager=sess,
-        logger=logging.getLogger("jarvis_lite.test"),
+        logger=logging.getLogger("niko.test"),
         initial_services={
             "config_manager": mgr,
             "tool_registry": tool_reg,

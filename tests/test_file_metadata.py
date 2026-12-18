@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from jarvis_lite.config.defaults import DEFAULT_CONFIG_DICT
-from jarvis_lite.config.loader import build_config_from_dict, deep_merge
-from jarvis_lite.tools.files import FileToolService
+from niko.config.defaults import DEFAULT_CONFIG_DICT
+from niko.config.loader import build_config_from_dict, deep_merge
+from niko.tools.files import FileToolService
 from tests.fixtures.files.fixture_builder import build_synthetic_file_workspace
 
 

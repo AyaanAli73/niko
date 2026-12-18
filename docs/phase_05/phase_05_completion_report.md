@@ -10,7 +10,7 @@
 | **5.1** | Deterministic Fast Router | **PASS** | `BrainRouter` (`95` rules, `116` intents); warm `p95 = 9.4966 ms <= 20 ms`; `100.0%` rule literal preservation (`63/63`); EN/HI/Hinglish normalized including Hindi `।`. |
 | **5.2** | Local Qwen2.5-0.5B + llama.cpp CPU | **PASS** | `qwen2.5-0.5b-instruct-q4_k_m.gguf` + `llama-server.exe b13171` verified; loopback `127.0.0.1` only; `gpu_layers = 0`; lazy load & clean unload (`unloaded_cleanly = true`, `505.68 MiB` balanced RSS). |
 | **5.3** | Structured Proposal & Bridge | **PASS** | Strict `response_format.json_schema` (`100.0%` valid JSON across `59/59` holdout & `12/12` diagnostic calls); `84/84` invalid outputs + `6/6` lifecycle attacks rejected (`100.0%`); `0` unsafe dispatches. |
-| **5.4** | Multi-Turn Context & Reference Engine | **NOT_IMPLEMENTED** | No `context`/`dialogue`/`reference_resolver` subsystem exists in `jarvis_lite/brain/`; `52/60` dialogue scenarios remain `BLOCKED` (`EVAL_PART_5_4_MISSING`). |
+| **5.4** | Multi-Turn Context & Reference Engine | **NOT_IMPLEMENTED** | No `context`/`dialogue`/`reference_resolver` subsystem exists in `niko/brain/`; `52/60` dialogue scenarios remain `BLOCKED` (`EVAL_PART_5_4_MISSING`). |
 | **5.5** | Evaluation, Reliability & Quality Gate | **PASS (with pending Phase gate)** | Isolated `480`-case corpus, `90`-case holdout paired compare (`+10.00%` hybrid gain to `41.11%`), reliability policies restricting `7` `<85%` routes, and Phase 06 uncertain-voice guard verified. |
 
 ## 2. Original Blueprint Phase 05 Exit Gate & Checkpoints

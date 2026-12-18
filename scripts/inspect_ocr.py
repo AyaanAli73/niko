@@ -5,9 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.diagnostics import collect_vision_diagnostics
-from jarvis_lite.vision.visual.tesseract_assets import ALLOWED_OCR_LANGUAGES
+from niko.config.manager import ConfigurationManager
+from niko.vision.diagnostics import collect_vision_diagnostics
+from niko.vision.visual.tesseract_assets import ALLOWED_OCR_LANGUAGES
 
 
 def main(argv: list[str] | None = None) -> int:

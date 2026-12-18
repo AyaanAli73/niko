@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jarvis_lite.commands.models import CommandResultStatus
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.tools.browser_control.models import (
+from niko.commands.models import CommandResultStatus
+from niko.core.application import NikoApplication
+from niko.tools.browser_control.models import (
     BrowserBackendType,
     BrowserLaunchResult,
     BrowserMode,
@@ -98,7 +98,7 @@ def _mock_browser_service() -> MagicMock:
 
 
 @pytest.mark.unit
-def test_browser_commands_route_and_preserve_app_and_future_boundaries(jarvis_app: JarvisApplication) -> None:
+def test_browser_commands_route_and_preserve_app_and_future_boundaries(jarvis_app: NikoApplication) -> None:
     fake_browser = _mock_browser_service()
     # Configure runtime flags + inject mock BrowserToolService
     jarvis_app.initialize(

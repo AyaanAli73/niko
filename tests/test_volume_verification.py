@@ -6,17 +6,17 @@ import math
 
 import pytest
 
-from jarvis_lite.tools.system_control.errors import SystemValidationError
-from jarvis_lite.tools.system_control.models import (
+from niko.tools.system_control.errors import SystemValidationError
+from niko.tools.system_control.models import (
     SystemControlStatus,
     SystemVerificationLevel,
 )
-from jarvis_lite.tools.system_control.validation import (
+from niko.tools.system_control.validation import (
     validate_brightness_percent,
     validate_step_percent,
     validate_volume_percent,
 )
-from jarvis_lite.tools.system_control.verification import (
+from niko.tools.system_control.verification import (
     percent_to_scalar,
     scalar_to_percent,
     verify_mute_readback,

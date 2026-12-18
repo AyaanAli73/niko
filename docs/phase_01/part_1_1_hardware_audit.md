@@ -1,7 +1,7 @@
 # Phase 01, Part 1.1 — Hardware Audit & System Diagnostics
 
 ## Purpose
-The hardware audit (`diagnostics/`) is a standalone, read-only Windows diagnostic utility that inspects the host machine's OS, CPU, RAM, storage, GPU, audio devices, and development prerequisites, runs a short low-impact performance baseline, and deterministically recommends a JARVIS Lite performance profile (`Ultra Lite`, `Balanced`, or `Enhanced`).
+The hardware audit (`diagnostics/`) is a standalone, read-only Windows diagnostic utility that inspects the host machine's OS, CPU, RAM, storage, GPU, audio devices, and development prerequisites, runs a short low-impact performance baseline, and deterministically recommends a Niko performance profile (`Ultra Lite`, `Balanced`, or `Enhanced`).
 
 ## Supported Platforms
 - **Target**: Windows 10 / 11 x64 with 64-bit Python 3.14+

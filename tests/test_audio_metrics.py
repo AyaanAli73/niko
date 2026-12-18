@@ -5,8 +5,8 @@ from __future__ import annotations
 import math
 import unittest
 
-from jarvis_lite.voice.models import TARGET_CAPTURE_FORMAT
-from jarvis_lite.voice.signal_metrics import DBFS_FLOOR, compute_signal_metrics
+from niko.voice.models import TARGET_CAPTURE_FORMAT
+from niko.voice.signal_metrics import DBFS_FLOOR, compute_signal_metrics
 from tests.fixtures.audio.fixture_builder import (
     generate_clipped_pcm,
     generate_silence_pcm,

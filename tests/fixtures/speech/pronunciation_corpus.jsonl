@@ -1,4 +1,4 @@
-{"case_id": "pron_01", "source_text": "JARVIS is ready.", "locale": "en", "expected_pronunciation_targets": ["jarvis"], "permitted_pronunciation_variants": ["jarvis"]}
+{"case_id": "pron_01", "source_text": "Niko is ready.", "locale": "en", "expected_pronunciation_targets": ["niko"], "permitted_pronunciation_variants": ["niko"]}
 {"case_id": "pron_02", "source_text": "Open Chrome.", "locale": "en", "expected_pronunciation_targets": ["chrome"], "permitted_pronunciation_variants": ["chrome"]}
 {"case_id": "pron_03", "source_text": "Search YouTube.", "locale": "en", "expected_pronunciation_targets": ["youtube"], "permitted_pronunciation_variants": ["you tube"]}
 {"case_id": "pron_04", "source_text": "Launch VS Code.", "locale": "en", "expected_pronunciation_targets": ["v s code"], "permitted_pronunciation_variants": ["vs code", "visual studio code"]}

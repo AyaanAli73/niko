@@ -12,11 +12,11 @@ from typing import Any
 
 import psutil
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.core.resource_budget import ResourceBudgetManager
-from jarvis_lite.voice.playback.sentence_chunker import chunk_text_for_speech
-from jarvis_lite.voice.tts import SpeechSynthesisService
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.core.resource_budget import ResourceBudgetManager
+from niko.voice.playback.sentence_chunker import chunk_text_for_speech
+from niko.voice.tts import SpeechSynthesisService
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print("JARVIS Lite — Speech Pipeline Benchmark (Part 7.4)")
+        print("Niko — Speech Pipeline Benchmark (Part 7.4)")
         print(f"Chunking       : {chunking_ms} ms ({len(chunks)} chunks) | Stop latency: {stop_latency_ms} ms")
         print(f"Memory         : baseline={baseline_rss_mb} MB | after={after_rss_mb} MB (delta={report['delta_rss_mb']} MB)")
         if real_results:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from jarvis_lite.vision.windows.tree_walker import (
+from niko.vision.windows.tree_walker import (
     TraversalBudgets,
     UIAElementAdapter,
     traverse_uia_tree,

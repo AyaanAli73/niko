@@ -7,12 +7,12 @@ import json
 import sys
 from typing import Any
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.tools.browser_control.search.errors import SearchError
-from jarvis_lite.tools.browser_control.search.providers import SearchProviderRegistry
-from jarvis_lite.tools.browser_control.search.query_validation import validate_search_query
-from jarvis_lite.tools.browser_control.search.url_builder import (
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.tools.browser_control.search.errors import SearchError
+from niko.tools.browser_control.search.providers import SearchProviderRegistry
+from niko.tools.browser_control.search.query_validation import validate_search_query
+from niko.tools.browser_control.search.url_builder import (
     build_search_url,
     verify_encoded_roundtrip,
 )
@@ -90,7 +90,7 @@ def inspect_search_state(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.inspect_search",
-        description="Read-only inspection of JARVIS Lite search providers, query validation, and URL construction.",
+        description="Read-only inspection of Niko search providers, query validation, and URL construction.",
     )
     parser.add_argument("--providers", action="store_true", help="Show registered providers.")
     parser.add_argument("--capabilities", action="store_true", help="Show Part 3.2 capability matrix.")
@@ -105,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if data.get("query_check", {}).get("valid", True) else 1
 
     print("==============================================")
-    print("   JARVIS LITE - SEARCH INSPECTION (PART 3.2)")
+    print("   Niko LITE - SEARCH INSPECTION (PART 3.2)")
     print("==============================================")
     print(f"Search Enabled   : {data['search_enabled']}")
     print(f"Default Provider : {data['default_provider']} (mode={data['default_browser_mode']})")

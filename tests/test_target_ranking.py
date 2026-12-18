@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.vision.models import PhysicalBounds, PrivacyClassification
-from jarvis_lite.vision.targeting.candidate_ranker import (
+from niko.config.manager import ConfigurationManager
+from niko.vision.models import PhysicalBounds, PrivacyClassification
+from niko.vision.targeting.candidate_ranker import (
     filter_and_rank_candidates,
     fuse_cross_backend_evidence,
 )
-from jarvis_lite.vision.targeting.models import TargetCandidate
-from jarvis_lite.vision.targeting.multilingual_aliases import parse_target_request
+from niko.vision.targeting.models import TargetCandidate
+from niko.vision.targeting.multilingual_aliases import parse_target_request
 
 
 def test_semantic_ranks_before_ocr_and_disabled_rejected() -> None:

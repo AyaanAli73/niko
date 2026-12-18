@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from jarvis_lite.vision.models import (
+from niko.vision.models import (
     CanonicalControlType,
     ControlState,
     ObservationStatus,
@@ -13,7 +13,7 @@ from jarvis_lite.vision.models import (
     UIElementObservation,
     WindowObservation,
 )
-from jarvis_lite.vision.reference_registry import ElementReferenceRegistry
+from niko.vision.reference_registry import ElementReferenceRegistry
 
 
 def _obs(session_id: str, expires_at: str, bounds=(100, 100, 500, 400)) -> WindowObservation:

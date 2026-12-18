@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from jarvis_lite.agent.planner import ComplexityClass, MultiStepPlanner, classify_instruction_complexity
-from jarvis_lite.config import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.agent.planner import ComplexityClass, MultiStepPlanner, classify_instruction_complexity
+from niko.config import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def _planner() -> MultiStepPlanner:
@@ -38,10 +38,10 @@ def test_compound_chrome_youtube_play_plan() -> None:
 
 def test_compound_notepad_type_and_hinglish_and_safety() -> None:
     p = _planner()
-    r1 = p.plan('Open Notepad and type "Hello Jarvis"', job_id="j3")
+    r1 = p.plan('Open Notepad and type "Hello Niko"', job_id="j3")
     assert r1.status == "READY"
     assert [s.tool_id for s in r1.validated_plan.steps] == ["apps.open", "text.type"]
-    assert r1.validated_plan.steps[1].arguments == {"target": "notepad", "text": "Hello Jarvis"}
+    assert r1.validated_plan.steps[1].arguments == {"target": "notepad", "text": "Hello Niko"}
 
     r2 = p.plan("Chrome kholo aur YouTube pe lo-fi music search karo aur pehla video chalao", job_id="j4")
     assert r2.status == "READY"

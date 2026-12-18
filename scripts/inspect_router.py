@@ -6,12 +6,12 @@ import argparse
 import json
 import sys
 
-from jarvis_lite.brain.router import BrainRouter
-from jarvis_lite.commands.handlers import register_builtin_commands
-from jarvis_lite.commands.registry import CommandRegistry
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.tools.catalog import register_builtin_tools
-from jarvis_lite.tools.registry import ToolRegistry
+from niko.brain.router import BrainRouter
+from niko.commands.handlers import register_builtin_commands
+from niko.commands.registry import CommandRegistry
+from niko.config.manager import ConfigurationManager
+from niko.tools.catalog import register_builtin_tools
+from niko.tools.registry import ToolRegistry
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     if show_all or args.capabilities:
         report["capabilities"] = router.inspect_capabilities()
     if show_all or args.languages:
-        from jarvis_lite.brain.number_parser import SUPPORTED_NUMBER_WORDS, SUPPORTED_ORDINALS
+        from niko.brain.number_parser import SUPPORTED_NUMBER_WORDS, SUPPORTED_ORDINALS
 
         report["languages"] = {
             "supported_locales": list(cfg.brain.router.supported_locales),

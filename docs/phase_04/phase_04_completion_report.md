@@ -1,4 +1,4 @@
-# JARVIS Lite — Phase 04 Completion & Readiness Report (Parts 4.1–4.5)
+# Niko — Phase 04 Completion & Readiness Report (Parts 4.1–4.5)
 
 ## 1. Phase 04 Scope & Architecture Summary
 Phase 04 delivered five progressively hardened subsystems governed strictly by `ToolRegistry` & `ToolExecutor`:

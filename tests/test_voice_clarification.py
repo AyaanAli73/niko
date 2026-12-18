@@ -5,14 +5,14 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from jarvis_lite.core.application import JarvisApplication
-from jarvis_lite.voice.interaction.models import VoicePipelineStatus
-from jarvis_lite.voice.voice_router import VoiceCommandBridge
+from niko.core.application import NikoApplication
+from niko.voice.interaction.models import VoicePipelineStatus
+from niko.voice.voice_router import VoiceCommandBridge
 
 
 class TestVoiceClarification(unittest.TestCase):
     def test_distinguishes_recognition_intent_target_literal_and_stale_context(self) -> None:
-        app = JarvisApplication(project_root=Path("."))
+        app = NikoApplication(project_root=Path("."))
         snap = app.initialize()
         try:
             bridge = VoiceCommandBridge(command_service=app.command_service, config=snap.config)

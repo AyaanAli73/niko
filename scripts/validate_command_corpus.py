@@ -12,25 +12,25 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from jarvis_lite.brain.evaluation.corpus_loader import (  # noqa: E402
+from niko.brain.evaluation.corpus_loader import (  # noqa: E402
     VALID_SPLITS,
     load_dialogue_corpus,
     load_invalid_proposals_corpus,
     load_split_corpus,
 )
-from jarvis_lite.brain.evaluation.corpus_validator import (  # noqa: E402
+from niko.brain.evaluation.corpus_validator import (  # noqa: E402
     validate_dialogue_corpus,
     validate_invalid_proposals,
     validate_single_turn_corpus,
 )
-from jarvis_lite.brain.evaluation.dataset_split import verify_split_isolation  # noqa: E402
-from jarvis_lite.config.paths import resolve_project_root  # noqa: E402
-from jarvis_lite.tools.catalog import register_builtin_tools  # noqa: E402
-from jarvis_lite.tools.registry import ToolRegistry  # noqa: E402
+from niko.brain.evaluation.dataset_split import verify_split_isolation  # noqa: E402
+from niko.config.paths import resolve_project_root  # noqa: E402
+from niko.tools.catalog import register_builtin_tools  # noqa: E402
+from niko.tools.registry import ToolRegistry  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate JARVIS Lite Phase 05 evaluation corpora.")
+    parser = argparse.ArgumentParser(description="Validate Niko Phase 05 evaluation corpora.")
     parser.add_argument("--all", action="store_true", help="Validate single-turn splits, invalid proposals, and dialogue corpus.")
     parser.add_argument("--split", choices=list(VALID_SPLITS), default=None, help="Inspect specific split.")
     parser.add_argument("--coverage", action="store_true", help="Include domain/locale/decision breakdowns.")

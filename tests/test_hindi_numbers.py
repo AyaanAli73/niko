@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from jarvis_lite.voice.normalization.models import NormalizationStatus
-from jarvis_lite.voice.transcript_normalizer import VoiceTranscriptNormalizer
+from niko.voice.normalization.models import NormalizationStatus
+from niko.voice.transcript_normalizer import VoiceTranscriptNormalizer
 
 
 class TestHindiNumbersAndOrdinals(unittest.TestCase):
@@ -34,7 +34,7 @@ class TestHindiNumbersAndOrdinals(unittest.TestCase):
             self.assertFalse(res.extracted_slots.get("numeric_ambiguous", False), msg=f"Unexpected ambiguity on {raw}")
 
     def test_verb_auxiliary_do_never_parsed_as_two(self) -> None:
-        res_hi = self._norm.normalize("Jarvis, browser khol do.")
+        res_hi = self._norm.normalize("Niko, browser khol do.")
         self.assertNotIn("numeric_value", res_hi.extracted_slots)
         self.assertEqual(res_hi.canonical_command_text, "browser khol do")
 

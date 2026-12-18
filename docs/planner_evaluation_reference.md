@@ -1,4 +1,4 @@
-# JARVIS Lite — Planner & Routing Evaluation Reference (`Part 5.5`)
+# Niko — Planner & Routing Evaluation Reference (`Part 5.5`)
 
 ## 1. Corpus Schema & Split Structure
 Evaluation fixtures live under `tests/fixtures/`:

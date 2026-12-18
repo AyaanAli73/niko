@@ -13,10 +13,10 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from jarvis_lite.brain.local_model.integrity import compute_streaming_sha256
-from jarvis_lite.config.manager import ConfigurationManager
-from jarvis_lite.config.paths import resolve_project_root
-from jarvis_lite.voice.synthesis import (
+from niko.brain.local_model.integrity import compute_streaming_sha256
+from niko.config.manager import ConfigurationManager
+from niko.config.paths import resolve_project_root
+from niko.voice.synthesis import (
     TtsError,
     import_offline_tts_assets,
     load_tts_manifest,
@@ -47,7 +47,7 @@ def _download_file_verified(url: str, dest: Path) -> tuple[int, str]:
     h = hashlib.sha256()
     nbytes = 0
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "JARVIS-Lite/0.1 (Offline TTS Asset Prep)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Niko-Lite/0.1 (Offline TTS Asset Prep)"})
         with urllib.request.urlopen(req, timeout=120) as resp, tmp.open("wb") as out:
             while True:
                 buf = resp.read(256 * 1024)
