@@ -1,4 +1,4 @@
-"""Primary CLI entry point for JARVIS Lite (interactive shell and one-shot execution)."""
+"""Primary CLI entry point for Niko (interactive shell and one-shot execution)."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from jarvis_lite.project_info import APP_NAME, VERSION
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m jarvis_lite",
-        description="JARVIS Lite — Offline-first typed personal desktop assistant (Phase 01, Part 1.4).",
+        description="Niko — Offline-first typed personal desktop assistant (Phase 01, Part 1.4).",
     )
     parser.add_argument(
         "--version",
@@ -76,7 +76,7 @@ def main(
     input_stream: TextIO | None = None,
     output_stream: TextIO | None = None,
 ) -> int:
-    """Run JARVIS Lite CLI and return documented exit code (0, 1, 2, or 130)."""
+    """Run Niko CLI and return documented exit code (0, 1, 2, or 130)."""
     out = output_stream if output_stream is not None else sys.stdout
     parser = _build_parser()
     try:

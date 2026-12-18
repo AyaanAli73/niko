@@ -28,14 +28,14 @@ def format_result_json(result: CommandResult) -> str:
 
 def format_result_text(result: CommandResult, *, use_color: bool = False) -> str:
     """Format a CommandResult for terminal display."""
-    prefix = "JARVIS > "
+    prefix = "Niko > "
     if use_color:
         color_code = {
             CommandResultStatus.SUCCESS: "\033[92m",
             CommandResultStatus.WARNING: "\033[93m",
             CommandResultStatus.NOT_IMPLEMENTED: "\033[96m",
         }.get(result.status, "\033[91m")
-        prefix = f"{color_code}JARVIS >\033[0m "
+        prefix = f"{color_code}Niko >\033[0m "
 
     lines = [f"{prefix}{result.message}"]
     if result.warnings:

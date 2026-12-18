@@ -1,6 +1,6 @@
 <div align="center">
 
-# JARVIS Lite
+# Niko
 
 **Offline-first, CPU-first Windows Desktop AI Assistant**  
 *Voice-first, resource-conscious local intelligence with real PC control in English, Hindi, and Hinglish — zero paid AI APIs.*
@@ -19,7 +19,7 @@
 
 ## Overview
 
-**JARVIS Lite** is a modular, local-first Windows desktop assistant built against the 12-phase / 60-part [JARVIS Lite Blueprint](JARVIS_Lite_Blueprint_English.pdf).  
+**Niko** is a modular, local-first Windows desktop assistant built against the 12-phase / 60-part [Blueprint](JARVIS_Lite_Blueprint_English.pdf).  
 Every AI proposal is treated as **untrusted data**: only deterministic schema validation, explicit permission checks, and verified tool execution can operate the PC.
 
 ### Core Principles
@@ -32,7 +32,7 @@ Every AI proposal is treated as **untrusted data**: only deterministic schema va
 
 ## Blueprint Progress (`42 / 60` Parts Implemented — `70%`)
 
-Tracked against **JARVIS Lite Blueprint v1.0** (12 Phases × 5 Parts = 60 Build Parts):
+Tracked against **Blueprint v1.0** (12 Phases × 5 Parts = 60 Build Parts):
 
 | Phase | Focus | Parts Done | Status | Key Modules |
 | :---: | :--- | :---: | :---: | :--- |
@@ -132,7 +132,7 @@ py -3.14 -m venv .venv
 ## Repository Layout
 
 ```text
-jarvis-lite/
+niko/
 ├── main.py                              # Application entry point
 ├── JARVIS_Lite_Blueprint_English.pdf    # 12-phase / 60-part technical blueprint
 ├── config/                              # TOML configs, pronunciation lexicons, workflows

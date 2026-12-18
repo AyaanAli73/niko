@@ -1,5 +1,5 @@
 [project]
-name = "jarvis-lite"
+name = "niko"
 version = "0.1.0.dev0"
 description = "Offline-first, lightweight Windows desktop AI assistant."
 readme = "README.md"

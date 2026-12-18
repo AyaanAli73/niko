@@ -14,10 +14,10 @@ def render_banner(
     foundation_ready: bool,
     use_color: bool = False,
 ) -> str:
-    """Render the JARVIS Lite startup banner using live runtime state."""
+    """Render the Niko startup banner using live runtime state."""
     py_ver = ".".join(platform.python_version_tuple()[:2])
     status_label = "Foundation Ready" if foundation_ready else "Initialization Issues"
-    header = "J A R V I S  L I T E"
+    header = "       N I K O"
     if use_color:
         header = f"\033[96m{header}\033[0m"
 

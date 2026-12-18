@@ -1,4 +1,4 @@
-"""Interactive terminal command loop for JARVIS Lite."""
+"""Interactive terminal command loop for Niko."""
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ class InteractiveShell:
                 if not cleared:
                     _safe_write(
                         self._out,
-                        "JARVIS > Terminal clearing is unavailable on non-interactive streams.\n\n",
+                        "Niko > Terminal clearing is unavailable on non-interactive streams.\n\n",
                     )
                 continue
 

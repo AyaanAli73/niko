@@ -10,7 +10,7 @@ SCHEMA_VERSION = 1
 DEFAULT_CONFIG_DICT: dict[str, Any] = {
     "schema_version": SCHEMA_VERSION,
     "application": {
-        "name": "JARVIS Lite",
+        "name": "Niko",
         "language": "hinglish",
         "offline_ai": True,
         "debug": False,
@@ -1189,7 +1189,7 @@ DEFAULT_CONFIG_DICT: dict[str, Any] = {
     },
     "personality": {
         "enabled": True,
-        "assistant_name": "JARVIS",
+        "assistant_name": "Niko",
         "preset": "classic_jarvis",
         "language": "hinglish",
         "addressing_style": "sir",

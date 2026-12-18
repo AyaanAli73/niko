@@ -1,11 +1,11 @@
-# JARVIS Lite Configuration Template (Phase 01, Part 1.3)
+# Niko Configuration Template (Phase 01, Part 1.3)
 # Values below are initial engineering defaults, not measured resource guarantees.
 # Copy to config/config.toml or run: python -m scripts.check_config --init
 
 schema_version = 1
 
 [application]
-name = "JARVIS Lite"
+name = "Niko"
 language = "hinglish"
 offline_ai = true
 debug = false
@@ -476,7 +476,7 @@ resume_only_previous_authorized_mode = true
 
 [personality]
 enabled = true
-assistant_name = "JARVIS"
+assistant_name = "Niko"
 preset = "classic_jarvis"
 language = "hinglish"
 addressing_style = "sir"

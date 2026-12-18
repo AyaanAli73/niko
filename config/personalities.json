@@ -5,7 +5,7 @@
   "presets": [
     {
       "preset_id": "classic_jarvis",
-      "display_name": "Classic JARVIS",
+      "display_name": "Classic Niko",
       "description": "Calm, polished, respectful, concise, and confident when verified evidence supports it.",
       "default_addressing_style": "sir",
       "uses_acknowledgements": true,

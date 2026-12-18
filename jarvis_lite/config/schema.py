@@ -491,7 +491,7 @@ class PersonalityInteractionConfig:
 @dataclass(frozen=True)
 class PersonalityConfig:
     enabled: bool = True
-    assistant_name: str = "JARVIS"
+    assistant_name: str = "Niko"
     preset: str = "classic_jarvis"
     language: str = "hinglish"
     addressing_style: str = "sir"

@@ -51,7 +51,7 @@ class VoiceCapturePanel:
 
         self._tk = tk
         self._root = tk.Toplevel(parent) if parent is not None else tk.Tk()
-        self._root.title("JARVIS Lite — Push-to-Talk, Normalization & Transcript Review (Part 6.4)")
+        self._root.title("Niko — Push-to-Talk, Normalization & Transcript Review (Part 6.4)")
         self._root.geometry("580x620")
         self._root.resizable(False, False)
 
