@@ -1,0 +1,9 @@
+{"id": "tc-01", "query": "Find Save button.", "expected_action": "find", "discovery_only": true, "negated": false, "target": "Save", "role": "BUTTON"}
+{"id": "tc-02", "query": "Save button dhundo.", "expected_action": "find", "discovery_only": true, "negated": false, "target": "Save", "role": "BUTTON"}
+{"id": "tc-03", "query": "Click Search.", "expected_action": "click", "discovery_only": false, "negated": false, "target": "Search", "role": ""}
+{"id": "tc-04", "query": "Search button par click karo.", "expected_action": "click", "discovery_only": false, "negated": false, "target": "Search", "role": "BUTTON"}
+{"id": "tc-05", "query": "सेटिंग्स बटन पर क्लिक करो।", "expected_action": "click", "discovery_only": false, "negated": false, "target": "सेटिंग्स", "role": "BUTTON"}
+{"id": "tc-06", "query": "Save par click mat karo.", "expected_action": "find", "discovery_only": true, "negated": true, "target": "Save", "role": ""}
+{"id": "tc-07", "query": "Cancel button nahi, Apply button dhundo.", "expected_action": "find", "discovery_only": true, "negated": false, "target": "Apply", "role": "BUTTON"}
+{"id": "tc-08", "query": "Click element E003.", "expected_action": "click", "discovery_only": false, "negated": false, "ref": "E003"}
+{"id": "tc-09", "query": "Click browser element B005.", "expected_action": "click", "discovery_only": false, "negated": false, "ref": "B005"}

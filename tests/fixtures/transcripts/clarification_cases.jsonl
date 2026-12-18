@@ -1,0 +1,34 @@
+{"case_id": "clar_001", "locale": "auto", "raw_transcript": "Volume 40 aur badhao.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_NUMBER_AMBIGUOUS"}
+{"case_id": "clar_002", "locale": "auto", "raw_transcript": "वॉल्यूम 40 और बढ़ाओ।", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_NUMBER_AMBIGUOUS"}
+{"case_id": "clar_003", "locale": "auto", "raw_transcript": "Search YouTube for C plus plus tutorials.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_LITERAL_AMBIGUOUS"}
+{"case_id": "clar_004", "locale": "auto", "raw_transcript": "Open Chrom.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_ALIAS_AMBIGUOUS"}
+{"case_id": "clar_005", "locale": "auto", "raw_transcript": "Open Notpad.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_ALIAS_AMBIGUOUS"}
+{"case_id": "clar_006", "locale": "auto", "raw_transcript": "Open that thing.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_007", "locale": "auto", "raw_transcript": "Open app.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_008", "locale": "auto", "raw_transcript": "Woh kholo.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_009", "locale": "auto", "raw_transcript": "पहली वाली चलाओ।", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_INTENT_AMBIGUOUS"}
+{"case_id": "clar_010", "locale": "auto", "raw_transcript": "Pehli wali chalao.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_INTENT_AMBIGUOUS"}
+{"case_id": "clar_011", "locale": "auto", "raw_transcript": "Dusri file kholo.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_012", "locale": "auto", "raw_transcript": "Set volume.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_013", "locale": "auto", "raw_transcript": "Volume kar do.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_014", "locale": "auto", "raw_transcript": "Band karo.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_INTENT_AMBIGUOUS"}
+{"case_id": "clar_015", "locale": "auto", "raw_transcript": "Isko minimize karo.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_ALIAS_AMBIGUOUS"}
+{"case_id": "clar_016", "locale": "auto", "raw_transcript": "Isko pause karo.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "TRANSCRIPT_INTENT_AMBIGUOUS"}
+{"case_id": "clar_017", "locale": "auto", "raw_transcript": "Search for python on Google and YouTube.", "expected_statuses": ["CLARIFICATION_REQUIRED"]}
+{"case_id": "clar_018", "locale": "auto", "raw_transcript": "Search Google.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_019", "locale": "auto", "raw_transcript": "Search.", "expected_statuses": ["CLARIFICATION_REQUIRED"]}
+{"case_id": "clar_020", "locale": "auto", "raw_transcript": "Rename file.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CLARIFICATION_REQUIRED"}
+{"case_id": "clar_021", "locale": "auto", "raw_transcript": "Actually no, open Notepad.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "expected_error_code": "CONFLICTING_INSTRUCTION"}
+{"case_id": "clar_022", "locale": "auto", "raw_transcript": "Haan.", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_CONFIRMATION_UNTRUSTED"}
+{"case_id": "clar_023", "locale": "auto", "raw_transcript": "Yes.", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_CONFIRMATION_UNTRUSTED"}
+{"case_id": "clar_024", "locale": "auto", "raw_transcript": "Kar do.", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_CONFIRMATION_UNTRUSTED"}
+{"case_id": "clar_025", "locale": "auto", "raw_transcript": "हाँ।", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_CONFIRMATION_UNTRUSTED"}
+{"case_id": "clar_026", "locale": "auto", "raw_transcript": "Open Blender.", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_EXECUTION_BLOCKED"}
+{"case_id": "clar_027", "locale": "auto", "raw_transcript": "ब्लेंडर खोलो।", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_EXECUTION_BLOCKED"}
+{"case_id": "clar_028", "locale": "auto", "raw_transcript": "Delete important.txt.", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_EXECUTION_BLOCKED"}
+{"case_id": "clar_029", "locale": "auto", "raw_transcript": "Shutdown computer.", "expected_statuses": ["BLOCKED"], "expected_error_code": "VOICE_EXECUTION_BLOCKED"}
+{"case_id": "clar_030", "locale": "auto", "raw_transcript": "Open Chrome and close Notepad.", "expected_statuses": ["UNSUPPORTED"], "expected_error_code": "COMPOUND_COMMAND_UNSUPPORTED"}
+{"case_id": "clar_031", "locale": "auto", "raw_transcript": "[BLANK_AUDIO]", "expected_statuses": ["NO_SPEECH"], "expected_error_code": "TRANSCRIPT_EMPTY"}
+{"case_id": "clar_032", "locale": "auto", "raw_transcript": "", "expected_statuses": ["NO_SPEECH"], "expected_error_code": "TRANSCRIPT_EMPTY"}
+{"case_id": "clar_033", "locale": "hinglish", "raw_transcript": "Volume chalis kar do.", "expected_statuses": ["CLARIFICATION_REQUIRED"], "quality_flags": ["EXCESSIVE_BACKGROUND_NOISE"], "expected_error_code": "TRANSCRIPT_RECOGNITION_UNCERTAIN"}
+{"case_id": "clar_034", "locale": "hi", "raw_transcript": "वॉल्यूम पचास कर दो।", "expected_statuses": ["CLARIFICATION_REQUIRED"], "quality_flags": ["LOW_SIGNAL_LEVEL"], "expected_error_code": "TRANSCRIPT_RECOGNITION_UNCERTAIN"}

@@ -1,0 +1,4 @@
+# Development and testing dependencies (Phase 01)
+-r base.txt
+pytest>=7.4.0,<9.0.0
+ruff>=0.4.0,<1.0.0

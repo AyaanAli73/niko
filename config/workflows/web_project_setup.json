@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "workflow_id": "web_project_setup",
+  "version": 1,
+  "display_name": "Web Project Setup",
+  "description": "Create an approved web project folder with static reviewed index.html, style.css, and script.js files and open index.html in VS Code.",
+  "aliases": [
+    "web project setup",
+    "web project",
+    "web development project",
+    "web project banao"
+  ],
+  "category": "DEVELOPMENT",
+  "risk_level": "REVERSIBLE",
+  "default_timeout_seconds": 90,
+  "confirmation_policy": {
+    "required_for_mutations": true,
+    "always_required": true
+  },
+  "failure_policy": "STOP",
+  "enabled": true,
+  "introduced_in_phase": "Phase 04 (Part 4.5)",
+  "parameters": {
+    "root": {
+      "type": "approved_root_id",
+      "required": true,
+      "description": "Approved writable root ID for project creation.",
+      "prompt_text": "Sir, Web project kis approved folder mein banana hai?"
+    },
+    "project_name": {
+      "type": "safe_folder_name",
+      "required": true,
+      "max_length": 80,
+      "description": "Single-component safe web project folder name.",
+      "prompt_text": "Sir, Web project ka naam kya rakhna hai?"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "create_folder",
+      "display_name": "Create Web Project Folder",
+      "tool_id": "files.create_folder",
+      "arguments": {
+        "root": {"$param": "root"},
+        "name": {"$param": "project_name"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["root", "relative_path"]
+    },
+    {
+      "step_id": "create_html",
+      "display_name": "Create index.html",
+      "tool_id": "files.create_file",
+      "depends_on": ["create_folder"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_parent": {"$output": {"step": "create_folder", "field": "relative_path"}},
+        "name": "index.html"
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["relative_path"],
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "initialize_html",
+      "display_name": "Initialize index.html",
+      "tool_id": "files.initialize_text",
+      "depends_on": ["create_html"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_path": {"$output": {"step": "create_html", "field": "relative_path"}},
+        "text": {"$template": "web/index"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "create_css",
+      "display_name": "Create style.css",
+      "tool_id": "files.create_file",
+      "depends_on": ["create_folder"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_parent": {"$output": {"step": "create_folder", "field": "relative_path"}},
+        "name": "style.css"
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["relative_path"],
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "initialize_css",
+      "display_name": "Initialize style.css",
+      "tool_id": "files.initialize_text",
+      "depends_on": ["create_css"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_path": {"$output": {"step": "create_css", "field": "relative_path"}},
+        "text": {"$template": "web/style"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "create_js",
+      "display_name": "Create script.js",
+      "tool_id": "files.create_file",
+      "depends_on": ["create_folder"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_parent": {"$output": {"step": "create_folder", "field": "relative_path"}},
+        "name": "script.js"
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["relative_path"],
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "initialize_js",
+      "display_name": "Initialize script.js",
+      "tool_id": "files.initialize_text",
+      "depends_on": ["create_js"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_path": {"$output": {"step": "create_js", "field": "relative_path"}},
+        "text": {"$template": "web/script"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "launch_editor",
+      "display_name": "Launch Visual Studio Code",
+      "tool_id": "apps.open",
+      "arguments": {
+        "alias": "vscode"
+      },
+      "required": true,
+      "timeout_seconds": 15,
+      "accepted_outcomes": ["VERIFIED", "ALREADY_IN_REQUESTED_STATE", "UNVERIFIED"],
+      "verification_required": false,
+      "failure_policy": "STOP",
+      "requires_app": "vscode"
+    },
+    {
+      "step_id": "open_html",
+      "display_name": "Open index.html in VS Code",
+      "tool_id": "documents.open",
+      "depends_on": ["initialize_html", "launch_editor"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_path": {"$output": {"step": "create_html", "field": "relative_path"}},
+        "viewer": "vscode"
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED", "INPUT_SUBMITTED"],
+      "verification_required": false,
+      "failure_policy": "STOP",
+      "requires_app": "vscode"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{"case_id": "pron_01", "source_text": "JARVIS is ready.", "locale": "en", "expected_pronunciation_targets": ["jarvis"], "permitted_pronunciation_variants": ["jarvis"]}
+{"case_id": "pron_02", "source_text": "Open Chrome.", "locale": "en", "expected_pronunciation_targets": ["chrome"], "permitted_pronunciation_variants": ["chrome"]}
+{"case_id": "pron_03", "source_text": "Search YouTube.", "locale": "en", "expected_pronunciation_targets": ["youtube"], "permitted_pronunciation_variants": ["you tube"]}
+{"case_id": "pron_04", "source_text": "Launch VS Code.", "locale": "en", "expected_pronunciation_targets": ["v s code"], "permitted_pronunciation_variants": ["vs code", "visual studio code"]}
+{"case_id": "pron_05", "source_text": "Open Blender.", "locale": "en", "expected_pronunciation_targets": ["blender"], "permitted_pronunciation_variants": ["blender"]}
+{"case_id": "pron_06", "source_text": "Run Python.", "locale": "en", "expected_pronunciation_targets": ["python"], "permitted_pronunciation_variants": ["python"]}
+{"case_id": "pron_07", "source_text": "Check GitHub.", "locale": "en", "expected_pronunciation_targets": ["github"], "permitted_pronunciation_variants": ["git hub"]}
+{"case_id": "pron_08", "source_text": "Deploy on Netlify.", "locale": "en", "expected_pronunciation_targets": ["netlify"], "permitted_pronunciation_variants": ["netlify"]}
+{"case_id": "pron_09", "source_text": "Inspect JavaScript file.", "locale": "en", "expected_pronunciation_targets": ["javascript"], "permitted_pronunciation_variants": ["java script"]}
+{"case_id": "pron_10", "source_text": "Build React app.", "locale": "en", "expected_pronunciation_targets": ["react"], "permitted_pronunciation_variants": ["react"]}
+{"case_id": "pron_11", "source_text": "Start Unity editor.", "locale": "en", "expected_pronunciation_targets": ["unity"], "permitted_pronunciation_variants": ["unity"]}
+{"case_id": "pron_12", "source_text": "Load Qwen model.", "locale": "en", "expected_pronunciation_targets": ["kwen"], "permitted_pronunciation_variants": ["kwin", "qwen"]}
+{"case_id": "pron_13", "source_text": "Run Whisper recognition.", "locale": "en", "expected_pronunciation_targets": ["whisper"], "permitted_pronunciation_variants": ["whisper"]}
+{"case_id": "pron_14", "source_text": "Use Kokoro voice.", "locale": "en", "expected_pronunciation_targets": ["kokoro"], "permitted_pronunciation_variants": ["kokoro"]}
+{"case_id": "pron_15", "source_text": "Verify ONNX model.", "locale": "en", "expected_pronunciation_targets": ["onyx"], "permitted_pronunciation_variants": ["o n n x", "onnx"]}
+{"case_id": "pron_16", "source_text": "Check GGUF weights.", "locale": "en", "expected_pronunciation_targets": ["g g u f"], "permitted_pronunciation_variants": ["gguf"]}
+{"case_id": "pron_17", "source_text": "Monitor CPU usage.", "locale": "en", "expected_pronunciation_targets": ["c p u"], "permitted_pronunciation_variants": ["cpu"]}
+{"case_id": "pron_18", "source_text": "No GPU required.", "locale": "en", "expected_pronunciation_targets": ["g p u"], "permitted_pronunciation_variants": ["gpu"]}
+{"case_id": "pron_19", "source_text": "Check free RAM.", "locale": "en", "expected_pronunciation_targets": ["ram"], "permitted_pronunciation_variants": ["r a m"]}
+{"case_id": "pron_20", "source_text": "Inspect SSD space.", "locale": "en", "expected_pronunciation_targets": ["s s d"], "permitted_pronunciation_variants": ["ssd"]}
+{"case_id": "pron_21", "source_text": "Read PDF document.", "locale": "en", "expected_pronunciation_targets": ["p d f"], "permitted_pronunciation_variants": ["pdf"]}
+{"case_id": "pron_22", "source_text": "Parse HTML page.", "locale": "en", "expected_pronunciation_targets": ["h t m l"], "permitted_pronunciation_variants": ["html"]}
+{"case_id": "pron_23", "source_text": "Call local API.", "locale": "en", "expected_pronunciation_targets": ["a p i"], "permitted_pronunciation_variants": ["api"]}
+{"case_id": "pron_24", "source_text": "Compile C++ code.", "locale": "en", "expected_pronunciation_targets": ["c plus plus"], "permitted_pronunciation_variants": ["c++"]}
+{"case_id": "pron_25", "source_text": "Build C# project.", "locale": "en", "expected_pronunciation_targets": ["c sharp"], "permitted_pronunciation_variants": ["c#"]}
+{"case_id": "pron_26", "source_text": "Query SQL database.", "locale": "en", "expected_pronunciation_targets": ["s q l"], "permitted_pronunciation_variants": ["sql", "sequel"]}
+{"case_id": "pron_27", "source_text": "Validate JSON schema.", "locale": "en", "expected_pronunciation_targets": ["json"], "permitted_pronunciation_variants": ["j s o n", "jayson"]}

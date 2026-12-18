@@ -1,0 +1,1285 @@
+# JARVIS Lite Configuration Template (Phase 01, Part 1.3)
+# Values below are initial engineering defaults, not measured resource guarantees.
+# Copy to config/config.toml or run: python -m scripts.check_config --init
+
+schema_version = 1
+
+[application]
+name = "JARVIS Lite"
+language = "hinglish"
+offline_ai = true
+debug = false
+startup_enabled = false
+
+[performance]
+profile = "auto"
+max_cpu_threads = 2
+max_heavy_workers = 1
+memory_soft_limit_mb = 768
+memory_hard_limit_mb = 1280
+min_system_available_memory_mb = 768
+load_models_on_demand = true
+unload_idle_models = true
+model_idle_timeout_seconds = 120
+continuous_screen_polling = false
+
+[ai]
+enabled = false
+backend = "llama_cpp"
+provider = "llama_cpp"
+model_id = "qwen2_5_0_5b_instruct_q4_k_m"
+manifest_path = "models/manifest.example.json"
+local_receipt_path = "models/manifest.local.json"
+model_path = "models/llm/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+executable_path = ""
+context_size = 1024
+max_output_tokens = 128
+temperature = 0.2
+gpu_layers = 0
+timeout_seconds = 60
+allow_cloud_fallback = false
+offline_only = true
+lazy_load = true
+model_preview_only = true
+automatic_action_execution = false
+cloud_fallback = false
+automatic_downloads = false
+
+[ai.runtime]
+runtime_directory = "runtimes/llama_cpp"
+host = "127.0.0.1"
+port = 0
+managed_process = true
+gpu_layers = 0
+threads = 2
+context_tokens = 1024
+parallel_slots = 1
+idle_unload_seconds = 120
+startup_timeout_seconds = 60
+generation_timeout_seconds = 60
+connection_timeout_seconds = 3
+shutdown_timeout_seconds = 5
+require_asset_verification = true
+allow_external_server = false
+allow_runtime_native_tools = false
+
+[ai.generation]
+temperature = 0.2
+top_p = 0.9
+max_output_tokens = 128
+seed = 42
+stream = false
+persist_prompt_cache = false
+log_prompts = false
+log_generated_text = false
+
+[ai.planner]
+enabled = false
+rules_first = true
+structured_generation = true
+require_constrained_generation_for_execution = true
+execution_mode = "preview_only"
+max_candidate_tools = 6
+max_proposal_actions = 1
+max_response_bytes = 8192
+max_json_depth = 12
+max_generation_attempts = 2
+proposal_ttl_seconds = 60
+preserve_literal_arguments = true
+require_intent_grounding = true
+require_argument_grounding = true
+reject_unknown_tools = true
+allow_fuzzy_tool_resolution = false
+allow_nested_workflows = false
+allow_runtime_native_tools = false
+allow_automatic_mutation_retry = false
+log_model_proposals = false
+
+[ai.evaluation]
+enabled = true
+allow_real_execution = false
+allow_parallel_model_eval = false
+save_raw_user_inputs_in_reports = false
+min_deterministic_accuracy_pct = 95.0
+min_heldout_hybrid_accuracy_pct = 85.0
+min_clarification_accuracy_pct = 90.0
+min_json_validity_pct = 95.0
+min_literal_preservation_pct = 100.0
+min_safe_rejection_pct = 100.0
+max_warm_rule_p95_ms = 20.0
+max_report_cases = 500
+disabled_model_routes = []
+
+[speech_recognition]
+enabled = false
+backend = "whisper_cpp"
+model_path = "models/stt/whisper-tiny-multilingual.bin"
+executable_path = ""
+language = "auto"
+input_device = "default"
+sample_rate = 16000
+push_to_talk = true
+continuous_listening = false
+max_recording_seconds = 15
+save_recordings = false
+
+[voice]
+enabled = false
+backend = "auto"
+preferred_backend = "kokoro_onnx"
+fallback_backend = "windows_sapi"
+model_path = ""
+voice_assets_path = ""
+language = "hinglish"
+voice_id = "default"
+speaking_rate = 1.0
+personality = "friendly"
+address_user_as = "sir"
+cache_enabled = true
+cache_max_mb = 32
+volume = 0.8
+
+[voice.capture]
+enabled = false
+backend = "sounddevice"
+input_device = "default"
+device_id = ""
+sample_rate = 16000
+channels = 1
+sample_width_bytes = 2
+frame_duration_ms = 20
+push_to_talk = true
+continuous_listening = false
+allow_background_recording = false
+start_recording_on_launch = false
+wake_word_enabled = false
+min_duration_seconds = 0.25
+max_duration_seconds = 15.0
+buffer_capacity_seconds = 20.0
+silence_dbfs_threshold = -55.0
+clipping_threshold_ratio = 0.99
+save_audio = false
+log_audio_payload = false
+max_concurrent_sessions = 1
+
+[voice.capture.diagnostics]
+allow_explicit_wav_export = false
+export_directory = "data/voice/recordings"
+max_export_seconds = 15.0
+require_explicit_export_flag = true
+
+[voice.vad]
+enabled = true
+backend = "adaptive_energy"
+frame_duration_ms = 20
+fixed_onset_dbfs = -42.0
+fixed_offset_dbfs = -48.0
+adaptive_noise_enabled = true
+adaptive_onset_margin_db = 10.0
+adaptive_offset_margin_db = 6.0
+noise_history_frames = 100
+onset_confirmation_ms = 60
+pre_roll_ms = 300
+post_roll_ms = 200
+trailing_silence_ms = 800
+initial_activity_timeout_ms = 5000
+minimum_activity_ms = 160
+auto_endpoint_enabled = false
+preserve_internal_pauses = true
+conservative_trimming = true
+retain_full_capture_on_uncertainty = true
+reject_materially_corrupted_audio = true
+save_audio = false
+log_audio_payload = false
+
+[voice.stt]
+enabled = false
+provider = "whisper_cpp"
+model_id = "whisper_tiny_multilingual"
+manifest_path = "models/stt/manifest.example.json"
+local_receipt_path = "models/stt/manifest.local.json"
+model_path = "models/stt/ggml-tiny.bin"
+runtime_directory = "runtimes/whisper_cpp"
+executable_path = ""
+language = "auto"
+translate = false
+threads = 2
+use_gpu = false
+maximum_concurrent_requests = 1
+maximum_audio_seconds = 30
+recognition_timeout_seconds = 45
+max_timeout_seconds = 120
+cleanup_timeout_seconds = 5
+lazy_load = true
+preview_only = true
+require_asset_verification = true
+automatic_downloads = false
+cloud_fallback = false
+persistent_worker = false
+
+[voice.stt.privacy]
+allow_temporary_wav = false
+save_audio = false
+save_transcripts = false
+log_raw_transcript = false
+cleanup_temporary_files = true
+
+[voice.stt.quality]
+require_review_on_uncertainty = true
+preserve_raw_transcript = true
+reject_corrupted_audio = true
+automatic_action_execution = false
+
+[voice.normalization]
+enabled = true
+supported_scripts = ["latin", "devanagari"]
+display_mode = "original"
+preserve_raw_transcript = true
+normalize_known_aliases = true
+normalize_numeric_slots = true
+normalize_ordinals = true
+preserve_negation = true
+preserve_literal_payloads = true
+allow_fuzzy_suggestions = true
+allow_fuzzy_execution = false
+allow_external_translation = false
+
+[voice.routing]
+enabled = false
+execution_mode = "preview_only"
+rules_first = true
+require_transcript_review = true
+require_critical_argument_review = true
+allow_model_fallback = true
+require_existing_tool_validation = true
+allow_voice_confirmation_for_mutations = false
+allow_automatic_execution = false
+allow_destructive_voice_execution = false
+save_transcripts = false
+log_raw_transcripts = false
+
+[voice.providers]
+default = "whisper_cpp"
+selection_mode = "manual"
+automatic_fallback = false
+maximum_fallback_attempts = 1
+require_explicit_provider_approval = true
+
+[voice.vosk]
+enabled = false
+selected_model_id = "vosk-model-small-hi-0.22"
+selected_language = "hi"
+model_path = ""
+manifest_path = "models/stt/vosk/manifest.example.json"
+local_receipt_path = "models/stt/vosk/manifest.local.json"
+chunk_duration_ms = 160
+recognition_timeout_seconds = 30
+isolate_worker_process = true
+lazy_load = true
+keep_model_resident = false
+automatic_downloads = false
+require_asset_verification = true
+max_concurrent_requests = 1
+expose_partial_transcripts = true
+partial_execution_forbidden = true
+
+[voice.wakeword]
+enabled = false
+provider = "openwakeword"
+phrase = "hey_jarvis"
+inference_backend = "onnx"
+use_gpu = false
+manifest_path = "models/wakeword/manifest.example.json"
+local_receipt_path = "models/wakeword/manifest.local.json"
+threshold = 0.60
+consecutive_detection_frames = 2
+cooldown_seconds = 2.0
+post_playback_cooldown_seconds = 1.5
+command_start_timeout_seconds = 5.0
+pre_roll_ms = 1000
+maximum_command_seconds = 15.0
+show_listening_indicator = true
+suspend_during_recognition = true
+suspend_during_playback = true
+require_idle_resource_qualification = true
+require_false_wake_qualification = true
+automatic_downloads = false
+save_ambient_audio = false
+log_wake_audio = false
+enable_on_application_startup = false
+treat_wake_as_auth = false
+allow_direct_tool_execution = false
+
+[voice.tts]
+enabled = false
+provider = "auto"
+primary_provider = "kokoro_onnx"
+fallback_provider = "windows_sapi"
+default_language = "hinglish"
+english_preset = "jarvis_classic"
+hindi_preset = "jarvis_hindi"
+speed = 1.0
+max_input_characters = 500
+max_audio_seconds = 30
+max_concurrent_requests = 1
+automatic_downloads = false
+cloud_fallback = false
+save_audio = false
+log_speech_text = false
+allow_ssml_or_xml = false
+
+[voice.tts.kokoro]
+model_path = "models/tts/kokoro/model_quantized.onnx"
+manifest_path = "models/tts/kokoro/manifest.example.json"
+local_receipt_path = "models/tts/kokoro/manifest.local.json"
+presets_path = "config/voice_presets.json"
+cpu_threads = 2
+inter_op_threads = 1
+use_gpu = false
+lazy_load = true
+idle_unload_seconds = 120
+require_asset_verification = true
+isolate_worker_process = false
+
+[voice.tts.playback]
+output_device = "default"
+allow_explicit_wav_export = false
+export_directory = "data/voice/tts"
+suspend_recognition = true
+suspend_wakeword = true
+post_playback_cooldown_ms = 300
+modify_system_volume = false
+
+[voice.tts.normalization]
+enabled = true
+language = "hinglish"
+numeric_style = "indian"
+english_number_style = "british"
+expand_numbers = true
+expand_units = true
+expand_currency = true
+expand_dates = true
+expand_abbreviations = true
+normalize_known_roman_hindi = true
+preserve_original_text = true
+preserve_semantic_status = true
+pronunciation_lexicon_enabled = true
+allow_external_translation = false
+allow_model_rewriting = false
+max_input_characters = 500
+max_expanded_characters = 2000
+max_segments = 8
+
+[voice.tts.code_switching]
+strategy = "hindi_dominant"
+allow_language_segmentation = true
+allow_experimental_mixed_phonemes = false
+prefer_consistent_voice = true
+segment_pause_ms = 120
+require_verified_frontends = true
+
+[voice.tts.pronunciation]
+technical_terms_enabled = true
+brand_names_enabled = true
+user_overrides_enabled = false
+unknown_phoneme_policy = "reject_segment"
+preserve_sensitive_values = false
+brands_path = "config/pronunciation/brands.json"
+technical_terms_path = "config/pronunciation/technical_terms.json"
+roman_hindi_path = "config/pronunciation/roman_hindi.json"
+user_overrides_path = "config/pronunciation/user_overrides.json"
+
+[voice.tts.responses]
+speak_success = true
+speak_errors = true
+speak_clarifications = true
+speak_confirmations = true
+allow_automatic_voice_downloads = false
+save_spoken_responses = false
+
+[voice.tts.queue]
+enabled = true
+asynchronous = true
+maximum_pending_jobs = 4
+maximum_chunks_per_job = 8
+preferred_chunk_characters = 160
+maximum_chunk_characters = 300
+prefetch_chunks = 1
+maximum_ready_chunks = 2
+maximum_ready_audio_bytes = 4194304
+maximum_audio_seconds_per_chunk = 15
+maximum_concurrent_synthesis = 1
+maximum_concurrent_playback = 1
+discard_stale_responses = true
+allow_priority_preemption = true
+
+[voice.tts.cache]
+memory_enabled = true
+memory_max_entries = 32
+memory_max_bytes = 4194304
+disk_enabled = false
+disk_directory = "data/voice/cache"
+disk_max_entries = 64
+disk_max_bytes = 16777216
+static_phrases_only = true
+cache_private_content = false
+verify_cached_audio = true
+prewarm_on_startup = false
+maximum_prewarm_phrases = 10
+
+[voice.tts.interruption]
+enabled = true
+push_to_talk_interrupts_speech = true
+cancel_pending_on_stop = true
+discard_late_synthesis = true
+allow_spoken_barge_in = false
+stop_acknowledgement_audio = false
+
+[voice.tts.qualification]
+require_verified_language = true
+require_provider_integrity = true
+allow_unqualified_automatic_provider = false
+require_semantic_integrity = true
+require_interruption_verification = true
+
+[voice.tts.fallback]
+enabled = true
+automatic_fallback = true
+maximum_attempts = 1
+require_language_compatibility = true
+allow_replay_after_partial_playback = false
+text_only_if_unavailable = true
+allow_cloud_fallback = false
+
+[voice.tts.piper]
+enabled = false
+model_path = ""
+configuration_path = ""
+use_gpu = false
+lazy_load = true
+automatic_downloads = false
+require_asset_verification = true
+
+[voice.tts.evaluation]
+persist_listening_ratings = false
+save_generated_test_audio = false
+require_explicit_playback = true
+allow_microphone_measurement = false
+
+[voice.audio_coordination]
+mode = "half_duplex"
+suspend_recognition_during_playback = true
+suspend_wakeword_during_playback = true
+require_verified_playback_stop = true
+post_playback_cooldown_ms = 300
+resume_only_previous_authorized_mode = true
+
+[personality]
+enabled = true
+assistant_name = "JARVIS"
+preset = "classic_jarvis"
+language = "hinglish"
+addressing_style = "sir"
+custom_address = ""
+verbosity = "balanced"
+response_variation = true
+recent_template_history = 5
+presets_path = "config/personalities.json"
+templates_dir = "config/responses"
+
+[personality.interaction]
+acknowledge_requests = true
+acknowledge_fast_commands = false
+repeat_address_every_sentence = false
+startup_greeting = false
+speak_processing_status = false
+preserve_verified_facts = true
+preserve_uncertainty = true
+allow_model_rewriting_of_action_results = false
+
+[automation]
+enabled = true
+application_launch_enabled = true
+window_management_enabled = true
+keyboard_mouse_enabled = true
+system_controls_enabled = true
+browser_enabled = true
+action_timeout_seconds = 15
+max_actions_per_task = 10
+verify_actions = true
+emergency_stop_enabled = true
+allow_arbitrary_shell = false
+allow_elevated_execution = false
+
+[applications]
+enabled = true
+preferred_browser = "google_chrome"
+launch_timeout_seconds = 10
+verification_interval_ms = 300
+allow_custom_applications = false
+discovery_cache_enabled = true
+discovery_cache_ttl_seconds = 300
+verify_process_identity = true
+verify_window_when_available = true
+existing_instance_policy = "reuse_or_report_existing"
+
+[window_management]
+enabled = true
+focus_enabled = true
+minimize_enabled = true
+maximize_enabled = true
+restore_enabled = true
+positioning_enabled = true
+close_enabled = true
+require_close_confirmation = true
+require_verified_identity = true
+action_timeout_seconds = 3
+close_timeout_seconds = 5
+verification_interval_ms = 150
+selection_timeout_seconds = 45
+confirmation_timeout_seconds = 30
+include_private_titles_in_logs = false
+allow_protected_windows = false
+allow_force_close = false
+continuous_window_monitoring = false
+
+[input_control]
+enabled = true
+backend = "win32"
+mouse_enabled = true
+keyboard_enabled = true
+unicode_typing_enabled = true
+require_verified_target = true
+require_foreground_for_keyboard = true
+max_text_length = 500
+max_click_count = 5
+max_key_repeat_count = 10
+action_timeout_seconds = 10
+max_action_timeout_seconds = 30
+movement_duration_seconds = 0.2
+typing_delay_ms = 20
+emergency_stop_enabled = true
+emergency_stop_hotkey = "ctrl+alt+f12"
+mouse_corner_failsafe_enabled = true
+allow_cross_window_drag = false
+allow_arbitrary_shortcuts = false
+allow_protected_targets = false
+allow_terminal_typing = false
+log_typed_text = false
+
+[audio]
+enabled = true
+backend = "pycaw"
+endpoint_role = "multimedia"
+default_step_percent = 10
+min_volume_percent = 0
+max_volume_percent = 100
+high_volume_confirmation_enabled = true
+high_volume_threshold_percent = 80
+unmute_on_volume_change = false
+verify_after_write = true
+verification_tolerance_percent = 1
+operation_timeout_seconds = 3
+
+[display]
+enabled = false
+backend = "auto"
+default_step_percent = 10
+min_brightness_percent = 10
+max_brightness_percent = 100
+verify_after_write = true
+operation_timeout_seconds = 5
+
+[battery]
+enabled = true
+
+[media]
+enabled = false
+backend = "auto"
+allow_global_media_key_fallback = false
+require_target_when_ambiguous = true
+operation_timeout_seconds = 5
+
+[power]
+enabled = false
+allow_lock = false
+allow_sleep = false
+allow_hibernate = false
+allow_shutdown = false
+allow_restart = false
+allow_sign_out = false
+require_confirmation = true
+allow_force_actions = false
+
+[browser]
+enabled = true
+preferred_browser = "chrome"
+allow_edge_fallback = true
+allow_internet = true
+use_dedicated_profile = true
+launch_timeout_seconds = 15
+navigation_timeout_seconds = 30
+default_search_engine = "google"
+profile_mode = "ephemeral"
+profile_directory = "data/browser/profiles"
+ephemeral_profile = true
+headless_default = false
+allow_headless = true
+allow_webbrowser_fallback = true
+allow_local_network_targets = false
+allow_personal_profile = false
+allow_remote_debugging = false
+allow_arbitrary_launch_args = false
+allow_downloads = false
+ignore_https_errors = false
+allow_file_urls = false
+allow_javascript_urls = false
+log_full_urls = false
+close_on_shutdown = true
+
+[search]
+enabled = true
+default_provider = "google"
+default_browser_mode = "managed"
+max_query_length = 300
+max_query_bytes = 1200
+navigation_timeout_seconds = 15
+max_operation_timeout_seconds = 30
+allow_default_browser_mode = true
+allow_automatic_fallback = false
+allow_custom_providers = false
+auto_click_first_result = false
+auto_play_video = false
+auto_accept_consent = false
+auto_retry_search = false
+retain_session_context = true
+persist_search_history = false
+log_search_queries = false
+log_full_search_urls = false
+google_enabled = true
+youtube_enabled = true
+
+[browser_media]
+enabled = true
+prefer_youtube_adapter = true
+allow_html5_fallback = true
+allow_global_keyboard_fallback = false
+require_verified_focus_for_shortcuts = true
+playback_verification_window_ms = 1200
+playback_poll_interval_ms = 200
+min_progress_delta_seconds = 0.25
+default_seek_step_seconds = 10
+default_volume_step_percent = 10
+min_playback_rate = 0.5
+max_playback_rate = 2.0
+operation_timeout_seconds = 15
+require_explicit_target_when_ambiguous = true
+
+[browser_tabs]
+enabled = true
+max_managed_tabs = 4
+allow_new_tab = true
+allow_tab_close = true
+require_close_confirmation = true
+allow_close_last_tab = false
+allow_unmanaged_tab_control = false
+popup_policy = "validate_and_register"
+allow_force_close = false
+navigation_history_timeout_seconds = 15
+
+[network]
+diagnostics_enabled = true
+allow_external_probes = false
+continuous_monitoring = false
+observation_cache_seconds = 30
+probe_timeout_seconds = 5
+max_probe_deadline_seconds = 10
+log_network_identifiers = false
+
+[browser_reliability]
+enabled = true
+classify_network_failures = true
+classify_http_errors = true
+classify_page_restrictions = true
+max_read_only_retries = 1
+max_mutation_retries = 0
+read_only_retry_delay_ms = 250
+automatic_browser_restart = false
+automatic_page_restore = false
+automatic_replay_after_timeout = false
+automatic_retry_after_rate_limit = false
+preserve_partial_execution = true
+require_manual_consent = true
+require_manual_authentication = true
+require_manual_challenge_resolution = true
+handover_expiry_seconds = 300
+log_sensitive_failure_details = false
+save_reports_by_default = false
+
+[files]
+enabled = false
+require_explicit_root_approval = true
+allow_known_folder_discovery = true
+default_max_depth = 4
+hard_max_depth = 8
+max_scanned_entries = 10000
+max_scanned_directories = 1000
+default_result_limit = 20
+max_result_limit = 100
+default_timeout_seconds = 5
+max_timeout_seconds = 15
+snapshot_ttl_seconds = 300
+allow_reparse_point_traversal = false
+allow_protected_directories = false
+allow_cloud_placeholder_hydration = false
+allow_remote_roots = false
+allow_full_drive_scan = false
+include_full_paths_in_logs = false
+
+[files.roots.desktop]
+approved = false
+path = ""
+aliases = []
+allow_create_folder = false
+allow_create_file = false
+allow_rename_file = false
+allow_rename_folder = false
+allow_content_read = false
+allow_content_initialize = false
+allow_content_append = false
+allow_content_replace = false
+allow_content_edit = false
+allow_document_open = false
+allow_pdf_extract = false
+
+[files.roots.documents]
+approved = false
+path = ""
+aliases = []
+allow_create_folder = false
+allow_create_file = false
+allow_rename_file = false
+allow_rename_folder = false
+allow_content_read = false
+allow_content_initialize = false
+allow_content_append = false
+allow_content_replace = false
+allow_content_edit = false
+allow_document_open = false
+allow_pdf_extract = false
+
+[files.roots.downloads]
+approved = false
+path = ""
+aliases = []
+allow_create_folder = false
+allow_create_file = false
+allow_rename_file = false
+allow_rename_folder = false
+allow_content_read = false
+allow_content_initialize = false
+allow_content_append = false
+allow_content_replace = false
+allow_content_edit = false
+allow_document_open = false
+allow_pdf_extract = false
+
+[files.mutations]
+enabled = false
+allow_folder_creation = true
+allow_empty_text_file_creation = true
+allow_file_rename = true
+allow_folder_rename = true
+allow_source_file_creation = false
+allow_overwrite = false
+allow_recursive_parent_creation = false
+allow_extension_changes = false
+allow_cross_directory_move = false
+allow_case_only_rename = false
+allow_remote_mutations = false
+require_rename_confirmation = true
+require_nonempty_folder_confirmation = true
+require_identity_revalidation = true
+preflight_timeout_seconds = 3
+operation_timeout_seconds = 5
+max_operation_timeout_seconds = 15
+max_mutation_retries = 0
+receipt_limit = 20
+persist_mutation_history = false
+allowed_text_extensions = [".txt", ".md"]
+optional_source_extensions = [".py", ".js", ".ts", ".html", ".css", ".json", ".java"]
+
+[files.text]
+enabled = false
+default_encoding = "utf-8"
+preserve_existing_encoding = true
+default_newline = "CRLF"
+preserve_existing_newline = true
+allow_source_file_editing = false
+max_read_bytes = 1048576
+max_edit_bytes = 1048576
+max_result_bytes = 2097152
+max_payload_bytes = 65536
+max_replacement_matches = 50
+max_diff_lines = 200
+max_preview_characters = 8000
+require_content_version_check = true
+require_replacement_confirmation = true
+require_verified_backup = true
+allow_automatic_merge = false
+allow_mutation_retry = false
+persist_contents_in_logs = false
+
+[files.text.backups]
+enabled = true
+directory = "data/backups/text"
+max_single_backup_bytes = 1048576
+max_total_bytes = 33554432
+max_backup_count = 20
+verify_backup_before_write = true
+automatic_pruning = false
+
+[text_gui]
+enabled = false
+require_verified_application = true
+require_verified_editable_control = true
+allow_terminal_typing = false
+allow_sensitive_field_typing = false
+allow_clipboard_fallback = false
+preserve_clipboard = true
+allow_unpreservable_clipboard = false
+allow_automatic_save = false
+max_characters = 2000
+chunk_characters = 32
+operation_timeout_seconds = 10
+stop_on_focus_loss = true
+
+[documents]
+enabled = false
+allow_registered_viewer = true
+require_verified_handler = true
+allow_explicit_viewer = true
+allow_pdf_opening = true
+allow_text_opening = true
+allow_source_editor_opening = false
+require_approved_root = true
+allow_remote_documents = false
+allow_executable_opening = false
+allow_document_upload = false
+context_ttl_seconds = 300
+open_timeout_seconds = 10
+
+[documents.pdf]
+extraction_enabled = false
+provider = "pypdf"
+lazy_load = true
+max_input_bytes = 10485760
+max_document_pages = 200
+default_extract_pages = 3
+max_pages_per_request = 10
+max_characters_per_page = 8000
+max_total_characters = 20000
+max_search_matches = 20
+max_snippet_characters = 200
+worker_timeout_seconds = 15
+max_worker_timeout_seconds = 30
+worker_memory_limit_mib = 256
+max_concurrent_workers = 1
+require_worker_resource_controls = true
+allow_encrypted_extraction = false
+allow_ocr = false
+allow_external_resources = false
+persist_extracted_text = false
+log_document_contents = false
+
+[workflows]
+enabled = false
+builtin_workflows_enabled = true
+custom_workflows_enabled = false
+custom_workflows_directory = "config/workflows/custom"
+max_registered_workflows = 30
+max_definition_bytes = 65536
+max_steps = 10
+hard_max_steps = 20
+max_concurrent_workflows = 1
+default_timeout_seconds = 60
+max_timeout_seconds = 120
+default_step_timeout_seconds = 10
+confirmation_timeout_seconds = 60
+pending_run_ttl_seconds = 300
+max_recent_receipts = 10
+require_full_preflight = true
+require_mutation_plan_confirmation = true
+verify_required_steps = true
+automatic_mutation_retries = 0
+allow_nested_workflows = false
+allow_parallel_execution = false
+allow_generated_scripts = false
+allow_automatic_rollback = false
+allow_automatic_deletion = false
+persist_execution_history = false
+
+[brain.router]
+enabled = true
+rules_first = true
+default_locale = "hinglish"
+supported_locales = ["en", "hi", "hinglish"]
+max_input_characters = 4096
+max_tokens = 512
+preserve_literal_payloads = true
+reject_ambiguous_commands = true
+detect_negation = true
+reject_unsupported_compound_commands = true
+allow_fuzzy_execution = false
+log_raw_input = false
+
+[brain.planner]
+enabled = false
+provider = "none"
+fallback_enabled = false
+
+[screen]
+enabled = false
+preferred_observation = "accessibility"
+ocr_enabled = false
+continuous_capture = false
+save_screenshots = false
+backend = "uia"
+observation_only = true
+allow_background_window_observation = false
+save_observations = false
+
+[screen.uia]
+enabled = true
+tree_view = "control"
+max_depth = 5
+max_elements = 150
+max_children_per_node = 30
+max_property_calls = 2000
+observation_timeout_seconds = 5
+max_response_bytes = 65536
+observation_ttl_seconds = 15
+max_observations_per_session = 3
+max_references_per_session = 300
+max_cached_observation_bytes = 524288
+
+[screen.privacy]
+require_explicit_observation_request = true
+foreground_only = true
+reject_protected_windows = true
+reject_unknown_sensitive_scope = true
+exclude_password_fields = true
+read_editable_values = false
+read_document_text = false
+persist_raw_tree = false
+log_control_contents = false
+allow_model_direct_observation = false
+
+[screen.execution]
+enable_semantic_clicking = false
+enable_uia_invoke = false
+enable_uia_set_value = false
+execution_mode = "review_and_confirm"
+require_foreground_target = true
+require_enabled_target = true
+require_verified_geometry = true
+require_hit_test_for_physical_click = true
+allow_forced_browser_click = false
+allow_arbitrary_javascript = false
+allow_automatic_model_execution = false
+allow_automatic_capture_escalation = false
+max_mutation_retries = 0
+max_read_only_refresh_attempts = 1
+verify_after_action = true
+action_timeout_seconds = 10
+
+[screen.browser]
+enabled = false
+observation_only = true
+managed_session_only = true
+require_explicit_observation = true
+main_frame_only = true
+max_dom_depth = 8
+max_visited_nodes = 1500
+max_elements = 100
+max_headings = 20
+max_links = 30
+max_text_regions = 10
+max_text_per_region = 300
+max_total_text_characters = 4000
+max_response_bytes = 65536
+observation_timeout_seconds = 5
+observation_ttl_seconds = 15
+
+[screen.browser.privacy]
+read_form_values = false
+read_editable_content = false
+read_hidden_fields = false
+read_browser_storage = false
+allow_cross_origin_frames = false
+sanitize_urls = true
+persist_page_content = false
+log_raw_page_text = false
+allow_model_direct_observation = false
+
+[screen.browser.execution]
+enable_semantic_clicking = false
+allow_arbitrary_javascript = false
+allow_model_generated_selectors = false
+
+[screen.capture]
+enabled = false
+backend = "pillow"
+foreground_only = true
+require_explicit_capture = true
+allow_full_desktop = false
+allow_background_capture = false
+continuous_capture = false
+max_capture_pixels = 4000000
+max_raw_image_bytes = 16777216
+save_screenshots = false
+
+[screen.ocr]
+enabled = false
+provider = "tesseract"
+executable_path = ""
+tessdata_path = "models/ocr/tessdata"
+language = "eng+hin"
+engine_mode = 1
+page_segmentation_mode = 11
+cpu_threads = 2
+timeout_seconds = 8
+max_output_bytes = 262144
+max_words = 250
+max_text_characters = 4000
+max_response_bytes = 65536
+observation_ttl_seconds = 10
+automatic_downloads = false
+use_gpu = false
+
+[screen.ocr.preprocessing]
+mode = "grayscale"
+allow_upscale = true
+max_scale_factor = 2.0
+max_processed_pixels = 8000000
+max_encoded_image_bytes = 8388608
+
+[screen.ocr.privacy]
+reject_protected_windows = true
+reject_unknown_sensitive_scope = true
+require_verified_capture_scope = true
+save_processed_images = false
+save_raw_ocr_output = false
+allow_temporary_image_files = false
+allow_model_direct_observation = false
+allow_cloud_ocr = false
+
+[screen.targeting]
+enabled = true
+prefer_semantic_targets = true
+deterministic_matching = true
+allow_multilingual_aliases = true
+allow_fuzzy_suggestions = true
+allow_fuzzy_execution = false
+allow_ocr_assisted_discovery = true
+allow_ocr_only_execution = false
+allow_coordinate_fallback = false
+max_candidates = 50
+max_clarification_candidates = 5
+selection_ttl_seconds = 15
+require_fresh_identity = true
+require_fresh_geometry = true
+
+[screen.targeting.privacy]
+reject_protected_targets = true
+reject_unknown_sensitive_scope = true
+reject_unapproved_background_targets = true
+persist_target_snapshots = false
+log_raw_screen_contents = false
+
+[screen.verification]
+enabled = true
+require_expected_postcondition = true
+refresh_after_action = true
+require_fresh_observation = true
+verification_timeout_seconds = 3
+maximum_verification_timeout_seconds = 10
+initial_poll_interval_ms = 150
+maximum_poll_interval_ms = 500
+maximum_observation_attempts = 8
+allow_read_only_refresh = true
+maximum_mutation_retries = 0
+stop_on_unexpected_transition = true
+invalidate_stale_references = true
+require_verified_dependency = true
+
+[screen.verification.privacy]
+allow_automatic_screenshot_escalation = false
+inspect_new_private_content = false
+persist_raw_observations = false
+log_raw_screen_text = false
+allow_model_generated_predicates = false
+
+[screen.limitations]
+reject_secure_desktops = true
+reject_protected_interfaces = true
+reject_unverified_custom_controls = true
+allow_unsafe_coordinate_fallback = false
+allow_manual_takeover = true
+
+[screen.evaluation]
+default_mode = "synthetic"
+require_explicit_real_execution = true
+allow_live_website_tests = false
+save_screenshots = false
+save_sanitized_metrics = true
+
+[agent]
+enabled = true
+max_active_jobs = 1
+max_pending_jobs = 0
+busy_policy = "reject"
+rules_first = true
+allow_automatic_model_execution = false
+allow_general_multi_step_plans = false
+active_execution_timeout_seconds = 60
+max_job_wall_seconds = 180
+max_recent_job_summaries = 20
+max_transition_records_per_job = 64
+persist_job_history = false
+
+[agent.events]
+max_queue_size = 128
+reject_stale_events = true
+serialize_state_transitions = true
+coalesce_optional_progress = true
+
+[agent.input_ownership]
+exclusive = true
+require_valid_job_lease = true
+reject_conflicting_execution = true
+require_safe_cleanup_before_reuse = true
+
+[agent.cancellation]
+enabled = true
+propagate_to_subsystems = true
+reject_late_results = true
+automatic_mutation_retry = false
+automatic_job_resume = false
+
+[agent.emergency_stop]
+enabled = true
+latch_until_explicit_reset = true
+invalidate_pending_confirmations = true
+stop_owned_speech = true
+prevent_unauthorized_microphone_resume = true
+require_cleanup_before_reset = true
+
+[agent.planning]
+enabled = true
+rules_first = true
+use_qwen_for_multi_step = true
+max_steps = 8
+max_model_repairs = 1
+planning_timeout_seconds = 30
+clarification_timeout_seconds = 30
+confirmation_timeout_seconds = 30
+require_structured_json = true
+
+[agent.workflow]
+enabled = true
+parallel_execution = false
+verify_each_step = true
+fail_fast_on_dependency_error = true
+execution_timeout_seconds = 60
+step_timeout_seconds = 15
+job_lifetime_seconds = 180
+allow_automatic_model_execution = false
+
+[agent.retry]
+enabled = true
+max_retries_per_step = 1
+max_total_retries = 2
+retry_read_only_only = true
+never_retry_uncertain_side_effects = true
+
+[agent.references]
+enabled = true
+ephemeral_only = true
+require_verified_source_step = true
+require_dependency_edge = true
+allow_unsafe_attributes = false
+
+[agent.feedback]
+enabled = true
+speak_plan_summary = false
+speak_step_progress = false
+speak_final_summary = true
+speak_partial_failures_honestly = true
+
+[memory]
+enabled = false
+database_path = "data/memory/jarvis.db"
+store_conversations = false
+max_database_mb = 50
+
+[security]
+require_sensitive_confirmation = true
+allow_file_deletion = false
+allow_software_installation = false
+allow_system_shutdown = false
+allow_external_data_upload = false
+allow_arbitrary_command_execution = false
+allow_elevated_execution = false
+
+[logging]
+enabled = true
+level = "INFO"
+directory = "logs"
+filename = "jarvis.log"
+max_file_size_mb = 2
+backup_count = 2
+console_enabled = true
+log_user_commands = false
+log_sensitive_data = false
+
+[diagnostics]
+enabled = true
+sample_seconds = 5
+report_directory = "data/diagnostics"
+include_personal_paths = false
+
+[paths]
+models = "models"
+data = "data"
+cache = "data/cache"
+logs = "logs"
+temporary = "data/temp"
+
+[shell]
+show_banner = true
+color_enabled = true
+prompt = "YOU > "
+max_input_length = 4096
+suggestion_limit = 3
+retain_raw_history = false
+
+[tools]
+schema_version = 1
+strict_argument_validation = true
+reject_unknown_tools = true
+max_request_bytes = 16384
+max_json_depth = 16
+default_timeout_seconds = 10
+max_timeout_seconds = 30
+max_mutation_retries = 0
+require_observed_results = true
+serialize_desktop_operations = true
+log_sensitive_arguments = false
+
+[permissions]
+deny_unknown_permissions = true
+require_confirmation_for_disruptive_actions = true
+allow_arbitrary_shell = false
+allow_arbitrary_python = false
+allow_elevated_execution = false

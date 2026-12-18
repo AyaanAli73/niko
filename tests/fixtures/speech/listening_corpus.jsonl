@@ -1,0 +1,60 @@
+{"case_id": "en_01", "source_text": "Good morning, sir. Jarvis is ready.", "locale": "en", "response_kind": "GREETING", "expected_semantic_facts": ["jarvis", "ready"], "evaluation_split": "tuning"}
+{"case_id": "en_02", "source_text": "Sure, I can do that.", "locale": "en", "response_kind": "ACKNOWLEDGEMENT", "expected_semantic_facts": ["sure"], "evaluation_split": "tuning"}
+{"case_id": "en_03", "source_text": "Google Chrome is open.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["chrome", "open"], "evaluation_split": "eval"}
+{"case_id": "en_04", "source_text": "Visual Studio Code is ready.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["visual studio code", "ready"], "evaluation_split": "eval"}
+{"case_id": "en_05", "source_text": "Your available memory is 1.5 GB.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["memory", "one", "five"], "evaluation_split": "eval"}
+{"case_id": "en_06", "source_text": "The CPU temperature is 60 degrees Celsius.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["sixty"], "evaluation_split": "eval"}
+{"case_id": "en_07", "source_text": "Python version 3.14.4 is installed.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["python", "three point fourteen point four"], "evaluation_split": "eval"}
+{"case_id": "en_08", "source_text": "Three of five files were processed successfully.", "locale": "en", "response_kind": "PARTIAL_SUCCESS", "expected_semantic_facts": ["three", "five"], "evaluation_split": "eval"}
+{"case_id": "en_09", "source_text": "The operation could not be verified.", "locale": "en", "response_kind": "UNVERIFIED", "expected_semantic_facts": ["not", "verified"], "evaluation_split": "eval"}
+{"case_id": "en_10", "source_text": "Shall I rename this file?", "locale": "en", "response_kind": "CONFIRMATION_REQUIRED", "expected_semantic_facts": ["rename"], "evaluation_split": "eval"}
+{"case_id": "en_11", "source_text": "Certainly, sir.", "locale": "en", "response_kind": "ACKNOWLEDGEMENT", "expected_semantic_facts": ["certainly"], "evaluation_split": "tuning"}
+{"case_id": "en_12", "source_text": "Notepad could not be opened.", "locale": "en", "response_kind": "ERROR", "expected_semantic_facts": ["notepad", "not"], "evaluation_split": "eval"}
+{"case_id": "en_13", "source_text": "Which browser would you like to open?", "locale": "en", "response_kind": "CLARIFICATION_REQUIRED", "expected_semantic_facts": ["browser"], "evaluation_split": "eval"}
+{"case_id": "en_14", "source_text": "System volume is set to 40 percent.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["volume", "forty"], "evaluation_split": "eval"}
+{"case_id": "en_15", "source_text": "Search request for YouTube submitted.", "locale": "en", "response_kind": "UNVERIFIED", "expected_semantic_facts": ["youtube", "submitted"], "evaluation_split": "eval"}
+{"case_id": "en_16", "source_text": "The document was saved to your workspace.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["document", "saved"], "evaluation_split": "eval"}
+{"case_id": "en_17", "source_text": "Speech output has been cancelled.", "locale": "en", "response_kind": "CANCELLED", "expected_semantic_facts": ["cancelled"], "evaluation_split": "eval"}
+{"case_id": "en_18", "source_text": "Battery level is 85 percent.", "locale": "en", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["battery", "eighty"], "evaluation_split": "eval"}
+{"case_id": "en_19", "source_text": "No matching files were found in Documents.", "locale": "en", "response_kind": "ERROR", "expected_semantic_facts": ["no", "files"], "evaluation_split": "eval"}
+{"case_id": "en_20", "source_text": "Opening Settings now. Please confirm if you want to change audio output.", "locale": "en", "response_kind": "CONFIRMATION_REQUIRED", "expected_semantic_facts": ["settings", "confirm"], "evaluation_split": "eval"}
+{"case_id": "hi_01", "source_text": "नमस्ते सर। मैं आपकी मदद के लिए तैयार हूँ।", "locale": "hi", "response_kind": "GREETING", "expected_semantic_facts": ["नमस्ते"], "evaluation_split": "tuning"}
+{"case_id": "hi_02", "source_text": "बिल्कुल सर।", "locale": "hi", "response_kind": "ACKNOWLEDGEMENT", "expected_semantic_facts": ["बिल्कुल"], "evaluation_split": "tuning"}
+{"case_id": "hi_03", "source_text": "गूगल क्रोम खुल गया है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["क्रोम"], "evaluation_split": "eval"}
+{"case_id": "hi_04", "source_text": "सिस्टम वॉल्यूम 40 प्रतिशत है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["वॉल्यूम", "चालीस"], "evaluation_split": "eval"}
+{"case_id": "hi_05", "source_text": "आपके सिस्टम में 8 जीबी रैम है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["आठ"], "evaluation_split": "eval"}
+{"case_id": "hi_06", "source_text": "5 में से 3 फ़ाइलें प्रोसेस हुई हैं।", "locale": "hi", "response_kind": "PARTIAL_SUCCESS", "expected_semantic_facts": ["पाँच", "तीन"], "evaluation_split": "eval"}
+{"case_id": "hi_07", "source_text": "क्रोम नहीं खुल पाया।", "locale": "hi", "response_kind": "ERROR", "expected_semantic_facts": ["नहीं"], "evaluation_split": "eval"}
+{"case_id": "hi_08", "source_text": "कृपया दोबारा बताइए।", "locale": "hi", "response_kind": "CLARIFICATION_REQUIRED", "expected_semantic_facts": ["दोबारा"], "evaluation_split": "tuning"}
+{"case_id": "hi_09", "source_text": "आपको कौन-सा एप्लिकेशन खोलना है?", "locale": "hi", "response_kind": "CLARIFICATION_REQUIRED", "expected_semantic_facts": ["एप्लिकेशन"], "evaluation_split": "eval"}
+{"case_id": "hi_10", "source_text": "इस ऑपरेशन की पुष्टि आवश्यक है।", "locale": "hi", "response_kind": "CONFIRMATION_REQUIRED", "expected_semantic_facts": ["पुष्टि"], "evaluation_split": "eval"}
+{"case_id": "hi_11", "source_text": "जी सर, समझ गया।", "locale": "hi", "response_kind": "ACKNOWLEDGEMENT", "expected_semantic_facts": ["जी"], "evaluation_split": "tuning"}
+{"case_id": "hi_12", "source_text": "नोटपैड खुल गया है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["नोटपैड"], "evaluation_split": "eval"}
+{"case_id": "hi_13", "source_text": "बैटरी स्तर 75 प्रतिशत है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["पचहत्तर"], "evaluation_split": "eval"}
+{"case_id": "hi_14", "source_text": "यह कार्य सत्यापित नहीं हो सका।", "locale": "hi", "response_kind": "UNVERIFIED", "expected_semantic_facts": ["नहीं"], "evaluation_split": "eval"}
+{"case_id": "hi_15", "source_text": "फ़ाइल का नाम बदल दिया गया है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["फ़ाइल"], "evaluation_split": "eval"}
+{"case_id": "hi_16", "source_text": "कमांड रद्द कर दिया गया है।", "locale": "hi", "response_kind": "CANCELLED", "expected_semantic_facts": ["रद्द"], "evaluation_split": "eval"}
+{"case_id": "hi_17", "source_text": "डिस्क में 100 जीबी स्थान उपलब्ध है।", "locale": "hi", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["सौ"], "evaluation_split": "eval"}
+{"case_id": "hi_18", "source_text": "क्या मैं इस फ़ाइल को सेव करूँ?", "locale": "hi", "response_kind": "CONFIRMATION_REQUIRED", "expected_semantic_facts": ["सेव"], "evaluation_split": "eval"}
+{"case_id": "hi_19", "source_text": "कोई फ़ाइल नहीं मिली।", "locale": "hi", "response_kind": "ERROR", "expected_semantic_facts": ["नहीं"], "evaluation_split": "eval"}
+{"case_id": "hi_20", "source_text": "यूट्यूब पर खोज अनुरोध भेज दिया गया है।", "locale": "hi", "response_kind": "UNVERIFIED", "expected_semantic_facts": ["यूट्यूब"], "evaluation_split": "eval"}
+{"case_id": "hg_01", "source_text": "Sir, Chrome khul gaya hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["क्रोम"], "evaluation_split": "eval"}
+{"case_id": "hg_02", "source_text": "Bilkul sir, VS Code ready hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["तैयार"], "evaluation_split": "tuning"}
+{"case_id": "hg_03", "source_text": "Sir, RAM usage 45 percent hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["रैम"], "evaluation_split": "eval"}
+{"case_id": "hg_04", "source_text": "Aapke system mein 1.5 GB free memory hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["memory"], "evaluation_split": "eval"}
+{"case_id": "hg_05", "source_text": "YouTube par Python tutorial search karne ki request bhej di hai.", "locale": "hinglish", "response_kind": "UNVERIFIED", "expected_semantic_facts": ["यूट्यूब", "पाइथन"], "evaluation_split": "eval"}
+{"case_id": "hg_06", "source_text": "Project folder create ho gaya hai, lekin editor launch verify nahi hua.", "locale": "hinglish", "response_kind": "PARTIAL_SUCCESS", "expected_semantic_facts": ["नहीं"], "evaluation_split": "eval"}
+{"case_id": "hg_07", "source_text": "Sir, volume chalis percent kar doon?", "locale": "hinglish", "response_kind": "CONFIRMATION_REQUIRED", "expected_semantic_facts": ["वॉल्यूम"], "evaluation_split": "eval"}
+{"case_id": "hg_08", "source_text": "Chrome open nahi hua. Aap dobara try kar sakte hain.", "locale": "hinglish", "response_kind": "ERROR", "expected_semantic_facts": ["क्रोम", "नहीं"], "evaluation_split": "eval"}
+{"case_id": "hg_09", "source_text": "Teen files process ho gayi hain, do baaki hain.", "locale": "hinglish", "response_kind": "PARTIAL_SUCCESS", "expected_semantic_facts": ["files"], "evaluation_split": "eval"}
+{"case_id": "hg_10", "source_text": "Sir, Python 3.14.4 installed hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["पाइथन", "तीन"], "evaluation_split": "eval"}
+{"case_id": "hg_11", "source_text": "Theek hai sir, Notepad khol raha hoon.", "locale": "hinglish", "response_kind": "ACKNOWLEDGEMENT", "expected_semantic_facts": ["नोटपैड"], "evaluation_split": "tuning"}
+{"case_id": "hg_12", "source_text": "Ji sir, command cancel ho gaya hai.", "locale": "hinglish", "response_kind": "CANCELLED", "expected_semantic_facts": ["cancel"], "evaluation_split": "eval"}
+{"case_id": "hg_13", "source_text": "Kaunsa application open karna hai sir?", "locale": "hinglish", "response_kind": "CLARIFICATION_REQUIRED", "expected_semantic_facts": ["application"], "evaluation_split": "eval"}
+{"case_id": "hg_14", "source_text": "Battery level 65 percent hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["battery"], "evaluation_split": "eval"}
+{"case_id": "hg_15", "source_text": "File rename karne ke liye confirm kijiye.", "locale": "hinglish", "response_kind": "CONFIRMATION_REQUIRED", "expected_semantic_facts": ["confirm"], "evaluation_split": "eval"}
+{"case_id": "hg_16", "source_text": "Documents folder mein koi matching PDF nahi mila.", "locale": "hinglish", "response_kind": "ERROR", "expected_semantic_facts": ["नहीं"], "evaluation_split": "eval"}
+{"case_id": "hg_17", "source_text": "GitHub page browser mein khol diya gaya hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["गिटहब"], "evaluation_split": "eval"}
+{"case_id": "hg_18", "source_text": "System mute kar diya gaya hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["mute"], "evaluation_split": "eval"}
+{"case_id": "hg_19", "source_text": "Operation poora nahi ho paya.", "locale": "hinglish", "response_kind": "ERROR", "expected_semantic_facts": ["नहीं"], "evaluation_split": "eval"}
+{"case_id": "hg_20", "source_text": "Sir, 200 MB RAM free hai.", "locale": "hinglish", "response_kind": "VERIFIED_SUCCESS", "expected_semantic_facts": ["रैम"], "evaluation_split": "eval"}

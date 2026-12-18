@@ -1,0 +1,4 @@
+# Optional Python dependency for Part 8.3 authorized window screenshot capture & preprocessing (NOT installed automatically)
+# Verified on Python 3.14.4 Windows x64:
+#   .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements/vision-ocr.txt
+pillow==13.0.0

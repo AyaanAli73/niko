@@ -1,0 +1,7 @@
+# Phase 08, Part 8.5 — Post-Action Verification, Unsupported Interfaces & Quality Gate
+
+## Implemented Components
+- **Configuration**: `[screen.verification]`, `[screen.verification.privacy]`, `[screen.limitations]`, `[screen.evaluation]` in `jarvis_lite/config/schema.py`, `defaults.py`, `loader.py`, `validator.py`, `config/config.toml`, `config/config.example.toml`.
+- **Verification (`jarvis_lite/vision/verification/`)**: `models.py`, `state_comparator.py`, `verifiers.py`, `unsupported_interfaces.py`, `verification_service.py`.
+- **Evaluation (`jarvis_lite/vision/evaluation/`)**: `evaluator.py` + `120`-case `tests/fixtures/screen_verification/verification_cases.jsonl`.
+- **Integration & CLIs**: `ScreenInteractionService`, `vision/diagnostics.py`, `core/health.py` (`screen_verification`), `vision_commands.py` (`vision.verification.status`, `vision.verification.last_result`), `scripts/{inspect_screen_verification,screen_verification_smoke_test,evaluate_screen_understanding,benchmark_screen_understanding,screen_quality_gate}.py`, `scripts/run_screen_checks.ps1`, and `10` test suites (`tests/test_expected_state.py`, `test_screen_state_comparison.py`, `test_window_verification.py`, `test_browser_verification.py`, `test_control_state_verification.py`, `test_visual_verification.py`, `test_delayed_transitions.py`, `test_unsupported_interfaces.py`, `test_verification_privacy.py`, `test_screen_quality_gate.py`).

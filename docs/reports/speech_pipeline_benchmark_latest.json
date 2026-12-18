@@ -1,0 +1,44 @@
+{
+  "benchmark": "part_7_4_speech_pipeline",
+  "chunking_ms": 0.0785,
+  "chunk_count_sample": 4,
+  "idle_stop_latency_ms": 0.049,
+  "baseline_rss_mb": 44.04,
+  "after_rss_mb": 107.89,
+  "delta_rss_mb": 63.85,
+  "results": {
+    "chunked_en": {
+      "status": "COMPLETED",
+      "provider_id": "kokoro_onnx",
+      "chunks": 4,
+      "cold_first_audio_ms": 2312.03,
+      "cold_total_ms": 8214.84,
+      "warm_first_audio_median_ms": 1293.19,
+      "warm_total_median_ms": 7360.75
+    },
+    "cache_comparison": {
+      "miss_ms": 1407.17,
+      "hit_ms": 0.32,
+      "cache_stats": {
+        "memory_enabled": true,
+        "disk_enabled": false,
+        "memory_entries": 1,
+        "memory_bytes": 86400,
+        "memory_max_entries": 32,
+        "memory_max_bytes": 4194304,
+        "disk_entries": 0,
+        "disk_bytes": 0,
+        "disk_max_entries": 64,
+        "disk_max_bytes": 16777216,
+        "hits": 1,
+        "misses": 1,
+        "evictions": 0,
+        "corrupt_rejections": 0
+      }
+    },
+    "prefetch_comparison": {
+      "no_prefetch_total_ms": 7225.67,
+      "prefetch_1_total_ms": 6750.58
+    }
+  }
+}

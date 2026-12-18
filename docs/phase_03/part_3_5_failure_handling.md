@@ -1,0 +1,9 @@
+# Phase 03, Part 3.5 — Network Awareness, Failure Classification & Recovery (`JARVIS-P03-005`)
+
+## Summary
+Completes Phase 03 browser resilience by adding:
+- **Network Diagnostics (`network_state.py`, `connectivity_probe.py`)**: Privacy-safe `psutil` interface inspection, passive session reachability tracking, 30s session-scoped probe cache, and explicitly authorized approved-provider TLS/DNS probes (`network.status`, `network.diagnose`).
+- **Centralized Failure Classifier & Mappers (`exception_mapper.py`, `http_classifier.py`, `page_state_classifier.py`, `failure_classifier.py`, `failure_formatter.py`)**: Deterministic precedence handling cancellation, validation/permissions, resource budgets, driver/session loss, closed/stale pages, TLS errors, login/consent/CAPTCHA/rate-limits, DNS/transport/offline distinctions, HTTP status codes (`401..504`), timeouts, layout recognition (`DOM_LAYOUT_UNRECOGNIZED` vs `EMPTY_RESULTS_CONFIRMED`), media failures, and partial execution (`VIDEO_PAGE_OPENED_PLAYBACK_PENDING`).
+- **Safe Recovery & Handover (`recovery_policy.py`, `retry_policy.py`, `handover.py`, `session_recovery.py`)**: Strict `max_mutation_retries = 0`, bounded read-only retry (`max_read_only_retries = 1`), session/page-bound `ManualHandover`, non-replaying `browser.recovery_reinspect`, and confirmation-gated `browser.recovery_restart_session`.
+- **Part 3.3 Prerequisite Bridge (`dom/`)**: Implemented missing semantic DOM result extraction, ad/channel/hidden/duplicate filtering, `browser.inspect_results`, `browser.open_video_result`, and `browser.play_result` wired to Part 3.4 media playback verification.
+- **CLIs & Fixtures**: `scripts/inspect_network.py`, `scripts/inspect_browser_failures.py`, `scripts/browser_failure_smoke_test.py`, `scripts/browser_quality_gate.py`, `scripts/run_browser_checks.ps1`, and `tests/fixtures/browser/failure_fixture_server.py`.

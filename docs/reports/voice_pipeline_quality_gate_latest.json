@@ -1,0 +1,27 @@
+{
+  "quality_gate": "phase_06_part_6_4",
+  "part_6_5_ready": true,
+  "phase_06_complete": false,
+  "gates": [
+    {
+      "id": "config_and_voice_policy_locks",
+      "status": "PASS",
+      "details": "valid=True, effective_mode=preview_only, external_translation=False"
+    },
+    {
+      "id": "whisper_assets_prerequisite",
+      "status": "PASS",
+      "details": "Verified multilingual Whisper Tiny (ggml-tiny.bin) and whisper.cpp (b5907)."
+    },
+    {
+      "id": "part_6_4_normalization_and_security_suite",
+      "status": "PASS",
+      "details": "......................                                                   [100%]"
+    },
+    {
+      "id": "live_bilingual_microphone_20_utterance_eval",
+      "status": "VERIFICATION_PENDING",
+      "details": "Offline SAPI EN audio tested cleanly; 10 quiet + 10 noisy live human Hinglish/Hindi mic utterances pending user capture."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"case_id": "tts_en_01", "language": "en-gb", "text": "Good morning, sir.", "expected_valid": true}
+{"case_id": "tts_en_02", "language": "en-gb", "text": "Google Chrome is ready.", "expected_valid": true}
+{"case_id": "tts_en_03", "language": "en-us", "text": "Sure, I can do that.", "expected_valid": true}
+{"case_id": "tts_hi_01", "language": "hi-in", "text": "नमस्ते सर।", "expected_valid": true}
+{"case_id": "tts_hi_02", "language": "hi-in", "text": "क्रोम खुल गया है।", "expected_valid": true}
+{"case_id": "tts_sec_01", "language": "en-gb", "text": "<speak>Injected</speak>", "expected_valid": false, "expected_error": "TTS_SYNTHESIS_FAILED"}
+{"case_id": "tts_sec_02", "language": "en-gb", "text": "क्रोम खुल गया है।", "expected_valid": false, "expected_error": "TTS_LANGUAGE_UNSUPPORTED"}

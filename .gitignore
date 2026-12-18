@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Development and Test Artifacts
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build Outputs
+build/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Local Settings and Secrets
+.env
+.env.*
+config.local.toml
+config/config.local.toml
+config/config.toml.bak_*
+
+# Runtime data & caches
+data/cache/
+data/temp/
+data/memory/
+data/screenshots/
+data/audio/
+
+# Generated diagnostic, test, and benchmark reports (keep .gitkeep)
+data/diagnostics/*.json
+data/diagnostics/*.txt
+data/test_reports/*.json
+data/test_reports/*.txt
+data/benchmarks/*.json
+data/benchmarks/*.txt
+data/reports/*.json
+data/reports/*.txt
+data/workflows/
+data/backups/
+config/workflows/custom/
+
+# Isolated JARVIS browser profiles and reports (keep .gitkeep)
+data/browser/profiles/
+data/browser/reports/*.json
+
+# Local voice capture recordings & scratch audio (never track user recordings)
+data/voice/recordings/
+data/voice/tmp/
+data/voice/cache/
+data/voice/*.wav
+
+# Offline wheelhouse
+wheelhouse/
+
+# Future model/runtime assets (keep models/README.md and tracked manifests)
+models/*
+!models/README.md
+!models/manifest.example.json
+!models/stt/manifest.example.json
+!models/licenses/
+runtimes/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

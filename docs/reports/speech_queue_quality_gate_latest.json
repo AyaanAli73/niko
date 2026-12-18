@@ -1,0 +1,53 @@
+{
+  "gate": "phase_07_part_7_4_speech_queue",
+  "status": "VERIFICATION_PENDING",
+  "part_7_5_ready": true,
+  "phase_07_complete": false,
+  "tests_passed": true,
+  "test_summary": ".......................s.....                                            [100%]",
+  "privacy_locks_ok": true,
+  "kokoro_neural_ready": true,
+  "queue_status": {
+    "enabled": true,
+    "asynchronous": true,
+    "active_generation": 1,
+    "synthesis_state": "IDLE",
+    "playback_state": "IDLE",
+    "pending_jobs": 0,
+    "active_jobs": 0,
+    "ready_chunks": 0,
+    "ready_audio_bytes": 0,
+    "mic_suspended": false,
+    "limits": {
+      "maximum_pending_jobs": 4,
+      "maximum_chunks_per_job": 8,
+      "preferred_chunk_characters": 160,
+      "maximum_chunk_characters": 300,
+      "prefetch_chunks": 1,
+      "maximum_ready_chunks": 2,
+      "maximum_ready_audio_bytes": 4194304,
+      "maximum_concurrent_synthesis": 1,
+      "maximum_concurrent_playback": 1
+    }
+  },
+  "cache_stats": {
+    "memory_enabled": true,
+    "disk_enabled": false,
+    "memory_entries": 0,
+    "memory_bytes": 0,
+    "memory_max_entries": 32,
+    "memory_max_bytes": 4194304,
+    "disk_entries": 0,
+    "disk_bytes": 0,
+    "disk_max_entries": 64,
+    "disk_max_bytes": 16777216,
+    "hits": 0,
+    "misses": 0,
+    "evictions": 0,
+    "corrupt_rejections": 0
+  },
+  "blockers": [],
+  "pending_verification": [
+    "Live human listening & physical PTT interruption evaluation not supplied yet."
+  ]
+}

@@ -1,0 +1,12 @@
+# Optional offline Hey Jarvis wake-word detector for Phase 06 Part 6.5.
+# Default activation mode remains Push-to-Talk; wake-word listening is opt-in and disabled by default.
+# Inspected via:
+#   .\.venv\Scripts\python.exe -m pip install --dry-run --only-binary=:all: --no-cache-dir openwakeword onnxruntime
+# Result on Python 3.14.4 Windows x64:
+#   Binary wheels available for openwakeword==0.6.0, onnxruntime==1.32.0 (CPU),
+#   numpy==2.5.5, scipy==1.18.1, scikit-learn==1.10.0, requests==2.34.2.
+# Do NOT install onnxruntime-gpu or tensorflow.
+# Install only when explicitly approved:
+#   .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-cache-dir -r requirements\voice-wakeword.txt
+openwakeword==0.6.0
+onnxruntime==1.32.0

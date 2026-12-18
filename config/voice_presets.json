@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "default_english_preset": "jarvis_classic",
+  "default_hindi_preset": "jarvis_hindi",
+  "presets": [
+    {
+      "preset_id": "jarvis_classic",
+      "display_name": "JARVIS Classic (British English Male)",
+      "provider_id": "kokoro_onnx",
+      "voice_id": "bm_george",
+      "language": "en-GB",
+      "kokoro_lang_code": "b",
+      "speed": 1.0,
+      "provisional": true,
+      "notes": "Default English candidate; naturalness pending human listening verification."
+    },
+    {
+      "preset_id": "jarvis_hindi",
+      "display_name": "JARVIS Hindi (Hindi Male)",
+      "provider_id": "kokoro_onnx",
+      "voice_id": "hm_omega",
+      "language": "hi-IN",
+      "kokoro_lang_code": "h",
+      "speed": 1.0,
+      "provisional": true,
+      "notes": "Default Hindi candidate; requires Hindi phonemizer verification and listening evaluation."
+    },
+    {
+      "preset_id": "jarvis_us_male",
+      "display_name": "JARVIS US English Male",
+      "provider_id": "kokoro_onnx",
+      "voice_id": "am_michael",
+      "language": "en-US",
+      "kokoro_lang_code": "a",
+      "speed": 1.0,
+      "provisional": true,
+      "notes": "Optional US English male candidate."
+    },
+    {
+      "preset_id": "jarvis_en_female",
+      "display_name": "English Clear Female Candidate",
+      "provider_id": "kokoro_onnx",
+      "voice_id": "af_heart",
+      "language": "en-US",
+      "kokoro_lang_code": "a",
+      "speed": 1.0,
+      "provisional": true,
+      "notes": "Optional US English female candidate."
+    },
+    {
+      "preset_id": "jarvis_hi_female",
+      "display_name": "Hindi Female Candidate",
+      "provider_id": "kokoro_onnx",
+      "voice_id": "hf_alpha",
+      "language": "hi-IN",
+      "kokoro_lang_code": "h",
+      "speed": 1.0,
+      "provisional": true,
+      "notes": "Optional Hindi female candidate."
+    },
+    {
+      "preset_id": "sapi_en_desktop",
+      "display_name": "Windows SAPI Desktop English Fallback",
+      "provider_id": "windows_sapi",
+      "voice_id": "sapi_default_en",
+      "language": "en-US",
+      "kokoro_lang_code": "",
+      "speed": 1.0,
+      "provisional": false,
+      "notes": "Uses installed Windows desktop SAPI English voice; cannot synthesize Hindi unless Hindi SAPI voice is installed."
+    }
+  ]
+}

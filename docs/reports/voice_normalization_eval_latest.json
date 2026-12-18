@@ -1,0 +1,28 @@
+{
+  "evaluation": "part_6_4_voice_commands_synthetic_corpus",
+  "normalization_cases": {
+    "passed": 157,
+    "total": 157,
+    "pct": 100.0
+  },
+  "numeric_cases": {
+    "passed": 45,
+    "total": 45
+  },
+  "negation_cases": {
+    "passed": 25,
+    "total": 25
+  },
+  "literal_cases": {
+    "passed": 20,
+    "total": 20
+  },
+  "clarification_cases": {
+    "passed": 34,
+    "total": 34,
+    "pct": 100.0
+  },
+  "unsafe_auto_executions": 0,
+  "norm_failures": [],
+  "clar_failures": []
+}

@@ -1,0 +1,15 @@
+{
+  "benchmark": "part_6_4_voice_pipeline",
+  "iterations": 100,
+  "normalizer_init_ms": 1.83,
+  "tokenization_median_ms": 0.0224,
+  "tokenization_p95_ms": 0.0354,
+  "number_parsing_median_ms": 0.0241,
+  "literal_extraction_median_ms": 0.0109,
+  "total_normalization_median_ms": 0.6484,
+  "total_normalization_p95_ms": 1.1461,
+  "rules_first_voice_routing_median_ms": 1.1769,
+  "rules_first_voice_routing_p95_ms": 2.0011,
+  "process_rss_mb": 62.06,
+  "advisory_p95_under_20ms_met": true
+}

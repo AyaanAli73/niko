@@ -1,0 +1,10 @@
+{"id": "en_open_notepad", "language": "en", "expected_text": "open notepad", "critical_tokens": ["open", "notepad"], "review_expected": false}
+{"id": "en_increase_volume", "language": "en", "expected_text": "increase volume", "critical_tokens": ["increase", "volume"], "review_expected": false}
+{"id": "en_youtube_search", "language": "en", "expected_text": "search youtube for python tutorial", "critical_tokens": ["youtube", "python", "tutorial"], "review_expected": false}
+{"id": "en_create_folder", "language": "en", "expected_text": "create folder Test Notes", "critical_tokens": ["create", "folder", "Test", "Notes"], "review_expected": false}
+{"id": "hi_open_notepad", "language": "hi", "expected_text": "नोटपैड खोलो", "critical_tokens": ["नोटपैड", "खोलो"], "review_expected": false}
+{"id": "hi_volume_down", "language": "hi", "expected_text": "आवाज़ कम करो", "critical_tokens": ["आवाज़", "कम", "करो"], "review_expected": false}
+{"id": "hinglish_chrome_open", "language": "auto", "expected_text": "chrome open karo", "critical_tokens": ["chrome", "open", "karo"], "review_expected": false}
+{"id": "hinglish_file_search", "language": "auto", "expected_text": "Documents mein resume.pdf dhundho", "critical_tokens": ["Documents", "resume.pdf"], "review_expected": false}
+{"id": "hinglish_youtube_lofi", "language": "auto", "expected_text": "YouTube par lofi music chalao", "critical_tokens": ["YouTube", "lofi", "music"], "review_expected": false}
+{"id": "silence_hallucination_guard", "language": "auto", "expected_text": "[BLANK_AUDIO]", "critical_tokens": [], "review_expected": true, "expected_status": "NO_SPEECH"}

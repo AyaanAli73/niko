@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "revision": "2026.12.14.1",
+  "category": "brands_and_applications",
+  "notes": "Speech-only pronunciation entries aligning with ApplicationRegistry canonical names & developer tools.",
+  "entries": [
+    {
+      "term": "Google Chrome",
+      "aliases": ["Chrome"],
+      "language": "hi",
+      "spoken_text": "क्रोम",
+      "spoken_by_term": {"Google Chrome": "गूगल क्रोम", "Chrome": "क्रोम"},
+      "match_mode": "whole_phrase",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "YouTube",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "यूट्यूब",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "VS Code",
+      "aliases": ["Visual Studio Code"],
+      "language": "en",
+      "spoken_text": "V S Code",
+      "spoken_by_term": {"VS Code": "V S Code", "Visual Studio Code": "Visual Studio Code"},
+      "match_mode": "whole_phrase",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "VS Code",
+      "aliases": ["Visual Studio Code"],
+      "language": "hi",
+      "spoken_text": "वी एस कोड",
+      "spoken_by_term": {"VS Code": "वी एस कोड", "Visual Studio Code": "विज़ुअल स्टूडियो कोड"},
+      "match_mode": "whole_phrase",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Microsoft Edge",
+      "aliases": ["Edge"],
+      "language": "hi",
+      "spoken_text": "माइक्रोसॉफ्ट एज",
+      "spoken_by_term": {"Microsoft Edge": "माइक्रोसॉफ्ट एज", "Edge": "एज"},
+      "match_mode": "whole_phrase",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Notepad",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "नोटपैड",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Calculator",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "कैलकुलेटर",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "PowerShell",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "पावरशेल",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Windows Terminal",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "विंडोज़ टर्मिनल",
+      "match_mode": "whole_phrase",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Windows",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "विंडोज़",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "JARVIS",
+      "aliases": ["Jarvis"],
+      "language": "en",
+      "spoken_text": "Jarvis",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "JARVIS",
+      "aliases": ["Jarvis"],
+      "language": "hi",
+      "spoken_text": "जार्विस",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Blender",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "ब्लेंडर",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Python",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "पाइथन",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "JavaScript",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "जावास्क्रिप्ट",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Java",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "जावा",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "GitHub",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "गिटहब",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Git",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "गिट",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Netlify",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "नेटलिफ़ाई",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Unity",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "यूनिटी",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "React",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "रिएक्ट",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Angular",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "एंगुलर",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Qwen",
+      "aliases": [],
+      "language": "en",
+      "spoken_text": "Kwen",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Qwen",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "क्वेन",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Whisper",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "व्हिस्पर",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    },
+    {
+      "term": "Kokoro",
+      "aliases": [],
+      "language": "hi",
+      "spoken_text": "कोकोरो",
+      "match_mode": "whole_token",
+      "case_sensitive": false,
+      "source": "reviewed_builtin",
+      "enabled": true
+    }
+  ]
+}

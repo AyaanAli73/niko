@@ -1,0 +1,24 @@
+{
+  "benchmark": "part_6_3_stt",
+  "mode": "real_model",
+  "threads": 2,
+  "language": "auto",
+  "runs": [
+    {
+      "sample": "sapi_search_youtube.wav",
+      "audio_duration_ms": 3020.0,
+      "wall_ms": 1369.57,
+      "transcription_duration_ms": 1369.46,
+      "inference_ms": 1218.36,
+      "cleanup_ms": 0.27,
+      "peak_worker_rss_mb": 187.14,
+      "realtime_factor": 0.4535,
+      "status": "TRANSCRIBED_REVIEW_REQUIRED",
+      "detected_language": "en",
+      "cleanup_status": "cleaned",
+      "error_code": null,
+      "raw_text_redacted_length": 34
+    }
+  ],
+  "residual_temp_files": []
+}

@@ -1,0 +1,44 @@
+[project]
+name = "jarvis-lite"
+version = "0.1.0.dev0"
+description = "Offline-first, lightweight Windows desktop AI assistant."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "psutil>=5.9.0,<7.0.0",
+  "pycaw>=20251023",
+  "comtypes>=1.4.8",
+  "playwright>=1.50.0,<2.0.0",
+  "sounddevice>=0.5.6,<0.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0,<9.0.0",
+  "ruff>=0.4.0,<1.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+markers = [
+  "unit: fast isolated unit tests",
+  "integration: foundation component integration tests",
+  "e2e: end-to-end CLI subprocess tests",
+  "security: security boundary and privacy tests",
+  "smoke: real environment smoke checks",
+  "windows: Windows-specific integration checks",
+  "windows_automation: Opt-in real Windows application launch smoke tests",
+  "browser_automation: Opt-in real Playwright browser smoke tests",
+  "performance: opt-in performance and memory tests",
+  "slow: longer-running tests",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["data", "models", "runtimes", "wheelhouse", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

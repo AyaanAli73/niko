@@ -1,0 +1,6 @@
+{"case_id": "int_01", "stage": "queued", "text": "First queued notice. Second queued notice.", "expect_outcome": "SYNTHESIS_CANCELLED"}
+{"case_id": "int_02", "stage": "mid_synthesis", "text": "Chunk one starts. Chunk two follows. Chunk three ends.", "expect_outcome": "SYNTHESIS_CANCELLED"}
+{"case_id": "int_03", "stage": "first_chunk_playback", "text": "Opening Chrome now. Ready for commands.", "expect_outcome": "PLAYBACK_STOPPED"}
+{"case_id": "int_04", "stage": "later_chunk_playback", "text": "One. Two. Three. Four.", "expect_outcome": "PLAYBACK_STOPPED"}
+{"case_id": "int_05", "stage": "ptt_barge_in", "text": "Reading system summary.", "expect_outcome": "PLAYBACK_STOPPED"}
+{"case_id": "int_06", "stage": "shutdown", "text": "Shutting down speech pipeline.", "expect_outcome": "SHUTTING_DOWN"}

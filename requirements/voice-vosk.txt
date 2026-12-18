@@ -1,0 +1,9 @@
+# Optional offline single-language STT fallback for Phase 06 Part 6.5.
+# Mandatory offline speech recognition works with Whisper Tiny + whisper.cpp alone.
+# Inspected via:
+#   .\.venv\Scripts\python.exe -m pip install --dry-run --only-binary=:all: --no-cache-dir vosk==0.3.45
+# Result on Python 3.14.4 Windows x64:
+#   vosk-0.3.45-py3-none-win_amd64.whl exists, but strict wheel-only resolution stops
+#   on transitive dependency 'srt' (source tarball only on PyPI, no binary wheel).
+# Install only when explicitly approved (with 'srt' wheel or approved build if needed):
+vosk==0.3.45

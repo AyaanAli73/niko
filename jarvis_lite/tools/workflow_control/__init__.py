@@ -1,0 +1,50 @@
+"""Phase 04 Part 4.5 declarative reusable workflows & safe orchestration package."""
+
+from jarvis_lite.tools.workflow_control.errors import WORKFLOW_ERROR_CODES, WorkflowControlError
+from jarvis_lite.tools.workflow_control.models import (
+    CompiledStep,
+    CompiledWorkflowPlan,
+    PreflightIssue,
+    PreflightReport,
+    RecoveryOption,
+    StepExecutionReceipt,
+    StepStatus,
+    UndoEligibilityCategory,
+    UndoExecutionResult,
+    UndoOption,
+    WorkflowCategory,
+    WorkflowConfirmationChallenge,
+    WorkflowDefinition,
+    WorkflowExecutionReceipt,
+    WorkflowFailurePolicy,
+    WorkflowParameter,
+    WorkflowParameterType,
+    WorkflowStatus,
+    WorkflowStepDefinition,
+)
+from jarvis_lite.tools.workflow_control.registry import WorkflowRegistry
+
+__all__ = [
+    "WORKFLOW_ERROR_CODES",
+    "WorkflowControlError",
+    "WorkflowCategory",
+    "WorkflowParameterType",
+    "WorkflowFailurePolicy",
+    "WorkflowStatus",
+    "StepStatus",
+    "UndoEligibilityCategory",
+    "WorkflowParameter",
+    "WorkflowStepDefinition",
+    "WorkflowDefinition",
+    "CompiledStep",
+    "CompiledWorkflowPlan",
+    "PreflightIssue",
+    "PreflightReport",
+    "StepExecutionReceipt",
+    "WorkflowExecutionReceipt",
+    "RecoveryOption",
+    "UndoOption",
+    "WorkflowConfirmationChallenge",
+    "UndoExecutionResult",
+    "WorkflowRegistry",
+]

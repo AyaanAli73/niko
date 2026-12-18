@@ -1,0 +1,5 @@
+{"file": "english.png", "width": 320, "height": 120, "language": "eng", "expected_text": "Submit Cancel Settings"}
+{"file": "hindi.png", "width": 320, "height": 120, "language": "hin", "expected_text": "सेटिंग्स सहेजें रद्द"}
+{"file": "mixed_language.png", "width": 400, "height": 140, "language": "eng+hin", "expected_text": "Search खोजें Open"}
+{"file": "small_text.png", "width": 120, "height": 48, "language": "eng", "expected_text": "OK"}
+{"file": "privacy_fixture.png", "width": 300, "height": 100, "language": "eng", "expected_text": "Password Protected Target"}

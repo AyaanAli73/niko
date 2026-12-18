@@ -1,0 +1,219 @@
+{"case_id": "norm_hi_num_000", "source_text": "मान 0 है।", "language": "hi", "expected_contains": ["शून्य"], "must_not_contain": []}
+{"case_id": "norm_hi_num_001", "source_text": "मान 1 है।", "language": "hi", "expected_contains": ["एक"], "must_not_contain": []}
+{"case_id": "norm_hi_num_002", "source_text": "मान 2 है।", "language": "hi", "expected_contains": ["दो"], "must_not_contain": []}
+{"case_id": "norm_hi_num_003", "source_text": "मान 3 है।", "language": "hi", "expected_contains": ["तीन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_004", "source_text": "मान 4 है।", "language": "hi", "expected_contains": ["चार"], "must_not_contain": []}
+{"case_id": "norm_hi_num_005", "source_text": "मान 5 है।", "language": "hi", "expected_contains": ["पाँच"], "must_not_contain": []}
+{"case_id": "norm_hi_num_006", "source_text": "मान 6 है।", "language": "hi", "expected_contains": ["छह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_007", "source_text": "मान 7 है।", "language": "hi", "expected_contains": ["सात"], "must_not_contain": []}
+{"case_id": "norm_hi_num_008", "source_text": "मान 8 है।", "language": "hi", "expected_contains": ["आठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_009", "source_text": "मान 9 है।", "language": "hi", "expected_contains": ["नौ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_010", "source_text": "मान 10 है।", "language": "hi", "expected_contains": ["दस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_011", "source_text": "मान 11 है।", "language": "hi", "expected_contains": ["ग्यारह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_012", "source_text": "मान 12 है।", "language": "hi", "expected_contains": ["बारह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_013", "source_text": "मान 13 है।", "language": "hi", "expected_contains": ["तेरह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_014", "source_text": "मान 14 है।", "language": "hi", "expected_contains": ["चौदह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_015", "source_text": "मान 15 है।", "language": "hi", "expected_contains": ["पंद्रह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_016", "source_text": "मान 16 है।", "language": "hi", "expected_contains": ["सोलह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_017", "source_text": "मान 17 है।", "language": "hi", "expected_contains": ["सत्रह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_018", "source_text": "मान 18 है।", "language": "hi", "expected_contains": ["अठारह"], "must_not_contain": []}
+{"case_id": "norm_hi_num_019", "source_text": "मान 19 है।", "language": "hi", "expected_contains": ["उन्नीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_020", "source_text": "मान 20 है।", "language": "hi", "expected_contains": ["बीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_021", "source_text": "मान 21 है।", "language": "hi", "expected_contains": ["इक्कीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_022", "source_text": "मान 22 है।", "language": "hi", "expected_contains": ["बाईस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_023", "source_text": "मान 23 है।", "language": "hi", "expected_contains": ["तेईस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_024", "source_text": "मान 24 है।", "language": "hi", "expected_contains": ["चौबीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_025", "source_text": "मान 25 है।", "language": "hi", "expected_contains": ["पच्चीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_026", "source_text": "मान 26 है।", "language": "hi", "expected_contains": ["छब्बीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_027", "source_text": "मान 27 है।", "language": "hi", "expected_contains": ["सत्ताईस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_028", "source_text": "मान 28 है।", "language": "hi", "expected_contains": ["अट्ठाईस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_029", "source_text": "मान 29 है।", "language": "hi", "expected_contains": ["उनतीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_030", "source_text": "मान 30 है।", "language": "hi", "expected_contains": ["तीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_031", "source_text": "मान 31 है।", "language": "hi", "expected_contains": ["इकतीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_032", "source_text": "मान 32 है।", "language": "hi", "expected_contains": ["बत्तीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_033", "source_text": "मान 33 है।", "language": "hi", "expected_contains": ["तैंतीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_034", "source_text": "मान 34 है।", "language": "hi", "expected_contains": ["चौंतीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_035", "source_text": "मान 35 है।", "language": "hi", "expected_contains": ["पैंतीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_036", "source_text": "मान 36 है।", "language": "hi", "expected_contains": ["छत्तीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_037", "source_text": "मान 37 है।", "language": "hi", "expected_contains": ["सैंतीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_038", "source_text": "मान 38 है।", "language": "hi", "expected_contains": ["अड़तीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_039", "source_text": "मान 39 है।", "language": "hi", "expected_contains": ["उनतालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_040", "source_text": "मान 40 है।", "language": "hi", "expected_contains": ["चालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_041", "source_text": "मान 41 है।", "language": "hi", "expected_contains": ["इकतालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_042", "source_text": "मान 42 है।", "language": "hi", "expected_contains": ["बयालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_043", "source_text": "मान 43 है।", "language": "hi", "expected_contains": ["तैंतालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_044", "source_text": "मान 44 है।", "language": "hi", "expected_contains": ["चवालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_045", "source_text": "मान 45 है।", "language": "hi", "expected_contains": ["पैंतालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_046", "source_text": "मान 46 है।", "language": "hi", "expected_contains": ["छियालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_047", "source_text": "मान 47 है।", "language": "hi", "expected_contains": ["सैंतालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_048", "source_text": "मान 48 है।", "language": "hi", "expected_contains": ["अड़तालीस"], "must_not_contain": []}
+{"case_id": "norm_hi_num_049", "source_text": "मान 49 है।", "language": "hi", "expected_contains": ["उनचास"], "must_not_contain": []}
+{"case_id": "norm_hi_num_050", "source_text": "मान 50 है।", "language": "hi", "expected_contains": ["पचास"], "must_not_contain": []}
+{"case_id": "norm_hi_num_051", "source_text": "मान 51 है।", "language": "hi", "expected_contains": ["इक्यावन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_052", "source_text": "मान 52 है।", "language": "hi", "expected_contains": ["बावन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_053", "source_text": "मान 53 है।", "language": "hi", "expected_contains": ["तिरपन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_054", "source_text": "मान 54 है।", "language": "hi", "expected_contains": ["चौवन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_055", "source_text": "मान 55 है।", "language": "hi", "expected_contains": ["पचपन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_056", "source_text": "मान 56 है।", "language": "hi", "expected_contains": ["छप्पन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_057", "source_text": "मान 57 है।", "language": "hi", "expected_contains": ["सत्तावन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_058", "source_text": "मान 58 है।", "language": "hi", "expected_contains": ["अट्ठावन"], "must_not_contain": []}
+{"case_id": "norm_hi_num_059", "source_text": "मान 59 है।", "language": "hi", "expected_contains": ["उनसठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_060", "source_text": "मान 60 है।", "language": "hi", "expected_contains": ["साठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_061", "source_text": "मान 61 है।", "language": "hi", "expected_contains": ["इकसठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_062", "source_text": "मान 62 है।", "language": "hi", "expected_contains": ["बासठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_063", "source_text": "मान 63 है।", "language": "hi", "expected_contains": ["तिरसठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_064", "source_text": "मान 64 है।", "language": "hi", "expected_contains": ["चौंसठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_065", "source_text": "मान 65 है।", "language": "hi", "expected_contains": ["पैंसठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_066", "source_text": "मान 66 है।", "language": "hi", "expected_contains": ["छियासठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_067", "source_text": "मान 67 है।", "language": "hi", "expected_contains": ["सड़सठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_068", "source_text": "मान 68 है।", "language": "hi", "expected_contains": ["अड़सठ"], "must_not_contain": []}
+{"case_id": "norm_hi_num_069", "source_text": "मान 69 है।", "language": "hi", "expected_contains": ["उनहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_070", "source_text": "मान 70 है।", "language": "hi", "expected_contains": ["सत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_071", "source_text": "मान 71 है।", "language": "hi", "expected_contains": ["इकहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_072", "source_text": "मान 72 है।", "language": "hi", "expected_contains": ["बहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_073", "source_text": "मान 73 है।", "language": "hi", "expected_contains": ["तिहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_074", "source_text": "मान 74 है।", "language": "hi", "expected_contains": ["चौहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_075", "source_text": "मान 75 है।", "language": "hi", "expected_contains": ["पचहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_076", "source_text": "मान 76 है।", "language": "hi", "expected_contains": ["छिहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_077", "source_text": "मान 77 है।", "language": "hi", "expected_contains": ["सतहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_078", "source_text": "मान 78 है।", "language": "hi", "expected_contains": ["अठहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_num_079", "source_text": "मान 79 है।", "language": "hi", "expected_contains": ["उनासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_080", "source_text": "मान 80 है।", "language": "hi", "expected_contains": ["अस्सी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_081", "source_text": "मान 81 है।", "language": "hi", "expected_contains": ["इक्यासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_082", "source_text": "मान 82 है।", "language": "hi", "expected_contains": ["बयासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_083", "source_text": "मान 83 है।", "language": "hi", "expected_contains": ["तिरासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_084", "source_text": "मान 84 है।", "language": "hi", "expected_contains": ["चौरासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_085", "source_text": "मान 85 है।", "language": "hi", "expected_contains": ["पचासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_086", "source_text": "मान 86 है।", "language": "hi", "expected_contains": ["छियासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_087", "source_text": "मान 87 है।", "language": "hi", "expected_contains": ["सत्तासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_088", "source_text": "मान 88 है।", "language": "hi", "expected_contains": ["अट्ठासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_089", "source_text": "मान 89 है।", "language": "hi", "expected_contains": ["नवासी"], "must_not_contain": []}
+{"case_id": "norm_hi_num_090", "source_text": "मान 90 है।", "language": "hi", "expected_contains": ["नब्बे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_091", "source_text": "मान 91 है।", "language": "hi", "expected_contains": ["इक्यानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_092", "source_text": "मान 92 है।", "language": "hi", "expected_contains": ["बानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_093", "source_text": "मान 93 है।", "language": "hi", "expected_contains": ["तिरानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_094", "source_text": "मान 94 है।", "language": "hi", "expected_contains": ["चौरानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_095", "source_text": "मान 95 है।", "language": "hi", "expected_contains": ["पचानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_096", "source_text": "मान 96 है।", "language": "hi", "expected_contains": ["छियानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_097", "source_text": "मान 97 है।", "language": "hi", "expected_contains": ["सत्तानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_098", "source_text": "मान 98 है।", "language": "hi", "expected_contains": ["अट्ठानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_099", "source_text": "मान 99 है।", "language": "hi", "expected_contains": ["निन्यानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_num_100", "source_text": "मान 100 है।", "language": "hi", "expected_contains": ["सौ"], "must_not_contain": []}
+{"case_id": "norm_en_num_000", "source_text": "Count is 0.", "language": "en", "expected_contains": ["zero"], "must_not_contain": []}
+{"case_id": "norm_en_num_021", "source_text": "Count is 21.", "language": "en", "expected_contains": ["twenty-one"], "must_not_contain": []}
+{"case_id": "norm_en_num_105", "source_text": "Count is 105.", "language": "en", "expected_contains": ["one hundred and five"], "must_not_contain": []}
+{"case_id": "norm_en_num_1500", "source_text": "Total is 1,500.", "language": "en", "expected_contains": ["one thousand five hundred"], "must_not_contain": []}
+{"case_id": "norm_en_dec_001", "source_text": "Value is 2.75.", "language": "en", "expected_contains": ["two point seven five"], "must_not_contain": []}
+{"case_id": "norm_en_dec_002", "source_text": "Value is 0.05.", "language": "en", "expected_contains": ["zero point zero five"], "must_not_contain": []}
+{"case_id": "norm_en_neg_001", "source_text": "Value is -10.", "language": "en", "expected_contains": ["minus ten"], "must_not_contain": []}
+{"case_id": "norm_en_pct_001", "source_text": "Volume is 45%.", "language": "en", "expected_contains": ["forty-five percent"], "must_not_contain": []}
+{"case_id": "norm_en_ord_001", "source_text": "Ranked 1st overall.", "language": "en", "expected_contains": ["first"], "must_not_contain": []}
+{"case_id": "norm_en_ord_002", "source_text": "Ranked 2nd overall.", "language": "en", "expected_contains": ["second"], "must_not_contain": []}
+{"case_id": "norm_en_ord_003", "source_text": "Ranked 3rd overall.", "language": "en", "expected_contains": ["third"], "must_not_contain": []}
+{"case_id": "norm_en_ord_021", "source_text": "Ranked 21st overall.", "language": "en", "expected_contains": ["twenty-first"], "must_not_contain": []}
+{"case_id": "norm_en_code_007", "source_text": "Agent code 007 active.", "language": "en", "expected_contains": ["zero zero seven"], "must_not_contain": []}
+{"case_id": "norm_en_large_001", "source_text": "12,345 bytes processed.", "language": "en", "expected_contains": ["twelve thousand three hundred and forty-five"], "must_not_contain": []}
+{"case_id": "norm_en_frac_info", "source_text": "3 out of 5 files were processed.", "language": "en", "expected_contains": ["three out of five"], "must_not_contain": []}
+{"case_id": "norm_hi_grp_1k", "source_text": "कीमत 1,000 है।", "language": "hi", "expected_contains": ["एक हज़ार"], "must_not_contain": []}
+{"case_id": "norm_hi_grp_10k", "source_text": "कीमत 10,000 है।", "language": "hi", "expected_contains": ["दस हज़ार"], "must_not_contain": []}
+{"case_id": "norm_hi_grp_1l", "source_text": "मान 1,00,000 है।", "language": "hi", "expected_contains": ["एक लाख"], "must_not_contain": []}
+{"case_id": "norm_hi_grp_2l50", "source_text": "मान 2,50,000 है।", "language": "hi", "expected_contains": ["दो लाख पचास हज़ार"], "must_not_contain": []}
+{"case_id": "norm_hi_grp_1cr", "source_text": "मान 1,00,00,000 है।", "language": "hi", "expected_contains": ["एक करोड़"], "must_not_contain": []}
+{"case_id": "norm_hi_dev_40pct", "source_text": "वॉल्यूम ४०% है।", "language": "hi", "expected_contains": ["चालीस प्रतिशत"], "must_not_contain": []}
+{"case_id": "norm_hi_dec_1p5", "source_text": "मेमोरी 1.5 है।", "language": "hi", "expected_contains": ["एक दशमलव पाँच"], "must_not_contain": []}
+{"case_id": "norm_hi_dec_0p05", "source_text": "मान 0.05 है।", "language": "hi", "expected_contains": ["शून्य दशमलव शून्य पाँच"], "must_not_contain": []}
+{"case_id": "norm_hi_neg_5", "source_text": "तापमान -5 है।", "language": "hi", "expected_contains": ["माइनस पाँच"], "must_not_contain": []}
+{"case_id": "norm_hi_pct_40", "source_text": "Volume 40% hai.", "language": "hi", "expected_contains": ["वॉल्यूम चालीस प्रतिशत है"], "must_not_contain": []}
+{"case_id": "norm_unit_gb", "source_text": "8 GB RAM available.", "language": "en", "expected_contains": ["eight gigabytes ram"], "must_not_contain": []}
+{"case_id": "norm_unit_mib", "source_text": "128 MiB cache.", "language": "en", "expected_contains": ["one hundred and twenty-eight mebibytes"], "must_not_contain": []}
+{"case_id": "norm_unit_mbps", "source_text": "45 Mbps speed.", "language": "en", "expected_contains": ["forty-five megabits per second"], "must_not_contain": []}
+{"case_id": "norm_unit_mb_distinct", "source_text": "45 MB file size.", "language": "en", "expected_contains": ["forty-five megabytes"], "must_not_contain": []}
+{"case_id": "norm_unit_ms", "source_text": "Latency is 500 ms.", "language": "en", "expected_contains": ["five hundred milliseconds"], "must_not_contain": []}
+{"case_id": "norm_unit_temp", "source_text": "CPU temperature 60°C.", "language": "en", "expected_contains": ["C P U temperature sixty degrees Celsius"], "must_not_contain": []}
+{"case_id": "norm_unit_ghz", "source_text": "Clock 2.4 GHz.", "language": "en", "expected_contains": ["two point four gigahertz"], "must_not_contain": []}
+{"case_id": "norm_unit_hi_gb", "source_text": "सिस्टम में 8 GB रैम है।", "language": "hi", "expected_contains": ["आठ गीगाबाइट"], "must_not_contain": []}
+{"case_id": "norm_cur_inr_500", "source_text": "Balance ₹500.", "language": "en", "expected_contains": ["five hundred rupees"], "must_not_contain": []}
+{"case_id": "norm_cur_inr_1500_en", "source_text": "Price ₹1,500.", "language": "en", "expected_contains": ["one thousand five hundred rupees"], "must_not_contain": []}
+{"case_id": "norm_cur_inr_1500_hi", "source_text": "कीमत ₹1,500 है।", "language": "hi", "expected_contains": ["एक हज़ार पाँच सौ रुपये"], "must_not_contain": []}
+{"case_id": "norm_cur_inr_2550_hi", "source_text": "बिल ₹25.50 है।", "language": "hi", "expected_contains": ["पच्चीस रुपये और पचास पैसे"], "must_not_contain": []}
+{"case_id": "norm_cur_usd_100", "source_text": "Cost $100.", "language": "en", "expected_contains": ["one hundred dollars"], "must_not_contain": []}
+{"case_id": "norm_dt_time_pm", "source_text": "Alarm set for 10:30 PM.", "language": "en", "expected_contains": ["ten thirty P M"], "must_not_contain": []}
+{"case_id": "norm_dt_time_12am", "source_text": "Midnight is 12:00 AM.", "language": "en", "expected_contains": ["twelve A M"], "must_not_contain": []}
+{"case_id": "norm_dt_time_12pm", "source_text": "Noon is 12:00 PM.", "language": "en", "expected_contains": ["twelve P M"], "must_not_contain": []}
+{"case_id": "norm_dt_en_date", "source_text": "Today is 14 December 2026.", "language": "en", "expected_contains": ["fourteenth of December, twenty twenty-six"], "must_not_contain": []}
+{"case_id": "norm_dt_hi_date", "source_text": "तारीख 14 दिसंबर 2026 है।", "language": "hi", "expected_contains": ["चौदह दिसंबर दो हज़ार छब्बीस"], "must_not_contain": []}
+{"case_id": "norm_dt_ambig", "source_text": "Date 03/04/2026 recorded.", "language": "en", "expected_contains": ["03/04/2026"], "must_not_contain": ["third of April", "fourth of March", "twenty-six"]}
+{"case_id": "norm_dt_dmy_hint", "source_text": "Date 03/04/2026 recorded.", "language": "en", "expected_contains": ["third of April, twenty twenty-six"], "must_not_contain": [], "metadata": {"date_format_hint": "dmy"}}
+{"case_id": "norm_sem_ver", "source_text": "Python 3.14.4 is ready.", "language": "en", "expected_contains": ["Python three point fourteen point four"], "must_not_contain": []}
+{"case_id": "norm_sem_ip", "source_text": "Gateway 192.168.1.1 failed.", "language": "en", "expected_contains": ["one nine two dot one six eight dot one dot one"], "must_not_contain": []}
+{"case_id": "norm_sem_file", "source_text": "Opened Report_2026.pdf safely.", "language": "en", "expected_contains": ["Report 2026 dot P D F"], "must_not_contain": []}
+{"case_id": "norm_sem_neg_en", "source_text": "Volume was already 40%.", "language": "en", "expected_contains": ["forty percent", "already"], "must_not_contain": ["changed"]}
+{"case_id": "norm_sem_neg_unver", "source_text": "File creation could not be verified.", "language": "en", "expected_contains": ["could not"], "must_not_contain": []}
+{"case_id": "norm_priv_pw", "source_text": "Use password=MySecretPassword911 for login.", "language": "en", "expected_contains": ["redacted sensitive value"], "must_not_contain": ["MySecretPassword911"], "expected_privacy": "REDACTED"}
+{"case_id": "norm_priv_api", "source_text": "Token sk-abcd1234567890efgh detected.", "language": "en", "expected_contains": ["redacted sensitive value"], "must_not_contain": ["sk-abcd1234567890efgh"], "expected_privacy": "REDACTED"}
+{"case_id": "norm_priv_url", "source_text": "Open https://example.com/docs/v1/guide for details.", "language": "en", "expected_contains": ["link to example dot com"], "must_not_contain": []}
+{"case_id": "norm_hi_big_101", "source_text": "संख्या 101 है।", "language": "hi", "expected_contains": ["एक सौ एक"], "must_not_contain": []}
+{"case_id": "norm_hi_big_115", "source_text": "संख्या 115 है।", "language": "hi", "expected_contains": ["एक सौ पंद्रह"], "must_not_contain": []}
+{"case_id": "norm_hi_big_249", "source_text": "संख्या 249 है।", "language": "hi", "expected_contains": ["दो सौ उनचास"], "must_not_contain": []}
+{"case_id": "norm_hi_big_575", "source_text": "संख्या 575 है।", "language": "hi", "expected_contains": ["पाँच सौ पचहत्तर"], "must_not_contain": []}
+{"case_id": "norm_hi_big_999", "source_text": "संख्या 999 है।", "language": "hi", "expected_contains": ["नौ सौ निन्यानवे"], "must_not_contain": []}
+{"case_id": "norm_hi_big_1250", "source_text": "संख्या 1250 है।", "language": "hi", "expected_contains": ["एक हज़ार दो सौ पचास"], "must_not_contain": []}
+{"case_id": "norm_hi_big_45000", "source_text": "संख्या 45000 है।", "language": "hi", "expected_contains": ["पैंतालीस हज़ार"], "must_not_contain": []}
+{"case_id": "norm_hi_big_150000", "source_text": "संख्या 150000 है।", "language": "hi", "expected_contains": ["एक लाख पचास हज़ार"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_0", "source_text": "अंक ० है।", "language": "hi", "expected_contains": ["शून्य"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_1", "source_text": "अंक १ है।", "language": "hi", "expected_contains": ["एक"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_2", "source_text": "अंक २ है।", "language": "hi", "expected_contains": ["दो"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_3", "source_text": "अंक ३ है।", "language": "hi", "expected_contains": ["तीन"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_4", "source_text": "अंक ४ है।", "language": "hi", "expected_contains": ["चार"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_5", "source_text": "अंक ५ है।", "language": "hi", "expected_contains": ["पाँच"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_6", "source_text": "अंक ६ है।", "language": "hi", "expected_contains": ["छह"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_7", "source_text": "अंक ७ है।", "language": "hi", "expected_contains": ["सात"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_8", "source_text": "अंक ८ है।", "language": "hi", "expected_contains": ["आठ"], "must_not_contain": []}
+{"case_id": "norm_hi_devdig_9", "source_text": "अंक ९ है।", "language": "hi", "expected_contains": ["नौ"], "must_not_contain": []}
+{"case_id": "norm_en_more_100", "source_text": "Number 100 recorded.", "language": "en", "expected_contains": ["one hundred"], "must_not_contain": []}
+{"case_id": "norm_en_more_215", "source_text": "Number 215 recorded.", "language": "en", "expected_contains": ["two hundred and fifteen"], "must_not_contain": []}
+{"case_id": "norm_en_more_999", "source_text": "Number 999 recorded.", "language": "en", "expected_contains": ["nine hundred and ninety-nine"], "must_not_contain": []}
+{"case_id": "norm_en_more_10000", "source_text": "Number 10000 recorded.", "language": "en", "expected_contains": ["ten thousand"], "must_not_contain": []}
+{"case_id": "norm_en_more_1000000", "source_text": "Number 1000000 recorded.", "language": "en", "expected_contains": ["ten lakh"], "must_not_contain": []}
+{"case_id": "norm_en_more_3p14", "source_text": "Number 3.14 recorded.", "language": "en", "expected_contains": ["three point one four"], "must_not_contain": []}
+{"case_id": "norm_en_more_0p005", "source_text": "Number 0.005 recorded.", "language": "en", "expected_contains": ["zero point zero zero five"], "must_not_contain": []}
+{"case_id": "norm_en_more_100p25", "source_text": "Number 100.25 recorded.", "language": "en", "expected_contains": ["one hundred point two five"], "must_not_contain": []}
+{"case_id": "norm_en_more_m99", "source_text": "Number -99 recorded.", "language": "en", "expected_contains": ["minus ninety-nine"], "must_not_contain": []}
+{"case_id": "norm_unit_kb", "source_text": "4 KB header.", "language": "en", "expected_contains": ["four kilobytes"], "must_not_contain": []}
+{"case_id": "norm_unit_kib", "source_text": "8 KiB block.", "language": "en", "expected_contains": ["eight kibibytes"], "must_not_contain": []}
+{"case_id": "norm_unit_gib", "source_text": "16 GiB memory.", "language": "en", "expected_contains": ["sixteen gibibytes"], "must_not_contain": []}
+{"case_id": "norm_unit_gbps", "source_text": "10 Gbps link.", "language": "en", "expected_contains": ["ten gigabits per second"], "must_not_contain": []}
+{"case_id": "norm_unit_kbps", "source_text": "512 Kbps stream.", "language": "en", "expected_contains": ["five hundred and twelve kilobits per second"], "must_not_contain": []}
+{"case_id": "norm_unit_mhz", "source_text": "800 MHz clock.", "language": "en", "expected_contains": ["eight hundred megahertz"], "must_not_contain": []}
+{"case_id": "norm_unit_fahr", "source_text": "Temperature 98.6°F.", "language": "en", "expected_contains": ["ninety-eight point six degrees Fahrenheit"], "must_not_contain": []}
+{"case_id": "norm_unit_sec_1", "source_text": "1 second wait.", "language": "en", "expected_contains": ["one second"], "must_not_contain": []}
+{"case_id": "norm_unit_sec_90", "source_text": "Wait 90 seconds.", "language": "en", "expected_contains": ["ninety seconds"], "must_not_contain": []}
+{"case_id": "norm_unit_hi_ms", "source_text": "समय 500 ms है।", "language": "hi", "expected_contains": ["पाँच सौ मिलीसेकंड"], "must_not_contain": []}
+{"case_id": "norm_unit_hi_hz", "source_text": "आवृत्ति 24000 Hz है।", "language": "hi", "expected_contains": ["चौबीस हज़ार हर्ट्ज़"], "must_not_contain": []}
+{"case_id": "norm_unit_hi_temp", "source_text": "तापमान 60°C है।", "language": "hi", "expected_contains": ["साठ डिग्री सेल्सियस"], "must_not_contain": []}
+{"case_id": "norm_dt_morning", "source_text": "Call at 09:05 AM.", "language": "en", "expected_contains": ["nine oh five A M"], "must_not_contain": []}
+{"case_id": "norm_dt_evening", "source_text": "Check at 07:00 PM.", "language": "en", "expected_contains": ["seven P M"], "must_not_contain": []}
+{"case_id": "norm_dt_jan1", "source_text": "1 January 2025.", "language": "en", "expected_contains": ["first of January, twenty twenty-five"], "must_not_contain": []}
+{"case_id": "norm_dt_hi_15aug", "source_text": "15 अगस्त 2026 को।", "language": "hi", "expected_contains": ["पंद्रह अगस्त दो हज़ार छब्बीस"], "must_not_contain": []}
+{"case_id": "norm_cur_inr_1", "source_text": "Fee ₹1.", "language": "en", "expected_contains": ["one rupee"], "must_not_contain": []}
+{"case_id": "norm_cur_inr_050", "source_text": "Tax ₹0.50.", "language": "en", "expected_contains": ["zero rupees and fifty paise"], "must_not_contain": []}
+{"case_id": "norm_cur_usd_1", "source_text": "Price $1.", "language": "en", "expected_contains": ["one dollar"], "must_not_contain": []}
+{"case_id": "norm_cur_hi_500", "source_text": "भुगतान ₹500 है।", "language": "hi", "expected_contains": ["पाँच सौ रुपये"], "must_not_contain": []}
+{"case_id": "norm_sem_winver", "source_text": "Windows 10.0.22631 build.", "language": "en", "expected_contains": ["ten point zero point twenty-two thousand six hundred and thirty-one"], "must_not_contain": []}
+{"case_id": "norm_sem_email", "source_text": "Send to user@example.org quickly.", "language": "en", "expected_contains": ["email address"], "must_not_contain": ["user@example.org"]}
+{"case_id": "norm_sem_winpath", "source_text": "Saved in C:\\Users\\Test\\notes.txt today.", "language": "en", "expected_contains": ["file path"], "must_not_contain": ["C:\\Users\\Test"]}
+{"case_id": "norm_sem_code", "source_text": "Run `print(42)` safely.", "language": "en", "expected_contains": ["code snippet"], "must_not_contain": []}
+{"case_id": "norm_sem_partial", "source_text": "3 out of 5 items succeeded, 2 failed.", "language": "en", "expected_contains": ["three out of five", "two failed"], "must_not_contain": []}
+{"case_id": "norm_sem_hi_neg", "source_text": "फ़ाइल बन नहीं सकी, पुष्टि आवश्यक है।", "language": "hi", "expected_contains": ["नहीं"], "must_not_contain": ["खुल गया"]}
+{"case_id": "norm_priv_otp", "source_text": "OTP is 482910 do not share.", "language": "en", "expected_contains": ["redacted sensitive value"], "must_not_contain": ["482910"], "expected_privacy": "REDACTED"}
+{"case_id": "norm_priv_bearer", "source_text": "Header Bearer AbCdEfGhIj123456 expired.", "language": "en", "expected_contains": ["redacted sensitive value"], "must_not_contain": ["AbCdEfGhIj123456"], "expected_privacy": "REDACTED"}
+{"case_id": "norm_priv_aadhaar", "source_text": "ID 1234 5678 9012 masked.", "language": "en", "expected_contains": ["redacted sensitive value"], "must_not_contain": ["1234 5678 9012"], "expected_privacy": "REDACTED"}
+{"case_id": "norm_en_ord_12", "source_text": "12th item.", "language": "en", "expected_contains": ["twelfth"], "must_not_contain": []}
+{"case_id": "norm_en_ord_33", "source_text": "33rd item.", "language": "en", "expected_contains": ["thirty-third"], "must_not_contain": []}
+{"case_id": "norm_en_ord_105", "source_text": "105th item.", "language": "en", "expected_contains": ["one hundred and fifth"], "must_not_contain": []}
+{"case_id": "norm_en_lead0", "source_text": "Code 0042 ready.", "language": "en", "expected_contains": ["zero zero four two"], "must_not_contain": []}
+{"case_id": "norm_hi_lead0", "source_text": "कोड 007 है।", "language": "hi", "expected_contains": ["शून्य शून्य सात"], "must_not_contain": []}
+{"case_id": "norm_hi_single_dot", "source_text": "मदद तैयार है।", "language": "hi", "expected_contains": ["तैयार है"], "must_not_contain": []}
+{"case_id": "norm_en_quote_name", "source_text": "Message from \"Aarav Sharma\" received.", "language": "en", "expected_contains": ["Aarav Sharma"], "must_not_contain": []}
+{"case_id": "norm_en_1gb_sing", "source_text": "1 GB drive.", "language": "en", "expected_contains": ["one gigabyte"], "must_not_contain": []}
+{"case_id": "norm_en_101", "source_text": "Error 404 not found.", "language": "en", "expected_contains": ["four hundred and four", "not found"], "must_not_contain": []}

@@ -1,0 +1,20 @@
+{"case_id": "pron_brand_001", "source_text": "VS Code is ready.", "language": "en", "expected_contains": ["V S Code"], "must_not_contain": []}
+{"case_id": "pron_brand_002", "source_text": "VS Code तैयार है।", "language": "hi", "expected_contains": ["वी एस कोड"], "must_not_contain": []}
+{"case_id": "pron_brand_003", "source_text": "Google Chrome is ready.", "language": "en", "expected_contains": ["Google Chrome"], "must_not_contain": []}
+{"case_id": "pron_brand_004", "source_text": "Chrome open kar diya hai.", "language": "hinglish", "expected_contains": ["क्रोम", "कर दिया है"], "must_not_contain": []}
+{"case_id": "pron_brand_005", "source_text": "YouTube par search karo.", "language": "hinglish", "expected_contains": ["यूट्यूब"], "must_not_contain": []}
+{"case_id": "pron_brand_006", "source_text": "Blender aur Unity installed hain.", "language": "hinglish", "expected_contains": ["ब्लेंडर", "यूनिटी", "हैं"], "must_not_contain": []}
+{"case_id": "pron_brand_007", "source_text": "JARVIS offline mode me hai.", "language": "hinglish", "expected_contains": ["जार्विस", "में है"], "must_not_contain": []}
+{"case_id": "pron_tech_001", "source_text": "C++ and C# run on .NET.", "language": "en", "expected_contains": ["C plus plus", "C sharp", "dot net"], "must_not_contain": []}
+{"case_id": "pron_tech_002", "source_text": "C++ aur C# seekho.", "language": "hinglish", "expected_contains": ["सी प्लस प्लस", "सी शार्प"], "must_not_contain": []}
+{"case_id": "pron_tech_003", "source_text": "CPU and GPU usage with SSD and USB.", "language": "en", "expected_contains": ["C P U", "G P U", "S S D", "U S B"], "must_not_contain": []}
+{"case_id": "pron_tech_004", "source_text": "HTML, CSS, API, URL, and PDF UI.", "language": "en", "expected_contains": ["H T M L", "C S S", "A P I", "U R L", "P D F", "U I"], "must_not_contain": []}
+{"case_id": "pron_tech_005", "source_text": "Qwen ONNX GGUF and SQL JSON.", "language": "en", "expected_contains": ["Kwen", "onyx", "G G U F", "S Q L", "J S O N"], "must_not_contain": []}
+{"case_id": "pron_boundary_001", "source_text": "Ram opened 8 GB RAM usage.", "language": "en", "expected_contains": ["Ram opened", "eight gigabytes ram"], "must_not_contain": []}
+{"case_id": "pron_boundary_002", "source_text": "Ramesh opened \"Mohan Verma\" report.", "language": "en", "expected_contains": ["Ramesh", "Mohan Verma"], "must_not_contain": ["रमेश", "मोहन"]}
+{"case_id": "pron_rh_001", "source_text": "Main function running in C++.", "language": "en", "expected_contains": ["Main function", "C plus plus"], "must_not_contain": ["मैं"]}
+{"case_id": "pron_rh_002", "source_text": "Main aapki madad ke liye tayyar hoon.", "language": "hinglish", "expected_contains": ["मैं", "आपकी", "तैयार हूँ"], "must_not_contain": []}
+{"case_id": "pron_rh_003", "source_text": "Thoda ruk jaiye, dobara batayein.", "language": "hinglish", "expected_contains": ["थोड़ा रुक जाइए", "दोबारा बताइए"], "must_not_contain": []}
+{"case_id": "pron_rh_004", "source_text": "Nahi hua, band ho gaya hai.", "language": "hinglish", "expected_contains": ["नहीं हुआ", "बंद हो गया है"], "must_not_contain": []}
+{"case_id": "pron_rh_005", "source_text": "Chalis nahi, pachas percent chahiye.", "language": "hinglish", "expected_contains": ["चालीस नहीं", "पचास"], "must_not_contain": []}
+{"case_id": "pron_brand_008", "source_text": "Microsoft Edge, PowerShell, and Notepad.", "language": "en", "expected_contains": ["Microsoft Edge", "PowerShell", "Notepad"], "must_not_contain": []}

@@ -1,0 +1,46 @@
+{
+  "cpu_normalization_note": "total_machine_cpu_pct = single_core_cpu_pct / 12 logical cores",
+  "logical_cpus": 12,
+  "wake_provider_measured": "synthetic_controller_overhead",
+  "openwakeword_installed": false,
+  "openwakeword_compatible": false,
+  "openwakeword_note": "Optional wake-word dependencies missing in .venv: openwakeword, onnxruntime.",
+  "states": {
+    "idle_mic_closed": {
+      "rss_mb": 60.06,
+      "available_system_ram_mb": 5613.54,
+      "single_core_cpu_pct": 0.0,
+      "total_machine_cpu_pct": 0.0
+    },
+    "push_to_talk_ready": {
+      "rss_mb": 60.06,
+      "available_system_ram_mb": 5593.64,
+      "single_core_cpu_pct": 0.0,
+      "total_machine_cpu_pct": 0.0
+    },
+    "wake_armed": {
+      "rss_mb": 60.06,
+      "available_system_ram_mb": 5578.89,
+      "single_core_cpu_pct": 0.0,
+      "total_machine_cpu_pct": 0.0
+    },
+    "wake_suspended": {
+      "rss_mb": 60.06,
+      "available_system_ram_mb": 5577.26,
+      "single_core_cpu_pct": 0.0,
+      "total_machine_cpu_pct": 0.0
+    },
+    "wake_disabled_cleanup": {
+      "rss_mb": 60.06,
+      "available_system_ram_mb": 5576.5,
+      "single_core_cpu_pct": 0.0,
+      "total_machine_cpu_pct": 0.0
+    }
+  },
+  "wake_frame_latency_median_ms": 0.0024,
+  "wake_frame_latency_p95_ms": 0.0053,
+  "keeps_up_with_80ms_frames": true,
+  "mic_closed_after_disable": true,
+  "buffer_capacity_seconds": 20.0,
+  "wake_pre_roll_ms": 1000
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "workflow_id": "coding_workspace",
+  "version": 1,
+  "display_name": "Coding Workspace",
+  "description": "Open VS Code and optionally launch a configured browser or approved source document without modifying files.",
+  "aliases": [
+    "coding workspace",
+    "mera coding workspace",
+    "code workspace",
+    "developer workspace"
+  ],
+  "category": "DEVELOPMENT",
+  "risk_level": "REVERSIBLE",
+  "default_timeout_seconds": 45,
+  "confirmation_policy": {
+    "required_for_mutations": false,
+    "always_required": false
+  },
+  "failure_policy": "CONTINUE_OPTIONAL_ONLY",
+  "enabled": true,
+  "introduced_in_phase": "Phase 04 (Part 4.5)",
+  "parameters": {
+    "open_browser": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Whether to also launch the approved web browser."
+    },
+    "browser": {
+      "type": "enum",
+      "required": false,
+      "default": "chrome",
+      "allowed_values": ["chrome", "edge", "firefox", "brave"],
+      "description": "Approved browser alias when open_browser is true."
+    },
+    "document_root": {
+      "type": "approved_root_id",
+      "required": false,
+      "description": "Optional approved root containing document_path."
+    },
+    "document_path": {
+      "type": "document_reference",
+      "required": false,
+      "max_length": 256,
+      "description": "Optional approved document or source file relative path."
+    }
+  },
+  "steps": [
+    {
+      "step_id": "launch_vscode",
+      "display_name": "Launch Visual Studio Code",
+      "tool_id": "apps.open",
+      "arguments": {
+        "alias": "vscode"
+      },
+      "required": true,
+      "timeout_seconds": 15,
+      "accepted_outcomes": ["VERIFIED", "ALREADY_IN_REQUESTED_STATE", "UNVERIFIED"],
+      "verification_required": false,
+      "failure_policy": "STOP",
+      "requires_app": "vscode"
+    },
+    {
+      "step_id": "launch_browser",
+      "display_name": "Launch Approved Browser",
+      "tool_id": "apps.open",
+      "depends_on": ["launch_vscode"],
+      "when": {
+        "param": "open_browser",
+        "equals": true
+      },
+      "arguments": {
+        "alias": {"$param": "browser"}
+      },
+      "required": false,
+      "timeout_seconds": 15,
+      "accepted_outcomes": ["VERIFIED", "ALREADY_IN_REQUESTED_STATE", "UNVERIFIED"],
+      "verification_required": false,
+      "failure_policy": "CONTINUE_OPTIONAL_ONLY"
+    },
+    {
+      "step_id": "open_approved_document",
+      "display_name": "Open Approved Source Document in VS Code",
+      "tool_id": "documents.open",
+      "depends_on": ["launch_vscode"],
+      "when": {
+        "param_present": "document_path"
+      },
+      "arguments": {
+        "root": {"$param": "document_root"},
+        "relative_path": {"$param": "document_path"},
+        "viewer": "vscode"
+      },
+      "required": false,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED", "INPUT_SUBMITTED"],
+      "verification_required": false,
+      "failure_policy": "CONTINUE_OPTIONAL_ONLY"
+    }
+  ]
+}

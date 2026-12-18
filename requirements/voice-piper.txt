@@ -1,0 +1,5 @@
+# Optional CPU Piper TTS dependencies for Python 3.14 Windows x64 (NOT installed automatically)
+# Install only after explicit user approval:
+#   .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements/voice-piper.txt
+# License note: piper-tts is GPL-3.0-or-later; verify per-voice model licenses before distribution.
+piper-tts==1.9.2

@@ -1,0 +1,10 @@
+{"case_id": "hold_001", "source_text": "System volume is 73%.", "language": "en", "expected_contains": ["seventy-three percent"]}
+{"case_id": "hold_002", "source_text": "वॉल्यूम ७९% है।", "language": "hi", "expected_contains": ["उनासी प्रतिशत"]}
+{"case_id": "hold_003", "source_text": "16 MiB buffer at 2400 Hz.", "language": "en", "expected_contains": ["sixteen mebibytes", "two thousand four hundred hertz"]}
+{"case_id": "hold_004", "source_text": "Python 3.14.4 uses 512 MB RAM.", "language": "en", "expected_contains": ["three point fourteen point four", "five hundred and twelve megabytes ram"]}
+{"case_id": "hold_005", "source_text": "IP 10.0.0.1 is unreachable.", "language": "en", "expected_contains": ["one zero dot zero dot zero dot one", "unreachable"]}
+{"case_id": "hold_006", "source_text": "File backup_2026.txt could not be opened.", "language": "en", "expected_contains": ["dot T X T", "could not"]}
+{"case_id": "hold_007", "source_text": "Total cost is ₹1,25,000.", "language": "hi", "expected_contains": ["एक लाख पच्चीस हज़ार रुपये"]}
+{"case_id": "hold_008", "source_text": "Meeting is at 12:00 PM on 25 December 2026.", "language": "en", "expected_contains": ["twelve P M", "twenty-fifth of December, twenty twenty-six"]}
+{"case_id": "hold_009", "source_text": "Aapka SSD temperature 52°C hai.", "language": "hinglish", "expected_contains": ["एस एस डी", "बावन डिग्री सेल्सियस है"]}
+{"case_id": "hold_010", "source_text": "API key sk-proj-9999999999 is hidden.", "language": "en", "expected_contains": ["redacted sensitive value"], "must_not_contain": ["sk-proj-9999999999"]}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "workflow_id": "open_selected_pdf",
+  "version": 1,
+  "display_name": "Open Selected PDF",
+  "description": "Search an approved root for PDF files and open the selected result index through verified document opening.",
+  "aliases": [
+    "open selected pdf",
+    "find and open pdf",
+    "pdf search and open"
+  ],
+  "category": "DOCUMENTS",
+  "risk_level": "REVERSIBLE",
+  "default_timeout_seconds": 30,
+  "confirmation_policy": {
+    "required_for_mutations": false,
+    "always_required": false
+  },
+  "failure_policy": "STOP",
+  "enabled": true,
+  "introduced_in_phase": "Phase 04 (Part 4.5)",
+  "parameters": {
+    "root": {
+      "type": "approved_root_id",
+      "required": true,
+      "default": "downloads",
+      "description": "Approved root to search for PDFs."
+    },
+    "query": {
+      "type": "string",
+      "required": false,
+      "max_length": 80,
+      "description": "Optional filename substring to narrow matching PDFs."
+    },
+    "index": {
+      "type": "integer",
+      "required": false,
+      "default": 1,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "1-based index of the matched PDF to open."
+    },
+    "viewer": {
+      "type": "string",
+      "required": false,
+      "max_length": 32,
+      "description": "Optional approved viewer alias (e.g. edge, chrome)."
+    }
+  },
+  "steps": [
+    {
+      "step_id": "find_pdf",
+      "display_name": "Search Approved Root for PDF",
+      "tool_id": "files.find",
+      "arguments": {
+        "root": {"$param": "root"},
+        "extension": ".pdf",
+        "query": {"$param": "query"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["snapshot_id", "returned_count"]
+    },
+    {
+      "step_id": "open_pdf",
+      "display_name": "Open Selected PDF Result",
+      "tool_id": "documents.open",
+      "depends_on": ["find_pdf"],
+      "arguments": {
+        "index": {"$param": "index"},
+        "snapshot_id": {"$output": {"step": "find_pdf", "field": "snapshot_id"}},
+        "viewer": {"$param": "viewer"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED", "INPUT_SUBMITTED"],
+      "verification_required": false,
+      "failure_policy": "STOP"
+    }
+  ]
+}

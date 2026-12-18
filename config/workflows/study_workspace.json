@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "workflow_id": "study_workspace",
+  "version": 1,
+  "display_name": "Study Workspace",
+  "description": "Open an approved text editor and optionally open a selected study document, browser, or explicit volume level.",
+  "aliases": [
+    "study workspace",
+    "padhai workspace",
+    "study setup"
+  ],
+  "category": "STUDY",
+  "risk_level": "REVERSIBLE",
+  "default_timeout_seconds": 45,
+  "confirmation_policy": {
+    "required_for_mutations": false,
+    "always_required": false
+  },
+  "failure_policy": "CONTINUE_OPTIONAL_ONLY",
+  "enabled": true,
+  "introduced_in_phase": "Phase 04 (Part 4.5)",
+  "parameters": {
+    "editor": {
+      "type": "enum",
+      "required": false,
+      "default": "notepad",
+      "allowed_values": ["notepad", "vscode"],
+      "description": "Approved text editor to launch."
+    },
+    "document_root": {
+      "type": "approved_root_id",
+      "required": false,
+      "description": "Optional approved root containing study document."
+    },
+    "document_path": {
+      "type": "document_reference",
+      "required": false,
+      "max_length": 256,
+      "description": "Optional relative study document path."
+    },
+    "open_browser": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Whether to open Microsoft Edge as part of study workspace."
+    },
+    "volume_percent": {
+      "type": "integer",
+      "required": false,
+      "minimum": 0,
+      "maximum": 80,
+      "description": "Optional explicit system volume percentage (0..80)."
+    }
+  },
+  "steps": [
+    {
+      "step_id": "launch_editor",
+      "display_name": "Launch Approved Study Editor",
+      "tool_id": "apps.open",
+      "arguments": {
+        "alias": {"$param": "editor"}
+      },
+      "required": true,
+      "timeout_seconds": 15,
+      "accepted_outcomes": ["VERIFIED", "ALREADY_IN_REQUESTED_STATE", "UNVERIFIED"],
+      "verification_required": false,
+      "failure_policy": "STOP"
+    },
+    {
+      "step_id": "open_study_document",
+      "display_name": "Open Selected Study Document",
+      "tool_id": "documents.open",
+      "depends_on": ["launch_editor"],
+      "when": {
+        "param_present": "document_path"
+      },
+      "arguments": {
+        "root": {"$param": "document_root"},
+        "relative_path": {"$param": "document_path"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED", "INPUT_SUBMITTED"],
+      "verification_required": false,
+      "failure_policy": "STOP"
+    },
+    {
+      "step_id": "open_study_browser",
+      "display_name": "Open Approved Study Browser",
+      "tool_id": "apps.open",
+      "depends_on": ["launch_editor"],
+      "when": {
+        "param": "open_browser",
+        "equals": true
+      },
+      "arguments": {
+        "alias": "edge"
+      },
+      "required": false,
+      "timeout_seconds": 15,
+      "accepted_outcomes": ["VERIFIED", "ALREADY_IN_REQUESTED_STATE", "UNVERIFIED"],
+      "verification_required": false,
+      "failure_policy": "CONTINUE_OPTIONAL_ONLY"
+    },
+    {
+      "step_id": "set_study_volume",
+      "display_name": "Set Requested System Volume",
+      "tool_id": "audio.set_volume",
+      "when": {
+        "param_present": "volume_percent"
+      },
+      "arguments": {
+        "percent": {"$param": "volume_percent"}
+      },
+      "required": false,
+      "timeout_seconds": 5,
+      "accepted_outcomes": ["VERIFIED", "ADJUSTED_VALUE_VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "CONTINUE_OPTIONAL_ONLY"
+    }
+  ]
+}

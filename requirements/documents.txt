@@ -1,0 +1,6 @@
+# Optional offline PDF parsing dependency for Phase 04 Part 4.4.
+# Core document opening, registered viewer resolution, and filesystem metadata work without pypdf.
+# Reviewed for Python 3.14.4 x64 (pure-Python py3-none-any wheel, zero transitive runtime deps).
+# Install only when explicitly authorized for offline PDF extraction:
+#   .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-cache-dir -r requirements\documents.txt
+pypdf==7.3.1

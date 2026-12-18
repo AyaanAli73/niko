@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "revision": "user-1",
+  "notes": "Example optional overrides file. Disabled by default ([voice.tts.pronunciation].user_overrides_enabled = false). Rename to user_overrides.json only when explicitly enabled by user UI/config.",
+  "entries": [
+    {
+      "term": "JSON",
+      "aliases": [],
+      "language": "en",
+      "spoken_text": "Jason",
+      "match_mode": "whole_token",
+      "case_sensitive": true,
+      "source": "user_override",
+      "enabled": false
+    }
+  ]
+}

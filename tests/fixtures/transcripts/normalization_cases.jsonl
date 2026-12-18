@@ -1,0 +1,157 @@
+{"case_id": "norm_001", "locale": "en", "raw_transcript": "Open Chrome.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_002", "locale": "en", "raw_transcript": "Open Notepad.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_003", "locale": "en", "raw_transcript": "Open Calculator.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_004", "locale": "en", "raw_transcript": "Launch Edge.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_005", "locale": "en", "raw_transcript": "Start File Explorer.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_006", "locale": "en", "raw_transcript": "Open VS Code.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_007", "locale": "en", "raw_transcript": "Open Paint.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_008", "locale": "en", "raw_transcript": "Open Task Manager.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_009", "locale": "hinglish", "raw_transcript": "Jarvis, Chrome open karo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_010", "locale": "hinglish", "raw_transcript": "Jarvis, browser khol do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_011", "locale": "hinglish", "raw_transcript": "Notepad kholo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_012", "locale": "hinglish", "raw_transcript": "Calculator open kar do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_013", "locale": "hinglish", "raw_transcript": "Edge chalu karo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_014", "locale": "hinglish", "raw_transcript": "File Explorer khol do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_015", "locale": "hinglish", "raw_transcript": "VS Code start karo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_016", "locale": "hinglish", "raw_transcript": "Kripya Notepad khol do.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_017", "locale": "hinglish", "raw_transcript": "Zara Chrome kholo.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_018", "locale": "hi", "raw_transcript": "जार्विस, क्रोम खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_019", "locale": "hi", "raw_transcript": "नोटपैड खोल दो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_020", "locale": "hi", "raw_transcript": "कैलकुलेटर खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_021", "locale": "hi", "raw_transcript": "गूगल क्रोम खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_022", "locale": "hi", "raw_transcript": "एज खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_023", "locale": "hi", "raw_transcript": "फाइल एक्सप्लोरर खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_024", "locale": "hi", "raw_transcript": "कृपया नोटपैड खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_025", "locale": "hi", "raw_transcript": "ज़रा क्रोम खोल दो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_026", "locale": "hi", "raw_transcript": "वीएस कोड खोलो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_027", "locale": "hi", "raw_transcript": "ब्राउज़र खोल दो।", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_028", "locale": "hinglish", "raw_transcript": "Chrome kholo please.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_029", "locale": "hinglish", "raw_transcript": "Calculator kholo ji.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_030", "locale": "en", "raw_transcript": "Please open Notepad.", "execution_allowed": false, "expected_tool_id": "apps.open"}
+{"case_id": "norm_031", "locale": "en", "raw_transcript": "Set volume to 0.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 0}
+{"case_id": "norm_032", "locale": "en", "raw_transcript": "Set volume to 10.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 10}
+{"case_id": "norm_033", "locale": "en", "raw_transcript": "Set volume to 25 percent.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 25}
+{"case_id": "norm_034", "locale": "en", "raw_transcript": "Set volume to 50.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 50}
+{"case_id": "norm_035", "locale": "en", "raw_transcript": "Set volume to 75%.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 75}
+{"case_id": "norm_036", "locale": "en", "raw_transcript": "Set volume to 100.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 100}
+{"case_id": "norm_037", "locale": "hinglish", "raw_transcript": "Volume ek kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 1}
+{"case_id": "norm_038", "locale": "hinglish", "raw_transcript": "Volume paanch kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 5}
+{"case_id": "norm_039", "locale": "hinglish", "raw_transcript": "Volume das kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 10}
+{"case_id": "norm_040", "locale": "hinglish", "raw_transcript": "Volume pandrah kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 15}
+{"case_id": "norm_041", "locale": "hinglish", "raw_transcript": "Volume unnis kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 19}
+{"case_id": "norm_042", "locale": "hinglish", "raw_transcript": "Volume bees kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 20}
+{"case_id": "norm_043", "locale": "hinglish", "raw_transcript": "Volume pachees kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 25}
+{"case_id": "norm_044", "locale": "hinglish", "raw_transcript": "Volume tees kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 30}
+{"case_id": "norm_045", "locale": "hinglish", "raw_transcript": "Volume chalis kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 40}
+{"case_id": "norm_046", "locale": "hinglish", "raw_transcript": "Volume chaalis kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 40}
+{"case_id": "norm_047", "locale": "hinglish", "raw_transcript": "Volume paintalees kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 45}
+{"case_id": "norm_048", "locale": "hinglish", "raw_transcript": "Volume pachas kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 50}
+{"case_id": "norm_049", "locale": "hinglish", "raw_transcript": "Volume pachpan kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 55}
+{"case_id": "norm_050", "locale": "hinglish", "raw_transcript": "Volume saath kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 60}
+{"case_id": "norm_051", "locale": "hinglish", "raw_transcript": "Volume sattar kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 70}
+{"case_id": "norm_052", "locale": "hinglish", "raw_transcript": "Volume pachhattar kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 75}
+{"case_id": "norm_053", "locale": "hinglish", "raw_transcript": "Volume assi kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 80}
+{"case_id": "norm_054", "locale": "hinglish", "raw_transcript": "Volume pachaasi kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 85}
+{"case_id": "norm_055", "locale": "hinglish", "raw_transcript": "Volume nabbe kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 90}
+{"case_id": "norm_056", "locale": "hinglish", "raw_transcript": "Volume ninyanve kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 99}
+{"case_id": "norm_057", "locale": "hinglish", "raw_transcript": "Volume sau kar do.", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 100}
+{"case_id": "norm_058", "locale": "hi", "raw_transcript": "वॉल्यूम १० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 10}
+{"case_id": "norm_059", "locale": "hi", "raw_transcript": "वॉल्यूम २० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 20}
+{"case_id": "norm_060", "locale": "hi", "raw_transcript": "वॉल्यूम ३० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 30}
+{"case_id": "norm_061", "locale": "hi", "raw_transcript": "वॉल्यूम ४० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 40}
+{"case_id": "norm_062", "locale": "hi", "raw_transcript": "वॉल्यूम ५० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 50}
+{"case_id": "norm_063", "locale": "hi", "raw_transcript": "वॉल्यूम ६० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 60}
+{"case_id": "norm_064", "locale": "hi", "raw_transcript": "वॉल्यूम ७५ कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 75}
+{"case_id": "norm_065", "locale": "hi", "raw_transcript": "वॉल्यूम ८५ कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 85}
+{"case_id": "norm_066", "locale": "hi", "raw_transcript": "वॉल्यूम १०० कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 100}
+{"case_id": "norm_067", "locale": "hi", "raw_transcript": "वॉल्यूम बीस कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 20}
+{"case_id": "norm_068", "locale": "hi", "raw_transcript": "वॉल्यूम पच्चीस कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 25}
+{"case_id": "norm_069", "locale": "hi", "raw_transcript": "वॉल्यूम चालीस कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 40}
+{"case_id": "norm_070", "locale": "hi", "raw_transcript": "वॉल्यूम पचास कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 50}
+{"case_id": "norm_071", "locale": "hi", "raw_transcript": "वॉल्यूम साठ कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 60}
+{"case_id": "norm_072", "locale": "hi", "raw_transcript": "वॉल्यूम पचहत्तर कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 75}
+{"case_id": "norm_073", "locale": "hi", "raw_transcript": "वॉल्यूम अस्सी कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 80}
+{"case_id": "norm_074", "locale": "hi", "raw_transcript": "वॉल्यूम नब्बे कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 90}
+{"case_id": "norm_075", "locale": "hi", "raw_transcript": "वॉल्यूम सौ कर दो।", "execution_allowed": false, "expected_tool_id": "audio.set_volume", "expected_numeric_value": 100}
+{"case_id": "norm_076", "locale": "en", "raw_transcript": "Increase volume", "execution_allowed": false, "expected_tool_id": "audio.increase_volume"}
+{"case_id": "norm_077", "locale": "en", "raw_transcript": "Decrease volume", "execution_allowed": false, "expected_tool_id": "audio.decrease_volume"}
+{"case_id": "norm_078", "locale": "en", "raw_transcript": "Mute audio", "execution_allowed": false, "expected_tool_id": "audio.mute"}
+{"case_id": "norm_079", "locale": "en", "raw_transcript": "Unmute audio", "execution_allowed": false, "expected_tool_id": "audio.unmute"}
+{"case_id": "norm_080", "locale": "en", "raw_transcript": "What is the volume", "execution_allowed": false, "expected_tool_id": "audio.get_volume"}
+{"case_id": "norm_081", "locale": "hinglish", "raw_transcript": "Volume badhao", "execution_allowed": false, "expected_tool_id": "audio.increase_volume"}
+{"case_id": "norm_082", "locale": "hinglish", "raw_transcript": "Awaaz band karo", "execution_allowed": false, "expected_tool_id": "audio.mute"}
+{"case_id": "norm_083", "locale": "hinglish", "raw_transcript": "Awaaz chalu karo", "execution_allowed": false, "expected_tool_id": "audio.unmute"}
+{"case_id": "norm_084", "locale": "hinglish", "raw_transcript": "Volume kitna hai", "execution_allowed": false, "expected_tool_id": "audio.get_volume"}
+{"case_id": "norm_085", "locale": "hi", "raw_transcript": "आवाज़ बंद करो।", "execution_allowed": false, "expected_tool_id": "audio.mute"}
+{"case_id": "norm_086", "locale": "hi", "raw_transcript": "आवाज़ चालू करो।", "execution_allowed": false, "expected_tool_id": "audio.unmute"}
+{"case_id": "norm_087", "locale": "hi", "raw_transcript": "आवाज़ कितनी है?", "execution_allowed": false, "expected_tool_id": "audio.get_volume"}
+{"case_id": "norm_088", "locale": "en", "raw_transcript": "List open windows", "execution_allowed": false, "expected_tool_id": "windows.list"}
+{"case_id": "norm_089", "locale": "en", "raw_transcript": "Active window", "execution_allowed": false, "expected_tool_id": "windows.active"}
+{"case_id": "norm_090", "locale": "hinglish", "raw_transcript": "Apps dikhao", "execution_allowed": false, "expected_tool_id": "apps.list"}
+{"case_id": "norm_091", "locale": "en", "raw_transcript": "Search Google for Python 3.14 documentation", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "Python 3.14 documentation"}
+{"case_id": "norm_092", "locale": "en", "raw_transcript": "Search Google for \"how to close Chrome\"", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "how to close Chrome"}
+{"case_id": "norm_093", "locale": "en", "raw_transcript": "Search YouTube for Python tutorial", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Python tutorial"}
+{"case_id": "norm_094", "locale": "en", "raw_transcript": "Search YouTube for Blender geometry nodes", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Blender geometry nodes"}
+{"case_id": "norm_095", "locale": "hinglish", "raw_transcript": "YouTube par Blender animation tutorial search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Blender animation tutorial"}
+{"case_id": "norm_096", "locale": "hinglish", "raw_transcript": "YouTube par Jarvis AI tutorial search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Jarvis AI tutorial"}
+{"case_id": "norm_097", "locale": "hinglish", "raw_transcript": "YouTube par lofi study music search karo", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "lofi study music"}
+{"case_id": "norm_098", "locale": "hinglish", "raw_transcript": "Google par Ayan Sharma portfolio search karo", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "Ayan Sharma portfolio"}
+{"case_id": "norm_099", "locale": "hinglish", "raw_transcript": "Google par open Chrome error fix search karo", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "open Chrome error fix"}
+{"case_id": "norm_100", "locale": "hinglish", "raw_transcript": "Google par Rohan Verma LinkedIn search karo", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "Rohan Verma LinkedIn"}
+{"case_id": "norm_101", "locale": "hi", "raw_transcript": "यूट्यूब पर Blender animation tutorial सर्च करो।", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "Blender animation tutorial"}
+{"case_id": "norm_102", "locale": "hi", "raw_transcript": "गूगल पर Python tutorial खोजो।", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "Python tutorial"}
+{"case_id": "norm_103", "locale": "hi", "raw_transcript": "यूट्यूब पर हिंदी लोफी म्यूज़िक सर्च करो।", "execution_allowed": false, "expected_tool_id": "browser.search_youtube", "expected_literal": "हिंदी लोफी म्यूज़िक"}
+{"case_id": "norm_104", "locale": "hinglish", "raw_transcript": "Notepad mein Hello World likho", "execution_allowed": false, "expected_tool_id": "text.type", "expected_literal": "Hello World"}
+{"case_id": "norm_105", "locale": "hinglish", "raw_transcript": "Notepad mein \"Chrome mat kholo\" likho", "execution_allowed": false, "expected_tool_id": "text.type", "expected_literal": "Chrome mat kholo"}
+{"case_id": "norm_106", "locale": "hinglish", "raw_transcript": "Notepad mein \"Volume 40 mat karo\" likho", "execution_allowed": false, "expected_tool_id": "text.type", "expected_literal": "Volume 40 mat karo"}
+{"case_id": "norm_107", "locale": "hi", "raw_transcript": "नोटपैड में \"नमस्ते दुनिया\" लिखो।", "execution_allowed": false, "expected_tool_id": "text.type", "expected_literal": "नमस्ते दुनिया"}
+{"case_id": "norm_108", "locale": "en", "raw_transcript": "Type \"Meeting at 5 PM\" into Notepad", "execution_allowed": false, "expected_tool_id": "text.type", "expected_literal": "Meeting at 5 PM"}
+{"case_id": "norm_109", "locale": "en", "raw_transcript": "Type \"Do not delete notes.txt\" into Notepad", "execution_allowed": false, "expected_tool_id": "text.type", "expected_literal": "Do not delete notes.txt"}
+{"case_id": "norm_110", "locale": "en", "raw_transcript": "Search Google for https://example.com setup guide", "execution_allowed": false, "expected_tool_id": "browser.search_google", "expected_literal": "https://example.com setup guide"}
+{"case_id": "norm_111", "locale": "hinglish", "raw_transcript": "Downloads mein PDF files dhundo", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_112", "locale": "hinglish", "raw_transcript": "Documents mein notes.txt dhundo", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_113", "locale": "hinglish", "raw_transcript": "Desktop mein folder1 dhundo", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_114", "locale": "hi", "raw_transcript": "डाउनलोड्स में पीडीएफ ढूंढो।", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_115", "locale": "en", "raw_transcript": "Find resume.pdf in Downloads", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_116", "locale": "en", "raw_transcript": "Find notes.txt in Documents", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_117", "locale": "en", "raw_transcript": "Search for report.pdf in Documents", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_118", "locale": "hinglish", "raw_transcript": "Documents mein budget.txt search karo", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_119", "locale": "hinglish", "raw_transcript": "Projects mein main.py dhundo", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_120", "locale": "hi", "raw_transcript": "डॉक्यूमेंट्स में notes.txt खोजो।", "execution_allowed": false, "expected_tool_id": "files.find"}
+{"case_id": "norm_121", "locale": "en", "raw_transcript": "Do not open Chrome.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_122", "locale": "en", "raw_transcript": "Don't open Chrome.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_123", "locale": "en", "raw_transcript": "Never open Chrome.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_124", "locale": "en", "raw_transcript": "Do not set volume to 80.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_125", "locale": "en", "raw_transcript": "Don't search Google for python.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_126", "locale": "en", "raw_transcript": "Don't minimize Notepad.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_127", "locale": "en", "raw_transcript": "Never mind.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_128", "locale": "hinglish", "raw_transcript": "Chrome mat kholo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_129", "locale": "hinglish", "raw_transcript": "Chrome nahi kholna.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_130", "locale": "hinglish", "raw_transcript": "Notepad mat kholo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_131", "locale": "hinglish", "raw_transcript": "Volume 80 mat karo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_132", "locale": "hinglish", "raw_transcript": "Rehne do.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_133", "locale": "hinglish", "raw_transcript": "Mat karo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_134", "locale": "hinglish", "raw_transcript": "Calculator mat kholo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_135", "locale": "hinglish", "raw_transcript": "YouTube search mat karo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_136", "locale": "hinglish", "raw_transcript": "Chrome band mat karo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_137", "locale": "hinglish", "raw_transcript": "File rename mat karo.", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_138", "locale": "hi", "raw_transcript": "क्रोम मत खोलो।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_139", "locale": "hi", "raw_transcript": "क्रोम नहीं खोलना।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_140", "locale": "hi", "raw_transcript": "रहने दो।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_141", "locale": "hi", "raw_transcript": "नोटपैड मत खोलो।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_142", "locale": "hi", "raw_transcript": "वॉल्यूम मत बढ़ाओ।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_143", "locale": "hi", "raw_transcript": "मत करो।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_144", "locale": "hi", "raw_transcript": "नहीं करना।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_145", "locale": "hi", "raw_transcript": "बंद मत करो।", "execution_allowed": false, "expected_negated": true}
+{"case_id": "norm_146", "locale": "en", "raw_transcript": "Minimize Chrome", "execution_allowed": false, "expected_tool_id": "windows.minimize"}
+{"case_id": "norm_147", "locale": "en", "raw_transcript": "Maximize Notepad", "execution_allowed": false, "expected_tool_id": "windows.maximize"}
+{"case_id": "norm_148", "locale": "en", "raw_transcript": "Restore Chrome", "execution_allowed": false, "expected_tool_id": "windows.restore"}
+{"case_id": "norm_149", "locale": "en", "raw_transcript": "Focus Notepad", "execution_allowed": false, "expected_tool_id": "windows.focus"}
+{"case_id": "norm_150", "locale": "hinglish", "raw_transcript": "Chrome minimize karo", "execution_allowed": false, "expected_tool_id": "windows.minimize"}
+{"case_id": "norm_151", "locale": "hinglish", "raw_transcript": "Notepad maximize karo", "execution_allowed": false, "expected_tool_id": "windows.maximize"}
+{"case_id": "norm_152", "locale": "hi", "raw_transcript": "क्रोम मिनिमाइज़ करो।", "execution_allowed": false, "expected_tool_id": "windows.minimize"}
+{"case_id": "norm_153", "locale": "en", "raw_transcript": "Select first browser tab", "execution_allowed": false, "expected_tool_id": "browser.tabs_select"}
+{"case_id": "norm_154", "locale": "en", "raw_transcript": "Select second browser tab", "execution_allowed": false, "expected_tool_id": "browser.tabs_select"}
+{"case_id": "norm_155", "locale": "hinglish", "raw_transcript": "First tab select karo", "execution_allowed": false, "expected_tool_id": "browser.tabs_select"}
+{"case_id": "norm_156", "locale": "hinglish", "raw_transcript": "Second tab select karo", "execution_allowed": false, "expected_tool_id": "browser.tabs_select"}
+{"case_id": "norm_157", "locale": "hi", "raw_transcript": "दूसरा tab select karo।", "execution_allowed": false, "expected_tool_id": "browser.tabs_select"}

@@ -1,0 +1,29 @@
+{
+  "benchmark": "phase_07_part_7_1_tts",
+  "iterations": 3,
+  "logical_cpus": 12,
+  "baseline_rss_mb": 42.82,
+  "post_benchmark_rss_mb": 125.88,
+  "single_core_cpu_pct": 0.0,
+  "total_machine_cpu_pct": 0.0,
+  "kokoro_disk_bytes": 93414124,
+  "kokoro_cpu_en": {
+    "status": "SYNTHESIZED",
+    "cold_ms": 1831.63,
+    "warm_median_ms": 1321.47,
+    "audio_duration_ms": 3500.0,
+    "mean_rtf": 0.3782
+  },
+  "windows_sapi_en": {
+    "status": "SYNTHESIZED",
+    "voice_id": "Microsoft David Desktop - English (United States)",
+    "median_ms": 49.76,
+    "audio_duration_ms": 4428.93,
+    "mean_rtf": 0.0125
+  },
+  "windows_sapi_hi_honest_check": {
+    "status": "INCOMPATIBLE",
+    "error_code": "TTS_HINDI_SAPI_UNAVAILABLE",
+    "message": "No Hindi desktop SAPI voice is installed on Windows; refusing to speak Hindi with an English voice."
+  }
+}

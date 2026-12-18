@@ -1,0 +1,13 @@
+{
+  "benchmark": "phase_07_part_7_3_response_engine",
+  "iterations": 300,
+  "init_ms": 1.7,
+  "warm_render_median_ms": 0.0585,
+  "warm_render_p95_ms": 0.0695,
+  "advisory_p95_target_ms": 10.0,
+  "meets_p95_target": true,
+  "avg_speech_chars": 70.3,
+  "rss_before_mb": 58.92,
+  "rss_after_mb": 58.98,
+  "rss_delta_mb": 0.06
+}

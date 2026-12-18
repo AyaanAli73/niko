@@ -1,0 +1,14 @@
+{
+  "benchmark": "phase_07_part_7_2_normalizer",
+  "iterations": 200,
+  "init_ms": 24.66,
+  "warm_norm_median_ms": 0.2297,
+  "warm_norm_p95_ms": 0.3914,
+  "advisory_p95_target_ms": 20.0,
+  "meets_p95_target": true,
+  "phonemize_sample_median_ms": 161.76,
+  "max_phoneme_tokens_sample": 129,
+  "rss_before_mb": 54.98,
+  "rss_after_mb": 66.88,
+  "rss_delta_mb": 11.89
+}

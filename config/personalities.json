@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "revision": "2026.12.15.1",
+  "default_preset": "classic_jarvis",
+  "presets": [
+    {
+      "preset_id": "classic_jarvis",
+      "display_name": "Classic JARVIS",
+      "description": "Calm, polished, respectful, concise, and confident when verified evidence supports it.",
+      "default_addressing_style": "sir",
+      "uses_acknowledgements": true,
+      "supports_variation": true,
+      "formality": "polite_formal",
+      "verbosity_default": "balanced"
+    },
+    {
+      "preset_id": "friendly",
+      "display_name": "Friendly",
+      "description": "Relaxed, conversational, natural English, Hindi, and Hinglish without unnecessary formality.",
+      "default_addressing_style": "none",
+      "uses_acknowledgements": true,
+      "supports_variation": true,
+      "formality": "casual_warm",
+      "verbosity_default": "balanced"
+    },
+    {
+      "preset_id": "professional",
+      "display_name": "Professional",
+      "description": "Formal, clear, task-focused reporting with minimal casual phrasing.",
+      "default_addressing_style": "none",
+      "uses_acknowledgements": false,
+      "supports_variation": true,
+      "formality": "strict_formal",
+      "verbosity_default": "balanced"
+    },
+    {
+      "preset_id": "minimal",
+      "display_name": "Minimal",
+      "description": "Short, direct responses with no greetings or filler to minimize speech duration.",
+      "default_addressing_style": "none",
+      "uses_acknowledgements": false,
+      "supports_variation": false,
+      "formality": "terse",
+      "verbosity_default": "concise"
+    }
+  ]
+}

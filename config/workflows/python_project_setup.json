@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "workflow_id": "python_project_setup",
+  "version": 1,
+  "display_name": "Python Project Setup",
+  "description": "Create an approved project folder and main.py with reviewed literal starter code, launch VS Code, and open main.py.",
+  "aliases": [
+    "python project setup",
+    "python project",
+    "python project banao",
+    "naya python project"
+  ],
+  "category": "DEVELOPMENT",
+  "risk_level": "REVERSIBLE",
+  "default_timeout_seconds": 60,
+  "confirmation_policy": {
+    "required_for_mutations": true,
+    "always_required": true
+  },
+  "failure_policy": "STOP",
+  "enabled": true,
+  "introduced_in_phase": "Phase 04 (Part 4.5)",
+  "parameters": {
+    "root": {
+      "type": "approved_root_id",
+      "required": true,
+      "description": "Approved writable root ID for project creation.",
+      "prompt_text": "Sir, Python project kis approved folder mein banana hai?"
+    },
+    "project_name": {
+      "type": "safe_folder_name",
+      "required": true,
+      "max_length": 80,
+      "description": "Single-component safe project folder name.",
+      "prompt_text": "Sir, Python project ka naam kya rakhna hai?"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "create_folder",
+      "display_name": "Create Project Folder",
+      "tool_id": "files.create_folder",
+      "arguments": {
+        "root": {"$param": "root"},
+        "name": {"$param": "project_name"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["root", "relative_path"]
+    },
+    {
+      "step_id": "create_source",
+      "display_name": "Create main.py File",
+      "tool_id": "files.create_file",
+      "depends_on": ["create_folder"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_parent": {
+          "$output": {
+            "step": "create_folder",
+            "field": "relative_path"
+          }
+        },
+        "name": "main.py"
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["root", "relative_path"],
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "initialize_source",
+      "display_name": "Initialize main.py Starter Content",
+      "tool_id": "files.initialize_text",
+      "depends_on": ["create_source"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_path": {
+          "$output": {
+            "step": "create_source",
+            "field": "relative_path"
+          }
+        },
+        "text": {"$template": "python/main"}
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED"],
+      "verification_required": true,
+      "failure_policy": "STOP",
+      "output_bindings": ["root", "relative_path", "resulting_size_bytes"],
+      "requires_source_extensions": true
+    },
+    {
+      "step_id": "launch_editor",
+      "display_name": "Launch Visual Studio Code",
+      "tool_id": "apps.open",
+      "arguments": {
+        "alias": "vscode"
+      },
+      "required": true,
+      "timeout_seconds": 15,
+      "accepted_outcomes": ["VERIFIED", "ALREADY_IN_REQUESTED_STATE", "UNVERIFIED"],
+      "verification_required": false,
+      "failure_policy": "STOP",
+      "requires_app": "vscode"
+    },
+    {
+      "step_id": "open_source",
+      "display_name": "Open main.py in Approved Editor",
+      "tool_id": "documents.open",
+      "depends_on": ["initialize_source", "launch_editor"],
+      "arguments": {
+        "root": {"$param": "root"},
+        "relative_path": {
+          "$output": {
+            "step": "create_source",
+            "field": "relative_path"
+          }
+        },
+        "viewer": "vscode"
+      },
+      "required": true,
+      "timeout_seconds": 10,
+      "accepted_outcomes": ["VERIFIED", "INPUT_SUBMITTED"],
+      "verification_required": false,
+      "failure_policy": "STOP",
+      "requires_app": "vscode"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{"case_id": "syn_01_silence", "kind": "synthetic", "scenario": "digital_silence", "expected_status": "NO_ACTIVITY", "notes": "Pure digital silence"}
+{"case_id": "syn_02_low_noise", "kind": "synthetic", "scenario": "low_constant_noise", "expected_status": "NO_ACTIVITY", "notes": "Constant low-level room floor"}
+{"case_id": "syn_03_transient_click", "kind": "synthetic", "scenario": "transient_click", "expected_status": "NO_ACTIVITY", "notes": "20ms impulse click rejected cleanly"}
+{"case_id": "syn_04_immediate_onset", "kind": "synthetic", "scenario": "immediate_onset", "expected_status": "COMPLETED", "expected_start_sample": 0, "notes": "Immediate activity at sample 0"}
+{"case_id": "syn_05_preroll_utterance", "kind": "synthetic", "scenario": "clean_utterance_with_preroll", "expected_status": "COMPLETED", "expected_start_sample": 12800, "expected_end_sample": 22400, "notes": "0.8s lead + 0.6s activity + 1.0s tail"}
+{"case_id": "syn_06_paused_speech", "kind": "synthetic", "scenario": "paused_speech", "expected_status": "COMPLETED", "notes": "Internal 350ms pause preserved continuously"}
+{"case_id": "syn_07_quiet_then_loud", "kind": "synthetic", "scenario": "quiet_then_loud", "expected_status": "COMPLETED", "notes": "Low-amplitude onset retained before louder body"}
+{"case_id": "syn_08_excessive_noise", "kind": "synthetic", "scenario": "excessive_noise", "expected_status": "UNCERTAIN", "notes": "Excessive ambient noise marks uncertainty and retains bounded audio"}
+{"case_id": "syn_09_clipped", "kind": "synthetic", "scenario": "clipped_activity", "expected_status": "COMPLETED", "notes": "Clipping flag raised while continuous burst retained"}
+{"case_id": "eval_utt_01", "kind": "phase06_checkpoint_prompt", "prompt_text": "Jarvis, Chrome kholo.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_02", "kind": "phase06_checkpoint_prompt", "prompt_text": "Browser khol do.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_03", "kind": "phase06_checkpoint_prompt", "prompt_text": "Volume chalis kar do.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_04", "kind": "phase06_checkpoint_prompt", "prompt_text": "Volume pachas kar do.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_05", "kind": "phase06_checkpoint_prompt", "prompt_text": "Chrome mat kholo.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_06", "kind": "phase06_checkpoint_prompt", "prompt_text": "YouTube par Blender animation search karo.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_07", "kind": "phase06_checkpoint_prompt", "prompt_text": "Search YouTube for C++ tutorials.", "language": "english", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_08", "kind": "phase06_checkpoint_prompt", "prompt_text": "Downloads mein PDF files dhundo.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_09", "kind": "phase06_checkpoint_prompt", "prompt_text": "Notepad mein Hello World likho.", "language": "hinglish", "recorded_status": "PENDING_USER_CONSENT"}
+{"case_id": "eval_utt_10", "kind": "phase06_checkpoint_prompt", "prompt_text": "जार्विस, क्रोम खोलो।", "language": "hindi", "recorded_status": "PENDING_USER_CONSENT"}

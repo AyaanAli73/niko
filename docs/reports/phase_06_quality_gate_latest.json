@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "project": "JARVIS Lite",
+  "version": "0.1.0.dev0",
+  "generated_at_utc": "2026-12-14T15:43:14.849670+00:00",
+  "phase": "Phase 06 — Offline Speech Recognition (Part 6.5 Final Gate)",
+  "overall_status": "VERIFICATION_PENDING",
+  "phase_06_complete": false,
+  "phase_07_ready": false,
+  "core_voice_status": "DISABLED",
+  "enabled_providers": [],
+  "disabled_providers": [
+    "whisper_cpp",
+    "vosk_hi",
+    "vosk_en_us",
+    "vosk_en_in"
+  ],
+  "wakeword_status": "NOT_APPLICABLE",
+  "privacy_status": {
+    "default_activation_mode": "push_to_talk",
+    "continuous_listening_locked_default": true,
+    "save_audio_locked_false": true,
+    "save_transcripts_locked_false": true,
+    "save_ambient_audio_locked_false": true,
+    "automatic_downloads_locked_false": true,
+    "voice_confirmation_bypass_blocked": true
+  },
+  "quiet_room_evaluation": {
+    "status": "VERIFICATION_PENDING",
+    "applicable_samples": 0,
+    "required_samples": 10,
+    "details": "10 quiet-room user recordings pending capture (--audio-manifest)."
+  },
+  "noisy_environment_evaluation": {
+    "status": "VERIFICATION_PENDING",
+    "applicable_samples": 0,
+    "required_samples": 10,
+    "details": "10 background-noise user recordings pending capture (--audio-manifest)."
+  },
+  "critical_token_metrics": {
+    "canonical_10_commands_defined": 10,
+    "part_6_4_synthetic_eval_file": "docs/reports/voice_normalization_eval_latest.json"
+  },
+  "wakeword_metrics": {
+    "status": "NOT_APPLICABLE",
+    "enabled": false,
+    "dependencies_installed": false,
+    "assets_verified": false,
+    "false_rejection_rate": null,
+    "false_accepts_per_hour": null
+  },
+  "resource_measurements": {
+    "cpu_normalization_note": "total_machine_cpu_pct = single_core_cpu_pct / 12 logical cores",
+    "logical_cpus": 12,
+    "wake_provider_measured": "synthetic_controller_overhead",
+    "openwakeword_installed": false,
+    "openwakeword_compatible": false,
+    "openwakeword_note": "Optional wake-word dependencies missing in .venv: openwakeword, onnxruntime.",
+    "states": {
+      "idle_mic_closed": {
+        "rss_mb": 61.57,
+        "available_system_ram_mb": 5837.35,
+        "single_core_cpu_pct": 0.0,
+        "total_machine_cpu_pct": 0.0
+      },
+      "push_to_talk_ready": {
+        "rss_mb": 61.57,
+        "available_system_ram_mb": 5838.37,
+        "single_core_cpu_pct": 0.0,
+        "total_machine_cpu_pct": 0.0
+      },
+      "wake_armed": {
+        "rss_mb": 61.57,
+        "available_system_ram_mb": 5843.1,
+        "single_core_cpu_pct": 0.0,
+        "total_machine_cpu_pct": 0.0
+      },
+      "wake_suspended": {
+        "rss_mb": 61.57,
+        "available_system_ram_mb": 5843.18,
+        "single_core_cpu_pct": 0.0,
+        "total_machine_cpu_pct": 0.0
+      },
+      "wake_disabled_cleanup": {
+        "rss_mb": 61.57,
+        "available_system_ram_mb": 5842.95,
+        "single_core_cpu_pct": 0.0,
+        "total_machine_cpu_pct": 0.0
+      }
+    },
+    "wake_frame_latency_median_ms": 0.0122,
+    "wake_frame_latency_p95_ms": 0.0532,
+    "keeps_up_with_80ms_frames": true,
+    "mic_closed_after_disable": true,
+    "buffer_capacity_seconds": 20.0,
+    "wake_pre_roll_ms": 1000
+  },
+  "actual_execution_verification": {
+    "verified_via_mock_and_offline_sapi": true,
+    "real_microphone_quiet_noisy_verified": false,
+    "optional_vosk_evaluated": true
+  },
+  "security_results": {
+    "all_passed": true,
+    "pytest_summary": "........................................................                 [100%]",
+    "automatic_downloads_locked_false": true,
+    "raw_transcript_auto_exec_blocked": true,
+    "voice_confirm_bypass_blocked": true
+  },
+  "original_checkpoint_results": {
+    "exit_gate": "Recognize recorded bilingual command offline, display transcript, ask clarification on uncertainty",
+    "synthetic_and_sapi_verified": true,
+    "live_20_utterance_human_recording_status": "VERIFICATION_PENDING"
+  },
+  "blockers": [],
+  "warnings": [
+    "Optional openWakeWord wake listening is disabled (push-to-talk remains active default).",
+    "Optional Vosk single-language providers are disabled / not installed; Whisper multilingual path active."
+  ],
+  "pending_verification": [
+    "10-command quiet-room human bilingual Whisper evaluation not yet recorded (VERIFICATION_PENDING).",
+    "10-command background-noise human bilingual Whisper evaluation not yet recorded (VERIFICATION_PENDING)."
+  ],
+  "source_fingerprint": "3fee56559128bb55",
+  "configuration_fingerprint": "785f3d81e3a01bd4",
+  "model_and_runtime_fingerprints": "532f043cbee79c54"
+}
